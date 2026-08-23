@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1220"><title>FireCare iPhone UI</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#101827;--muted:#687386;--blue:#2563eb;--nav:#fff;--line:#e7ebf1}
+*{box-sizing:border-box}body{margin:0;background:#dfe4ec;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial;color:var(--ink)}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:86px}
+.top{background:#0b1220;color:white;padding:calc(env(safe-area-inset-top) + 18px) 20px 22px;border-radius:0 0 24px 24px}
+.top .small{font-size:13px;color:#aeb9c9}.top h1{margin:4px 0 0;font-size:25px}.top p{margin:5px 0 0;color:#c8d1df;font-size:13px}
+.content{padding:16px}.greet{font-size:14px;color:var(--muted);margin:2px 0 12px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 3px 12px #14213d08}.num{font-size:25px;font-weight:750}.lab{font-size:12px;color:var(--muted);margin-top:4px}
+.section{margin-top:20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.section h2{font-size:17px;margin:0}.link{font-size:12px;color:var(--blue)}
+.job{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}.jobtop{display:flex;justify-content:space-between;gap:8px}.job b{font-size:15px}.muted{font-size:12px;color:var(--muted);margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#fff1db;color:#9a5b00;height:max-content}.tag.red{background:#fee2e2;color:#a61b1b}.tag.green{background:#dcfce7;color:#166534}.search{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;color:#8490a2}
+button{font:inherit}.add{background:var(--blue);color:white;border:0;border-radius:11px;padding:9px 12px;font-weight:600}.site{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:9px 0}.row{display:flex;justify-content:space-between;gap:10px}.calendar{background:white;border:1px solid var(--line);border-radius:17px;padding:14px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.week{font-size:10px;color:var(--muted);margin-bottom:7px}.days div{padding:9px 2px;border-radius:10px;font-size:12px}.days .today{background:#2563eb;color:white;font-weight:bold}.days .dot:after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#f59e0b;margin:4px auto 0}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);height:78px;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(env(safe-area-inset-bottom) + 8px);z-index:5}.bottom button{border:0;background:none;color:#7b8493;font-size:10px;min-width:62px}.bottom button span{display:block;font-size:21px;margin-bottom:2px}.bottom button.active{color:#2563eb;font-weight:700}.hide{display:none}.modal{position:fixed;inset:0;background:#0008;z-index:10;display:flex;align-items:flex-end}.sheet{width:min(430px,100%);margin:auto;background:white;border-radius:22px 22px 0 0;padding:20px}.sheet h2{margin:0 0 12px}.sheet input,.sheet select{width:100%;padding:12px;border:1px solid #d8dee8;border-radius:10px;margin:5px 0 10px}.save{width:100%;background:#2563eb;color:white;border:0;border-radius:11px;padding:12px;font-weight:700}
+</style></head>
+<body><div class="phone">
+<header class="top"><div class="small">FIRE PROTECTION • AMC</div><h1>FireCare</h1><p>Maintenance Management</p></header>
+<main class="content" id="screen"></main>
+<nav class="bottom">
+<button onclick="page('home')" id="home" class="active"><span>⌂</span>Dashboard</button>
+<button onclick="page('sites')" id="sites"><span>▦</span>Sites</button>
+<button onclick="page('schedule')" id="schedule"><span>◷</span>Schedule</button>
+<button onclick="page('amc')" id="amc"><span>▤</span>AMC</button>
+<button onclick="page('more')" id="more"><span>☰</span>More</button>
+</nav></div>
+<div id="modal"></div>
+<script>
+const sites=[
+["ABC Building","ABC Properties","Fire Alarm","Quarterly","25 Aug 2026","31 Dec 2026","green"],
+["XYZ Tower","XYZ Group","Fire Fighting","Monthly","24 Aug 2026","30 Nov 2026","orange"],
+["DEF Warehouse","DEF Logistics","FM200","Weekly","22 Aug 2026","15 Sep 2026","red"],
+["GHI Residence","GHI Properties","Fire Alarm","Quarterly","28 Aug 2026","20 Jan 2027","green"]
+];
+function nav(id){document.querySelectorAll(".bottom button").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function page(p){nav(p==="home"?"home":p); if(p==="home")home();if(p==="sites")sitePage();if(p==="schedule")schedule();if(p==="amc")amc();if(p==="more")more()}
+function home(){screen.innerHTML=`<div class="greet">Good morning 👋</div>
+<div class="cards"><div class="card"><div class="num">60</div><div class="lab">Total Sites</div></div><div class="card"><div class="num">2</div><div class="lab">Overdue</div></div><div class="card"><div class="num">3</div><div class="lab">Due Today</div></div><div class="card"><div class="num">4</div><div class="lab">AMC Expiring</div></div></div>
+<div class="section"><div class="sectionhead"><h2>Today's Maintenance</h2><span class="link">View all</span></div>${job(sites[2])}</div>
+<div class="section"><div class="sectionhead"><h2>Upcoming</h2><span class="link">Calendar</span></div>${job(sites[1])}${job(sites[0])}</div>`}
+function job(s){return `<div class="job"><div class="jobtop"><div><b>${s[0]}</b><div class="muted">${s[2]} · ${s[3]}</div></div><span class="tag ${s[6]}">${s[6]==="red"?"Due Today":s[6]==="orange"?"Due Soon":"Upcoming"}</span></div><div class="muted">Next service: ${s[4]} · AMC expiry: ${s[5]}</div></div>`}
+function sitePage(){screen.innerHTML=`<div class="section"><div class="sectionhead"><h2>Sites (60)</h2><button class="add" onclick="addSite()">+ Add</button></div><div class="search">⌕ Search site or client</div>${sites.map(s=>`<div class="site"><div class="row"><b>${s[0]}</b><span class="tag ${s[6]}">${s[6]==="orange"?"AMC Soon":"Active"}</span></div><div class="muted">${s[1]} · ${s[2]}</div><div class="muted">Next: ${s[4]} · AMC: ${s[5]}</div></div>`).join("")}</div>`}
+function schedule(){screen.innerHTML=`<div class="section"><div class="sectionhead"><h2>August 2026</h2><span class="link">Month ▾</span></div><div class="calendar"><div class="week">${["S","M","T","W","T","F","S"].map(x=>`<div>${x}</div>`).join("")}</div><div class="days">${Array.from({length:31},(_,i)=>`<div class="${i+1===22?"today":""} ${(i+1===22||i+1===24||i+1===25)?"dot":""}">${i+1}</div>`).join("")}</div></div><div class="section"><h2>Scheduled Jobs</h2>${job(sites[2])}${job(sites[1])}${job(sites[0])}</div>`}
+function amc(){screen.innerHTML=`<div class="section"><div class="sectionhead"><h2>AMC Contracts</h2><span class="link">4 expiring soon</span></div>${sites.map(s=>`<div class="site"><div class="row"><b>${s[0]}</b><span class="tag ${s[6]}">${s[6]==="orange"?"Expiring Soon":"Active"}</span></div><div class="muted">${s[1]}</div><div style="margin-top:8px">Expiry: <b>${s[5]}</b></div><div class="muted">System: ${s[2]}</div></div>`).join("")}</div>`}
+function more(){screen.innerHTML=`<div class="section"><h2>More</h2>${["⚠️ Defects & Quotations","📝 Service Reports","🔔 Notifications","👷 Technicians","📊 Reports","⚙️ Settings"].map(x=>`<div class="site"><b>${x}</b><div class="muted">Open ${x.toLowerCase()} management</div></div>`).join("")}</div>`}
+function addSite(){modal.innerHTML=`<div class="modal" onclick="if(event.target.className==='modal')modal.innerHTML=''"><div class="sheet"><h2>Add New Site</h2><input placeholder="Site name"><input placeholder="Client name"><input placeholder="Location"><select><option>Fire Alarm</option><option>Fire Fighting</option><option>FM200</option><option>Foam</option><option>VESDA</option></select><select><option>Weekly</option><option>Monthly</option><option>Quarterly</option><option>Half-Yearly</option><option>Yearly</option></select><input type="date"><button class="save" onclick="modal.innerHTML='';alert('Site form ready — database connection comes next.')">Save Site</button></div></div>`}
+home();
+</script></body></html>

@@ -1,0 +1,1 @@
+Open index.html. This is the iPhone-optimized FireCare UI prototype. Add it to Safari Home Screen for an app-like experience.
