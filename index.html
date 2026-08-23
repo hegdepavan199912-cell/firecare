@@ -11,377 +11,347 @@
 
 <style>
 :root{
---bg:#f4f6fa;
---card:#fff;
---ink:#101827;
---muted:#687386;
---blue:#2563eb;
---nav:#fff;
---line:#e7ebf1;
---green:#16a34a;
---orange:#d97706;
---red:#dc2626;
+  --bg:#f4f6fa;
+  --card:#fff;
+  --ink:#101827;
+  --muted:#687386;
+  --blue:#2563eb;
+  --line:#e7ebf1;
+  --red:#dc2626;
+  --green:#16a34a;
 }
 
 *{box-sizing:border-box}
 
 body{
-margin:0;
-background:#dfe4ec;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial;
-color:var(--ink)
+  margin:0;
+  background:#dfe4ec;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial;
+  color:var(--ink);
 }
 
 .phone{
-max-width:430px;
-margin:0 auto;
-min-height:100vh;
-background:var(--bg);
-position:relative;
-padding-bottom:90px
+  max-width:430px;
+  margin:0 auto;
+  min-height:100vh;
+  background:var(--bg);
+  position:relative;
+  padding-bottom:90px;
 }
 
 .top{
-background:#0b1220;
-color:white;
-padding:calc(env(safe-area-inset-top) + 18px) 20px 22px;
-border-radius:0 0 24px 24px
+  background:#0b1220;
+  color:white;
+  padding:calc(env(safe-area-inset-top) + 18px) 20px 22px;
+  border-radius:0 0 24px 24px;
 }
 
 .top .small{
-font-size:13px;
-color:#aeb9c9
+  font-size:13px;
+  color:#aeb9c9;
 }
 
 .top h1{
-margin:4px 0 0;
-font-size:25px
+  margin:4px 0 0;
+  font-size:25px;
 }
 
 .top p{
-margin:5px 0 0;
-color:#c8d1df;
-font-size:13px
+  margin:5px 0 0;
+  color:#c8d1df;
+  font-size:13px;
 }
 
 .content{
-padding:16px
+  padding:16px;
 }
 
 .greet{
-font-size:14px;
-color:var(--muted);
-margin:2px 0 12px
+  font-size:14px;
+  color:var(--muted);
+  margin:2px 0 12px;
 }
 
 .cards{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
 .card{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:17px;
-padding:14px;
-box-shadow:0 3px 12px #14213d08
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:14px;
+  box-shadow:0 3px 12px #14213d08;
 }
 
 .num{
-font-size:25px;
-font-weight:750
+  font-size:25px;
+  font-weight:750;
 }
 
 .lab{
-font-size:12px;
-color:var(--muted);
-margin-top:4px
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
 }
 
 .section{
-margin-top:20px
+  margin-top:20px;
 }
 
 .sectionhead{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:9px;
-gap:10px
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:9px;
 }
 
 .section h2{
-font-size:17px;
-margin:0
+  font-size:17px;
+  margin:0;
 }
 
 .link{
-font-size:12px;
-color:var(--blue)
+  font-size:12px;
+  color:var(--blue);
 }
 
-.job,.site,.history,.report{
-background:white;
-border:1px solid var(--line);
-border-radius:16px;
-padding:14px;
-margin:9px 0
+.job{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  margin:9px 0;
 }
 
-.jobtop,.row{
-display:flex;
-justify-content:space-between;
-gap:8px
+.jobtop{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
 }
 
-.job b,.site b{
-font-size:15px
+.job b{
+  font-size:15px;
 }
 
 .muted{
-font-size:12px;
-color:var(--muted);
-margin-top:4px
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
 }
 
 .tag{
-font-size:10px;
-padding:5px 8px;
-border-radius:20px;
-background:#fff1db;
-color:#9a5b00;
-height:max-content;
-white-space:nowrap
+  font-size:10px;
+  padding:5px 8px;
+  border-radius:20px;
+  background:#dcfce7;
+  color:#166534;
+  height:max-content;
+  white-space:nowrap;
+}
+
+.tag.orange{
+  background:#fff1db;
+  color:#9a5b00;
 }
 
 .tag.red{
-background:#fee2e2;
-color:#a61b1b
-}
-
-.tag.green{
-background:#dcfce7;
-color:#166534
-}
-
-.tag.blue{
-background:#dbeafe;
-color:#1d4ed8
-}
-
-.search{
-background:white;
-border:1px solid var(--line);
-border-radius:12px;
-padding:12px;
-margin-bottom:12px;
-color:#8490a2;
-width:100%;
-outline:none
-}
-
-button{
-font:inherit;
-cursor:pointer
+  background:#fee2e2;
+  color:#a61b1b;
 }
 
 .add{
-background:var(--blue);
-color:white;
-border:0;
-border-radius:11px;
-padding:9px 12px;
-font-weight:600
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:9px 12px;
+  font-weight:600;
 }
 
-.smallbtn{
-border:0;
-border-radius:9px;
-padding:7px 9px;
-font-size:11px;
-font-weight:600
+.search{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:12px;
 }
 
-.edit{
-background:#dbeafe;
-color:#1d4ed8
+.search input{
+  border:0;
+  outline:0;
+  width:100%;
+  font-size:14px;
+  background:transparent;
 }
 
-.delete{
-background:#fee2e2;
-color:#b91c1c
+.site{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  margin:9px 0;
 }
 
-.complete{
-background:#dcfce7;
-color:#166534
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.editBtn,
+.deleteBtn{
+  flex:1;
+  border:0;
+  border-radius:9px;
+  padding:9px;
+  font-weight:600;
+}
+
+.editBtn{
+  background:#e8f0ff;
+  color:#2563eb;
+}
+
+.deleteBtn{
+  background:#fee2e2;
+  color:#dc2626;
 }
 
 .calendar{
-background:white;
-border:1px solid var(--line);
-border-radius:17px;
-padding:14px
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:14px;
 }
 
 .week,.days{
-display:grid;
-grid-template-columns:repeat(7,1fr);
-gap:5px;
-text-align:center
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  text-align:center;
 }
 
 .week{
-font-size:10px;
-color:var(--muted);
-margin-bottom:7px
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:7px;
 }
 
 .days div{
-padding:9px 2px;
-border-radius:10px;
-font-size:12px
+  padding:9px 2px;
+  border-radius:10px;
+  font-size:12px;
 }
 
 .days .today{
-background:#2563eb;
-color:white;
-font-weight:bold
-}
-
-.days .dot:after{
-content:"";
-display:block;
-width:4px;
-height:4px;
-border-radius:50%;
-background:#f59e0b;
-margin:4px auto 0
+  background:#2563eb;
+  color:white;
+  font-weight:bold;
 }
 
 .bottom{
-position:fixed;
-bottom:0;
-left:50%;
-transform:translateX(-50%);
-width:min(430px,100%);
-height:78px;
-background:rgba(255,255,255,.96);
-backdrop-filter:blur(16px);
-border-top:1px solid var(--line);
-display:flex;
-justify-content:space-around;
-padding:9px 4px calc(env(safe-area-inset-bottom) + 8px);
-z-index:5
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(430px,100%);
+  height:78px;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-around;
+  padding:9px 4px calc(env(safe-area-inset-bottom) + 8px);
+  z-index:5;
 }
 
 .bottom button{
-border:0;
-background:none;
-color:#7b8493;
-font-size:10px;
-min-width:62px
+  border:0;
+  background:none;
+  color:#7b8493;
+  font-size:10px;
+  min-width:62px;
 }
 
 .bottom button span{
-display:block;
-font-size:21px;
-margin-bottom:2px
+  display:block;
+  font-size:21px;
+  margin-bottom:2px;
 }
 
 .bottom button.active{
-color:#2563eb;
-font-weight:700
+  color:#2563eb;
+  font-weight:700;
 }
 
 .modal{
-position:fixed;
-inset:0;
-background:#0008;
-z-index:10;
-display:flex;
-align-items:flex-end
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:10;
+  display:flex;
+  align-items:flex-end;
 }
 
 .sheet{
-width:min(430px,100%);
-margin:auto;
-background:white;
-border-radius:22px 22px 0 0;
-padding:20px;
-max-height:90vh;
-overflow:auto
+  width:min(430px,100%);
+  margin:auto;
+  background:white;
+  border-radius:22px 22px 0 0;
+  padding:20px;
+  max-height:90vh;
+  overflow:auto;
 }
 
 .sheet h2{
-margin:0 0 12px
-}
-
-.sheet input,
-.sheet select,
-.sheet textarea{
-width:100%;
-padding:12px;
-border:1px solid #d8dee8;
-border-radius:10px;
-margin:5px 0 10px;
-font:inherit
+  margin:0 0 12px;
 }
 
 .sheet label{
-font-size:12px;
-font-weight:600;
-color:#596579
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.sheet input,
+.sheet select{
+  width:100%;
+  padding:12px;
+  border:1px solid #d8dee8;
+  border-radius:10px;
+  margin:5px 0 10px;
+  font:inherit;
 }
 
 .save{
-width:100%;
-background:#2563eb;
-color:white;
-border:0;
-border-radius:11px;
-padding:12px;
-font-weight:700
+  width:100%;
+  background:#2563eb;
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:12px;
+  font-weight:700;
 }
 
 .cancel{
-width:100%;
-background:#eef2f7;
-color:#334155;
-border:0;
-border-radius:11px;
-padding:12px;
-font-weight:700;
-margin-top:8px
-}
-
-.empty{
-text-align:center;
-padding:30px 10px;
-color:var(--muted)
-}
-
-.alert{
-padding:12px;
-border-radius:12px;
-margin:8px 0;
-font-size:13px
-}
-
-.alert.red{
-background:#fee2e2;
-color:#991b1b
-}
-
-.alert.orange{
-background:#fff7ed;
-color:#9a3412
-}
-
-.alert.green{
-background:#dcfce7;
-color:#166534
+  width:100%;
+  background:#eef1f5;
+  color:#333;
+  border:0;
+  border-radius:11px;
+  padding:12px;
+  margin-top:8px;
+  font-weight:600;
 }
 </style>
 </head>
@@ -391,35 +361,33 @@ color:#166534
 <div class="phone">
 
 <header class="top">
-<div class="small">FIRE PROTECTION • AMC</div>
-<h1>FireCare</h1>
-<p>Maintenance Management</p>
+  <div class="small">FIRE PROTECTION • AMC</div>
+  <h1>FireCare</h1>
+  <p>Maintenance Management</p>
 </header>
 
 <main class="content" id="screen"></main>
 
 <nav class="bottom">
+  <button onclick="page('home')" id="home" class="active">
+    <span>⌂</span>Dashboard
+  </button>
 
-<button onclick="page('home')" id="home" class="active">
-<span>⌂</span>Dashboard
-</button>
+  <button onclick="page('sites')" id="sites">
+    <span>▦</span>Sites
+  </button>
 
-<button onclick="page('sites')" id="sites">
-<span>▦</span>Sites
-</button>
+  <button onclick="page('schedule')" id="schedule">
+    <span>◷</span>Schedule
+  </button>
 
-<button onclick="page('schedule')" id="schedule">
-<span>◷</span>Schedule
-</button>
+  <button onclick="page('amc')" id="amc">
+    <span>▤</span>AMC
+  </button>
 
-<button onclick="page('amc')" id="amc">
-<span>▤</span>AMC
-</button>
-
-<button onclick="page('more')" id="more">
-<span>☰</span>More
-</button>
-
+  <button onclick="page('more')" id="more">
+    <span>☰</span>More
+  </button>
 </nav>
 
 </div>
@@ -429,137 +397,99 @@ color:#166534
 <script>
 
 /* =========================
-   FIRECARE DATA
+   IMPORTANT ELEMENTS
 ========================= */
 
-const STORAGE_KEY = "firecare_sites_v2";
-const HISTORY_KEY = "firecare_history_v2";
+const screen = document.getElementById("screen");
+const modal = document.getElementById("modal");
 
-let sites = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [
-{
-id:1,
-name:"ABC Building",
-client:"ABC Properties",
-location:"Dubai",
-system:"Fire Alarm",
-frequency:"Quarterly",
-nextService:"2026-08-25",
-amcExpiry:"2026-12-31"
-},
-{
-id:2,
-name:"XYZ Tower",
-client:"XYZ Group",
-location:"Dubai",
-system:"Fire Fighting",
-frequency:"Monthly",
-nextService:"2026-08-24",
-amcExpiry:"2026-11-30"
-},
-{
-id:3,
-name:"DEF Warehouse",
-client:"DEF Logistics",
-location:"Dubai",
-system:"FM200",
-frequency:"Weekly",
-nextService:"2026-08-22",
-amcExpiry:"2026-09-15"
-},
-{
-id:4,
-name:"GHI Residence",
-client:"GHI Properties",
-location:"Dubai",
-system:"Fire Alarm",
-frequency:"Quarterly",
-nextService:"2026-08-28",
-amcExpiry:"2027-01-20"
-}
+/* =========================
+   DEFAULT SITES
+========================= */
+
+const defaultSites = [
+  {
+    id:1,
+    name:"ABC Building",
+    client:"ABC Properties",
+    location:"Dubai",
+    system:"Fire Alarm",
+    frequency:"Quarterly",
+    next:"2026-08-25",
+    expiry:"2026-12-31"
+  },
+  {
+    id:2,
+    name:"XYZ Tower",
+    client:"XYZ Group",
+    location:"Dubai",
+    system:"Fire Fighting",
+    frequency:"Monthly",
+    next:"2026-08-24",
+    expiry:"2026-11-30"
+  },
+  {
+    id:3,
+    name:"DEF Warehouse",
+    client:"DEF Logistics",
+    location:"Dubai",
+    system:"FM200",
+    frequency:"Weekly",
+    next:"2026-08-22",
+    expiry:"2026-09-15"
+  },
+  {
+    id:4,
+    name:"GHI Residence",
+    client:"GHI Properties",
+    location:"Dubai",
+    system:"Fire Alarm",
+    frequency:"Quarterly",
+    next:"2026-08-28",
+    expiry:"2027-01-20"
+  }
 ];
 
-let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+/* =========================
+   LOAD / SAVE
+========================= */
+
+let sites = [];
+
+function loadData(){
+
+  try{
+
+    const saved = localStorage.getItem("firecare_sites");
+
+    if(saved){
+
+      sites = JSON.parse(saved);
+
+    }else{
+
+      sites = defaultSites;
+
+      saveData();
+
+    }
+
+  }catch(error){
+
+    sites = defaultSites;
+
+  }
+
+}
 
 function saveData(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(sites));
-localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
-}
 
-function formatDate(date){
-
-if(!date)return "-";
-
-const d=new Date(date+"T00:00:00");
-
-return d.toLocaleDateString("en-GB",{
-day:"2-digit",
-month:"short",
-year:"numeric"
-});
+  localStorage.setItem(
+    "firecare_sites",
+    JSON.stringify(sites)
+  );
 
 }
-
-function daysFromToday(date){
-
-const today=new Date();
-today.setHours(0,0,0,0);
-
-const d=new Date(date+"T00:00:00");
-
-return Math.ceil((d-today)/(1000*60*60*24));
-
-}
-
-function statusForSite(site){
-
-const days=daysFromToday(site.nextService);
-
-if(days<0)return "red";
-
-if(days<=1)return "orange";
-
-return "green";
-
-}
-
-function statusText(site){
-
-const days=daysFromToday(site.nextService);
-
-if(days<0)return "Overdue";
-
-if(days===0)return "Due Today";
-
-if(days===1)return "Due Tomorrow";
-
-return "Upcoming";
-
-}
-
-function amcStatus(site){
-
-const days=daysFromToday(site.amcExpiry);
-
-if(days<0)return "Expired";
-
-if(days<=30)return "Expiring Soon";
-
-return "Active";
-
-}
-
-function amcClass(site){
-
-const days=daysFromToday(site.amcExpiry);
-
-if(days<0)return "red";
-
-if(days<=30)return "orange";
-
-return "green";
-
-}
-
 
 /* =========================
    NAVIGATION
@@ -567,31 +497,29 @@ return "green";
 
 function nav(id){
 
-document.querySelectorAll(".bottom button")
-.forEach(x=>x.classList.remove("active"));
+  document
+    .querySelectorAll(".bottom button")
+    .forEach(x => x.classList.remove("active"));
 
-const el=document.getElementById(id);
+  const btn = document.getElementById(id);
 
-if(el)el.classList.add("active");
+  if(btn){
+    btn.classList.add("active");
+  }
 
 }
 
 function page(p){
 
-nav(p==="home"?"home":p);
+  nav(p === "home" ? "home" : p);
 
-if(p==="home")home();
-
-if(p==="sites")sitePage();
-
-if(p==="schedule")schedule();
-
-if(p==="amc")amc();
-
-if(p==="more")more();
+  if(p === "home") home();
+  if(p === "sites") sitePage();
+  if(p === "schedule") schedule();
+  if(p === "amc") amc();
+  if(p === "more") more();
 
 }
-
 
 /* =========================
    DASHBOARD
@@ -599,149 +527,97 @@ if(p==="more")more();
 
 function home(){
 
-const overdue=sites.filter(s=>daysFromToday(s.nextService)<0).length;
+  const today = new Date()
+    .toISOString()
+    .split("T")[0];
 
-const dueToday=sites.filter(s=>daysFromToday(s.nextService)===0).length;
+  const overdue = sites.filter(
+    s => s.next < today
+  ).length;
 
-const amcExpiring=sites.filter(s=>{
+  const dueToday = sites.filter(
+    s => s.next === today
+  ).length;
 
-const d=daysFromToday(s.amcExpiry);
+  const now = new Date();
 
-return d>=0 && d<=30;
+  const expiring = sites.filter(s => {
 
-}).length;
+    const d = new Date(s.expiry);
+    const diff = (d - now) / 86400000;
 
-const upcoming=[...sites]
-.sort((a,b)=>new Date(a.nextService)-new Date(b.nextService))
-.slice(0,3);
+    return diff >= 0 && diff <= 90;
 
-screen.innerHTML=`
+  }).length;
 
-<div class="greet">
-Good morning 👋
-</div>
+  screen.innerHTML = `
 
-<div class="cards">
+    <div class="greet">
+      Good morning 👋
+    </div>
 
-<div class="card">
-<div class="num">${sites.length}</div>
-<div class="lab">Total Sites</div>
-</div>
+    <div class="cards">
 
-<div class="card">
-<div class="num">${overdue}</div>
-<div class="lab">Overdue</div>
-</div>
+      <div class="card">
+        <div class="num">${sites.length}</div>
+        <div class="lab">Total Sites</div>
+      </div>
 
-<div class="card">
-<div class="num">${dueToday}</div>
-<div class="lab">Due Today</div>
-</div>
+      <div class="card">
+        <div class="num">${overdue}</div>
+        <div class="lab">Overdue</div>
+      </div>
 
-<div class="card">
-<div class="num">${amcExpiring}</div>
-<div class="lab">AMC Expiring</div>
-</div>
+      <div class="card">
+        <div class="num">${dueToday}</div>
+        <div class="lab">Due Today</div>
+      </div>
 
-</div>
+      <div class="card">
+        <div class="num">${expiring}</div>
+        <div class="lab">AMC Expiring</div>
+      </div>
 
-<div class="section">
+    </div>
 
-<div class="sectionhead">
-<h2>Maintenance Alerts</h2>
-</div>
+    <div class="section">
 
-${alertsHTML()}
+      <div class="sectionhead">
+        <h2>Today's Maintenance</h2>
+      </div>
 
-</div>
+      ${
+        sites
+        .filter(s => s.next === today)
+        .map(job)
+        .join("")
+        ||
+        `<div class="site">
+          <div class="muted">
+            No maintenance due today.
+          </div>
+        </div>`
+      }
 
-<div class="section">
+    </div>
 
-<div class="sectionhead">
-<h2>Upcoming Maintenance</h2>
+    <div class="section">
 
-<button class="smallbtn edit"
-onclick="page('schedule')">
-View all
-</button>
+      <div class="sectionhead">
+        <h2>Upcoming</h2>
+      </div>
 
-</div>
+      ${
+        sites
+        .slice(0,3)
+        .map(job)
+        .join("")
+      }
 
-${upcoming.length
-?upcoming.map(job).join("")
-:`<div class="empty">No maintenance scheduled.</div>`}
-
-</div>
-`;
-
-}
-
-function alertsHTML(){
-
-let html="";
-
-const overdue=sites.filter(s=>daysFromToday(s.nextService)<0);
-
-const today=sites.filter(s=>daysFromToday(s.nextService)===0);
-
-const amc=sites.filter(s=>{
-
-const d=daysFromToday(s.amcExpiry);
-
-return d>=0&&d<=30;
-
-});
-
-overdue.forEach(s=>{
-
-html+=`
-<div class="alert red">
-<strong>⚠️ Overdue:</strong> ${s.name}
-<br>
-<span>${s.system} · ${formatDate(s.nextService)}</span>
-</div>
-`;
-
-});
-
-today.forEach(s=>{
-
-html+=`
-<div class="alert orange">
-<strong>🔔 Due Today:</strong> ${s.name}
-<br>
-<span>${s.system}</span>
-</div>
-`;
-
-});
-
-amc.forEach(s=>{
-
-html+=`
-<div class="alert orange">
-<strong>📄 AMC Expiring:</strong> ${s.name}
-<br>
-<span>Expiry: ${formatDate(s.amcExpiry)}</span>
-</div>
-`;
-
-});
-
-if(!html){
-
-html=`
-<div class="alert green">
-✅ No urgent maintenance alerts.
-</div>
-`;
+    </div>
+  `;
 
 }
-
-return html;
-
-}
-
 
 /* =========================
    JOB CARD
@@ -749,171 +625,210 @@ return html;
 
 function job(s){
 
-const status=statusText(s);
+  const today =
+    new Date().toISOString().split("T")[0];
 
-const cls=statusForSite(s);
+  let tag = "Upcoming";
+  let cls = "";
 
-return `
+  if(s.next < today){
 
-<div class="job">
+    tag = "Overdue";
+    cls = "red";
 
-<div class="jobtop">
+  }else if(s.next === today){
 
-<div>
+    tag = "Due Today";
+    cls = "red";
 
-<b>${s.name}</b>
+  }else{
 
-<div class="muted">
-${s.system} · ${s.frequency}
-</div>
+    const diff =
+      (new Date(s.next) - new Date()) / 86400000;
 
-</div>
+    if(diff <= 7){
 
-<span class="tag ${cls}">
-${status}
-</span>
+      tag = "Due Soon";
+      cls = "orange";
 
-</div>
+    }
 
-<div class="muted">
-Next service: ${formatDate(s.nextService)}
-</div>
+  }
 
-<div class="muted">
-AMC expiry: ${formatDate(s.amcExpiry)}
-</div>
+  return `
 
-</div>
+    <div class="job">
 
-`;
+      <div class="jobtop">
+
+        <div>
+
+          <b>${escapeHTML(s.name)}</b>
+
+          <div class="muted">
+            ${escapeHTML(s.system)}
+            ·
+            ${escapeHTML(s.frequency)}
+          </div>
+
+        </div>
+
+        <span class="tag ${cls}">
+          ${tag}
+        </span>
+
+      </div>
+
+      <div class="muted">
+        Next service:
+        ${formatDate(s.next)}
+      </div>
+
+      <div class="muted">
+        AMC expiry:
+        ${formatDate(s.expiry)}
+      </div>
+
+    </div>
+
+  `;
 
 }
-
 
 /* =========================
-   SITES
+   SITES PAGE
 ========================= */
 
-function sitePage(){
+function sitePage(searchText = ""){
 
-screen.innerHTML=`
+  const search =
+    searchText.toLowerCase();
 
-<div class="section">
+  const filtered = sites.filter(s =>
+    s.name.toLowerCase().includes(search) ||
+    s.client.toLowerCase().includes(search) ||
+    s.location.toLowerCase().includes(search)
+  );
 
-<div class="sectionhead">
+  screen.innerHTML = `
 
-<h2>Sites (${sites.length})</h2>
+    <div class="section">
 
-<button class="add" onclick="addSite()">
-+ Add
-</button>
+      <div class="sectionhead">
 
-</div>
+        <h2>
+          Sites (${sites.length})
+        </h2>
 
-<input
-class="search"
-id="siteSearch"
-placeholder="⌕ Search site or client"
-oninput="searchSites(this.value)"
->
+        <button
+          class="add"
+          onclick="addSite()">
+          + Add
+        </button>
 
-<div id="siteList">
+      </div>
 
-${siteCards(sites)}
+      <div class="search">
 
-</div>
+        <input
+          type="text"
+          placeholder="⌕ Search site or client"
+          value="${escapeAttribute(searchText)}"
+          oninput="sitePage(this.value)"
+        >
 
-</div>
+      </div>
 
-`;
+      ${
+        filtered.length
+        ?
+        filtered.map(siteCard).join("")
+        :
+        `<div class="site">
+          <b>No sites found</b>
+          <div class="muted">
+            Try another search.
+          </div>
+        </div>`
+      }
 
-}
+    </div>
 
-function siteCards(list){
-
-if(!list.length){
-
-return `<div class="empty">
-No sites found.
-</div>`;
-
-}
-
-return list.map(s=>`
-
-<div class="site">
-
-<div class="row">
-
-<div>
-
-<b>${s.name}</b>
-
-<div class="muted">
-${s.client}
-</div>
-
-</div>
-
-<span class="tag ${amcClass(s)}">
-${amcStatus(s)}
-</span>
-
-</div>
-
-<div class="muted">
-📍 ${s.location}
-</div>
-
-<div class="muted">
-🔥 ${s.system} · ${s.frequency}
-</div>
-
-<div class="muted">
-Next: ${formatDate(s.nextService)}
-</div>
-
-<div class="muted">
-AMC: ${formatDate(s.amcExpiry)}
-</div>
-
-<div style="display:flex;gap:7px;margin-top:10px">
-
-<button
-class="smallbtn edit"
-onclick="editSite(${s.id})">
-✏️ Edit
-</button>
-
-<button
-class="smallbtn delete"
-onclick="deleteSite(${s.id})">
-🗑️ Delete
-</button>
-
-</div>
-
-</div>
-
-`).join("");
+  `;
 
 }
 
-function searchSites(value){
+/* =========================
+   SITE CARD
+========================= */
 
-const q=value.toLowerCase();
+function siteCard(s){
 
-const filtered=sites.filter(s=>
-s.name.toLowerCase().includes(q) ||
-s.client.toLowerCase().includes(q) ||
-s.location.toLowerCase().includes(q) ||
-s.system.toLowerCase().includes(q)
-);
+  return `
 
-document.getElementById("siteList").innerHTML=siteCards(filtered);
+    <div class="site">
+
+      <div class="row">
+
+        <b>
+          ${escapeHTML(s.name)}
+        </b>
+
+        <span class="tag">
+          Active
+        </span>
+
+      </div>
+
+      <div class="muted">
+        ${escapeHTML(s.client)}
+      </div>
+
+      <div class="muted">
+        ${escapeHTML(s.location)}
+      </div>
+
+      <div class="muted">
+        System:
+        ${escapeHTML(s.system)}
+      </div>
+
+      <div class="muted">
+        Frequency:
+        ${escapeHTML(s.frequency)}
+      </div>
+
+      <div class="muted">
+        Next:
+        ${formatDate(s.next)}
+      </div>
+
+      <div class="muted">
+        AMC:
+        ${formatDate(s.expiry)}
+      </div>
+
+      <div class="actions">
+
+        <button
+          class="editBtn"
+          onclick="editSite(${s.id})">
+          ✏️ Edit
+        </button>
+
+        <button
+          class="deleteBtn"
+          onclick="deleteSite(${s.id})">
+          🗑️ Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
 
 }
-
 
 /* =========================
    ADD SITE
@@ -921,140 +836,9 @@ document.getElementById("siteList").innerHTML=siteCards(filtered);
 
 function addSite(){
 
-modal.innerHTML=`
-
-<div class="modal"
-onclick="if(event.target.className==='modal')modal.innerHTML=''">
-
-<div class="sheet">
-
-<h2>➕ Add New Site</h2>
-
-<label>Site Name</label>
-<input id="fName" placeholder="Example: ABC Building">
-
-<label>Client Name</label>
-<input id="fClient" placeholder="Example: ABC Properties">
-
-<label>Location</label>
-<input id="fLocation" placeholder="Example: Dubai">
-
-<label>Fire Protection System</label>
-
-<select id="fSystem">
-
-<option>Fire Alarm</option>
-<option>Fire Fighting</option>
-<option>FM200</option>
-<option>Foam</option>
-<option>VESDA</option>
-<option>Pre-Action</option>
-<option>Deluge</option>
-<option>Wet Riser</option>
-
-</select>
-
-<label>Maintenance Frequency</label>
-
-<select id="fFrequency">
-
-<option>Weekly</option>
-<option>Monthly</option>
-<option>Quarterly</option>
-<option>Half-Yearly</option>
-<option>Yearly</option>
-
-</select>
-
-<label>Next Maintenance Date</label>
-<input id="fNext" type="date">
-
-<label>AMC Expiry Date</label>
-<input id="fAMC" type="date">
-
-<button class="save" onclick="saveNewSite()">
-Save Site
-</button>
-
-<button class="cancel" onclick="modal.innerHTML=''">
-Cancel
-</button>
-
-</div>
-</div>
-
-`;
+  openSiteForm();
 
 }
-
-function saveNewSite(){
-
-const name=document.getElementById("fName").value.trim();
-
-const client=document.getElementById("fClient").value.trim();
-
-const location=document.getElementById("fLocation").value.trim();
-
-const system=document.getElementById("fSystem").value;
-
-const frequency=document.getElementById("fFrequency").value;
-
-const next=document.getElementById("fNext").value;
-
-const amc=document.getElementById("fAMC").value;
-
-if(!name){
-
-alert("Please enter the site name.");
-
-return;
-
-}
-
-if(!next){
-
-alert("Please select the next maintenance date.");
-
-return;
-
-}
-
-if(!amc){
-
-alert("Please select the AMC expiry date.");
-
-return;
-
-}
-
-sites.push({
-
-id:Date.now(),
-
-name:name,
-
-client:client||"Client not entered",
-
-location:location||"Location not entered",
-
-system:system,
-
-frequency:frequency,
-
-nextService:next,
-
-amcExpiry:amc
-
-});
-
-saveData();
-
-modal.innerHTML="";
-
-sitePage();
-
-}
-
 
 /* =========================
    EDIT SITE
@@ -1062,105 +846,229 @@ sitePage();
 
 function editSite(id){
 
-const s=sites.find(x=>x.id===id);
+  const site =
+    sites.find(s => s.id === id);
 
-if(!s)return;
+  if(!site) return;
 
-modal.innerHTML=`
-
-<div class="modal"
-onclick="if(event.target.className==='modal')modal.innerHTML=''">
-
-<div class="sheet">
-
-<h2>✏️ Edit Site</h2>
-
-<label>Site Name</label>
-<input id="eName" value="${escapeHTML(s.name)}">
-
-<label>Client Name</label>
-<input id="eClient" value="${escapeHTML(s.client)}">
-
-<label>Location</label>
-<input id="eLocation" value="${escapeHTML(s.location)}">
-
-<label>Fire Protection System</label>
-
-<select id="eSystem">
-
-${["Fire Alarm","Fire Fighting","FM200","Foam","VESDA","Pre-Action","Deluge","Wet Riser"]
-.map(x=>`<option ${x===s.system?"selected":""}>${x}</option>`).join("")}
-
-</select>
-
-<label>Maintenance Frequency</label>
-
-<select id="eFrequency">
-
-${["Weekly","Monthly","Quarterly","Half-Yearly","Yearly"]
-.map(x=>`<option ${x===s.frequency?"selected":""}>${x}</option>`).join("")}
-
-</select>
-
-<label>Next Maintenance Date</label>
-<input id="eNext" type="date" value="${s.nextService}">
-
-<label>AMC Expiry Date</label>
-<input id="eAMC" type="date" value="${s.amcExpiry}">
-
-<button class="save"
-onclick="updateSite(${id})">
-Save Changes
-</button>
-
-<button class="cancel"
-onclick="modal.innerHTML=''">
-Cancel
-</button>
-
-</div>
-</div>
-
-`;
+  openSiteForm(site);
 
 }
 
-function updateSite(id){
+/* =========================
+   FORM
+========================= */
 
-const s=sites.find(x=>x.id===id);
+function openSiteForm(site = null){
 
-if(!s)return;
+  const editing = !!site;
 
-s.name=document.getElementById("eName").value.trim();
+  modal.innerHTML = `
 
-s.client=document.getElementById("eClient").value.trim();
+    <div
+      class="modal"
+      onclick="
+        if(event.target.className === 'modal')
+        closeModal()
+      ">
 
-s.location=document.getElementById("eLocation").value.trim();
+      <div class="sheet">
 
-s.system=document.getElementById("eSystem").value;
+        <h2>
+          ${editing ? "Edit Site" : "Add New Site"}
+        </h2>
 
-s.frequency=document.getElementById("eFrequency").value;
+        <label>Site Name</label>
+        <input
+          id="siteName"
+          value="${editing ? escapeAttribute(site.name) : ""}"
+          placeholder="Enter site name">
 
-s.nextService=document.getElementById("eNext").value;
+        <label>Client Name</label>
+        <input
+          id="clientName"
+          value="${editing ? escapeAttribute(site.client) : ""}"
+          placeholder="Enter client name">
 
-s.amcExpiry=document.getElementById("eAMC").value;
+        <label>Location</label>
+        <input
+          id="location"
+          value="${editing ? escapeAttribute(site.location) : ""}"
+          placeholder="Dubai">
 
-if(!s.name){
+        <label>Fire Protection System</label>
 
-alert("Site name is required.");
+        <select id="system">
 
-return;
+          <option ${editing && site.system==="Fire Alarm" ? "selected":""}>
+            Fire Alarm
+          </option>
+
+          <option ${editing && site.system==="Fire Fighting" ? "selected":""}>
+            Fire Fighting
+          </option>
+
+          <option ${editing && site.system==="FM200" ? "selected":""}>
+            FM200
+          </option>
+
+          <option ${editing && site.system==="Foam" ? "selected":""}>
+            Foam
+          </option>
+
+          <option ${editing && site.system==="VESDA" ? "selected":""}>
+            VESDA
+          </option>
+
+        </select>
+
+        <label>Maintenance Frequency</label>
+
+        <select id="frequency">
+
+          <option ${editing && site.frequency==="Weekly" ? "selected":""}>
+            Weekly
+          </option>
+
+          <option ${editing && site.frequency==="Monthly" ? "selected":""}>
+            Monthly
+          </option>
+
+          <option ${editing && site.frequency==="Quarterly" ? "selected":""}>
+            Quarterly
+          </option>
+
+          <option ${editing && site.frequency==="Half-Yearly" ? "selected":""}>
+            Half-Yearly
+          </option>
+
+          <option ${editing && site.frequency==="Yearly" ? "selected":""}>
+            Yearly
+          </option>
+
+        </select>
+
+        <label>Next Maintenance</label>
+
+        <input
+          id="nextDate"
+          type="date"
+          value="${editing ? site.next : ""}">
+
+        <label>AMC Expiry</label>
+
+        <input
+          id="expiryDate"
+          type="date"
+          value="${editing ? site.expiry : ""}">
+
+        <button
+          class="save"
+          onclick="saveSite(${editing ? site.id : "null"})">
+
+          ${editing ? "Update Site" : "Save Site"}
+
+        </button>
+
+        <button
+          class="cancel"
+          onclick="closeModal()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
 
 }
 
-saveData();
+/* =========================
+   SAVE SITE
+========================= */
 
-modal.innerHTML="";
+function saveSite(id){
 
-sitePage();
+  const name =
+    document.getElementById("siteName").value.trim();
+
+  const client =
+    document.getElementById("clientName").value.trim();
+
+  const location =
+    document.getElementById("location").value.trim();
+
+  const system =
+    document.getElementById("system").value;
+
+  const frequency =
+    document.getElementById("frequency").value;
+
+  const next =
+    document.getElementById("nextDate").value;
+
+  const expiry =
+    document.getElementById("expiryDate").value;
+
+  if(!name){
+
+    alert("Please enter Site Name.");
+    return;
+
+  }
+
+  if(!client){
+
+    alert("Please enter Client Name.");
+    return;
+
+  }
+
+  if(id === null){
+
+    sites.push({
+
+      id:Date.now(),
+
+      name:name,
+      client:client,
+      location:location,
+      system:system,
+      frequency:frequency,
+      next:next,
+      expiry:expiry
+
+    });
+
+  }else{
+
+    const site =
+      sites.find(s => s.id === id);
+
+    if(site){
+
+      site.name = name;
+      site.client = client;
+      site.location = location;
+      site.system = system;
+      site.frequency = frequency;
+      site.next = next;
+      site.expiry = expiry;
+
+    }
+
+  }
+
+  saveData();
+
+  closeModal();
+
+  sitePage();
 
 }
-
 
 /* =========================
    DELETE SITE
@@ -1168,24 +1076,38 @@ sitePage();
 
 function deleteSite(id){
 
-const s=sites.find(x=>x.id===id);
+  const site =
+    sites.find(s => s.id === id);
 
-if(!s)return;
+  if(!site) return;
 
-const yes=confirm(
-"Delete "+s.name+"?\n\nThis cannot be undone."
-);
+  const confirmed =
+    confirm(
+      "Delete " +
+      site.name +
+      "?"
+    );
 
-if(!yes)return;
+  if(!confirmed) return;
 
-sites=sites.filter(x=>x.id!==id);
+  sites =
+    sites.filter(s => s.id !== id);
 
-saveData();
+  saveData();
 
-sitePage();
+  sitePage();
 
 }
 
+/* =========================
+   CLOSE MODAL
+========================= */
+
+function closeModal(){
+
+  modal.innerHTML = "";
+
+}
 
 /* =========================
    SCHEDULE
@@ -1193,90 +1115,70 @@ sitePage();
 
 function schedule(){
 
-const today=new Date();
+  screen.innerHTML = `
 
-const year=today.getFullYear();
+    <div class="section">
 
-const month=today.getMonth();
+      <div class="sectionhead">
 
-const monthName=today.toLocaleString("en-US",{month:"long"});
+        <h2>August 2026</h2>
 
-const first=new Date(year,month,1);
+        <span class="link">
+          Month
+        </span>
 
-const last=new Date(year,month+1,0);
+      </div>
 
-let start=first.getDay();
+      <div class="calendar">
 
-let html="";
+        <div class="week">
 
-for(let i=0;i<start;i++){
+          ${["S","M","T","W","T","F","S"]
+            .map(x => `<div>${x}</div>`)
+            .join("")}
 
-html+=`<div></div>`;
+        </div>
 
-}
+        <div class="days">
 
-for(let d=1;d<=last.getDate();d++){
+          ${Array.from(
+            {length:31},
+            (_,i) => {
 
-const isToday=d===today.getDate();
+              const day = i + 1;
 
-const date=`${year}-${String(month+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+              return `
+                <div class="${
+                  day === 23 ? "today" : ""
+                }">
+                  ${day}
+                </div>
+              `;
 
-const hasJob=sites.some(s=>s.nextService===date);
+            }
+          ).join("")}
 
-html+=`
+        </div>
 
-<div class="${isToday?"today":""} ${hasJob?"dot":""}">
-${d}
-</div>
+      </div>
 
-`;
+    </div>
 
-}
+    <div class="section">
 
-const jobs=[...sites]
-.sort((a,b)=>new Date(a.nextService)-new Date(b.nextService))
-.slice(0,10);
+      <h2>
+        Maintenance Schedule
+      </h2>
 
-screen.innerHTML=`
+      ${
+        sites.map(job).join("")
+      }
 
-<div class="section">
+    </div>
 
-<div class="sectionhead">
-<h2>${monthName} ${year}</h2>
-<span class="link">${sites.length} sites</span>
-</div>
-
-<div class="calendar">
-
-<div class="week">
-
-${["S","M","T","W","T","F","S"]
-.map(x=>`<div>${x}</div>`).join("")}
-
-</div>
-
-<div class="days">
-${html}
-</div>
-
-</div>
-
-</div>
-
-<div class="section">
-
-<h2>Scheduled Jobs</h2>
-
-${jobs.length
-?jobs.map(job).join("")
-:`<div class="empty">No scheduled jobs.</div>`}
-
-</div>
-
-`;
+  `;
 
 }
-
 
 /* =========================
    AMC
@@ -1284,67 +1186,63 @@ ${jobs.length
 
 function amc(){
 
-const sorted=[...sites]
-.sort((a,b)=>new Date(a.amcExpiry)-new Date(b.amcExpiry));
+  screen.innerHTML = `
 
-screen.innerHTML=`
+    <div class="section">
 
-<div class="section">
+      <div class="sectionhead">
 
-<div class="sectionhead">
+        <h2>AMC Contracts</h2>
 
-<h2>AMC Contracts</h2>
+        <span class="link">
+          ${sites.length} contracts
+        </span>
 
-<span class="link">
-${sites.filter(s=>{
+      </div>
 
-const d=daysFromToday(s.amcExpiry);
+      ${
+        sites.map(s => `
 
-return d>=0&&d<=30;
+          <div class="site">
 
-}).length} expiring soon
-</span>
+            <div class="row">
 
-</div>
+              <b>
+                ${escapeHTML(s.name)}
+              </b>
 
-${sorted.length
-?sorted.map(s=>`
+              <span class="tag">
+                Active
+              </span>
 
-<div class="site">
+            </div>
 
-<div class="row">
+            <div class="muted">
+              ${escapeHTML(s.client)}
+            </div>
 
-<div>
-<b>${s.name}</b>
-<div class="muted">${s.client}</div>
-</div>
+            <div style="margin-top:8px">
 
-<span class="tag ${amcClass(s)}">
-${amcStatus(s)}
-</span>
+              Expiry:
+              <b>${formatDate(s.expiry)}</b>
 
-</div>
+            </div>
 
-<div style="margin-top:8px">
-Expiry:
-<b>${formatDate(s.amcExpiry)}</b>
-</div>
+            <div class="muted">
+              System:
+              ${escapeHTML(s.system)}
+            </div>
 
-<div class="muted">
-System: ${s.system}
-</div>
+          </div>
 
-</div>
+        `).join("")
+      }
 
-`).join("")
-:`<div class="empty">No AMC contracts.</div>`}
+    </div>
 
-</div>
-
-`;
+  `;
 
 }
-
 
 /* =========================
    MORE
@@ -1352,246 +1250,102 @@ System: ${s.system}
 
 function more(){
 
-screen.innerHTML=`
+  screen.innerHTML = `
 
-<div class="section">
+    <div class="section">
 
-<h2>More</h2>
+      <h2>More</h2>
 
-<div class="site"
-onclick="historyPage()">
-<b>📝 Maintenance History</b>
-<div class="muted">
-Completed maintenance records
-</div>
-</div>
+      <div class="site">
+        <b>⚠️ Defects & Quotations</b>
+        <div class="muted">
+          Manage defects and quotations
+        </div>
+      </div>
 
-<div class="site"
-onclick="reportsPage()">
-<b>📊 Reports</b>
-<div class="muted">
-Maintenance and site statistics
-</div>
-</div>
+      <div class="site">
+        <b>📝 Service Reports</b>
+        <div class="muted">
+          View maintenance service reports
+        </div>
+      </div>
 
-<div class="site">
-<b>🔔 Notifications</b>
-<div class="muted">
-Dashboard alerts are active
-</div>
-</div>
+      <div class="site">
+        <b>🔔 Notifications</b>
+        <div class="muted">
+          Maintenance reminders
+        </div>
+      </div>
 
-<div class="site">
-<b>👷 Technicians</b>
-<div class="muted">
-Technician management — coming next
-</div>
-</div>
+      <div class="site">
+        <b>👷 Technicians</b>
+        <div class="muted">
+          Manage technicians
+        </div>
+      </div>
 
-<div class="site">
-<b>⚙️ Settings</b>
-<div class="muted">
-FireCare app settings
-</div>
-</div>
+      <div class="site">
+        <b>📊 Reports</b>
+        <div class="muted">
+          Maintenance and AMC reports
+        </div>
+      </div>
 
-</div>
+      <div class="site">
+        <b>⚙️ Settings</b>
+        <div class="muted">
+          App settings
+        </div>
+      </div>
 
-`;
+    </div>
+
+  `;
 
 }
-
 
 /* =========================
-   HISTORY
+   HELPERS
 ========================= */
 
-function historyPage(){
+function formatDate(date){
 
-screen.innerHTML=`
+  if(!date) return "-";
 
-<div class="section">
+  const parts =
+    date.split("-");
 
-<div class="sectionhead">
+  if(parts.length !== 3)
+    return date;
 
-<h2>Maintenance History</h2>
-
-<button class="smallbtn edit"
-onclick="page('more')">
-Back
-</button>
-
-</div>
-
-${history.length
-?history.slice().reverse().map(h=>`
-
-<div class="history">
-
-<b>${h.site}</b>
-
-<div class="muted">
-${h.system}
-</div>
-
-<div class="muted">
-Completed: ${formatDate(h.date)}
-</div>
-
-</div>
-
-`).join("")
-:`<div class="empty">
-No completed maintenance yet.
-</div>`}
-
-</div>
-
-`;
+  return parts[2] + "/" +
+         parts[1] + "/" +
+         parts[0];
 
 }
 
+function escapeHTML(value){
 
-/* =========================
-   COMPLETE JOB
-========================= */
-
-function completeJob(id){
-
-const s=sites.find(x=>x.id===id);
-
-if(!s)return;
-
-history.push({
-
-site:s.name,
-
-system:s.system,
-
-date:new Date().toISOString().slice(0,10)
-
-});
-
-saveData();
-
-alert("Maintenance marked as completed.");
-
-home();
+  return String(value || "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
 
 }
 
+function escapeAttribute(value){
 
-/* =========================
-   REPORTS
-========================= */
-
-function reportsPage(){
-
-const activeAMC=sites.filter(s=>daysFromToday(s.amcExpiry)>=0).length;
-
-const expiringAMC=sites.filter(s=>{
-
-const d=daysFromToday(s.amcExpiry);
-
-return d>=0&&d<=30;
-
-}).length;
-
-const overdue=sites.filter(s=>daysFromToday(s.nextService)<0).length;
-
-screen.innerHTML=`
-
-<div class="section">
-
-<div class="sectionhead">
-
-<h2>Reports</h2>
-
-<button class="smallbtn edit"
-onclick="page('more')">
-Back
-</button>
-
-</div>
-
-<div class="report">
-
-<b>Total Sites</b>
-
-<div class="num">
-${sites.length}
-</div>
-
-</div>
-
-<div class="report">
-
-<b>Active AMC</b>
-
-<div class="num">
-${activeAMC}
-</div>
-
-</div>
-
-<div class="report">
-
-<b>AMC Expiring Soon</b>
-
-<div class="num">
-${expiringAMC}
-</div>
-
-</div>
-
-<div class="report">
-
-<b>Overdue Maintenance</b>
-
-<div class="num">
-${overdue}
-</div>
-
-</div>
-
-<div class="report">
-
-<b>Completed Maintenance</b>
-
-<div class="num">
-${history.length}
-</div>
-
-</div>
-
-</div>
-
-`;
+  return escapeHTML(value);
 
 }
-
-
-/* =========================
-   SECURITY HELPER
-========================= */
-
-function escapeHTML(text){
-
-return String(text)
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
-
-}
-
 
 /* =========================
    START APP
 ========================= */
 
-saveData();
+loadData();
 
 home();
 
