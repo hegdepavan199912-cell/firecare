@@ -11,347 +11,252 @@
 
 <style>
 :root{
-  --bg:#f4f6fa;
-  --card:#fff;
-  --ink:#101827;
-  --muted:#687386;
-  --blue:#2563eb;
-  --line:#e7ebf1;
-  --red:#dc2626;
-  --green:#16a34a;
+--bg:#f4f6fa;
+--card:#fff;
+--ink:#101827;
+--muted:#687386;
+--blue:#2563eb;
+--line:#e7ebf1;
 }
 
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  background:#dfe4ec;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial;
-  color:var(--ink);
+margin:0;
+background:#dfe4ec;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial;
+color:var(--ink);
 }
 
 .phone{
-  max-width:430px;
-  margin:0 auto;
-  min-height:100vh;
-  background:var(--bg);
-  position:relative;
-  padding-bottom:90px;
+max-width:430px;
+margin:0 auto;
+min-height:100vh;
+background:var(--bg);
+position:relative;
+padding-bottom:90px;
 }
 
 .top{
-  background:#0b1220;
-  color:white;
-  padding:calc(env(safe-area-inset-top) + 18px) 20px 22px;
-  border-radius:0 0 24px 24px;
+background:#0b1220;
+color:white;
+padding:calc(env(safe-area-inset-top) + 18px) 20px 22px;
+border-radius:0 0 24px 24px;
 }
 
-.top .small{
-  font-size:13px;
-  color:#aeb9c9;
-}
+.top .small{font-size:13px;color:#aeb9c9}
+.top h1{margin:4px 0 0;font-size:25px}
+.top p{margin:5px 0 0;color:#c8d1df;font-size:13px}
 
-.top h1{
-  margin:4px 0 0;
-  font-size:25px;
-}
-
-.top p{
-  margin:5px 0 0;
-  color:#c8d1df;
-  font-size:13px;
-}
-
-.content{
-  padding:16px;
-}
+.content{padding:16px}
 
 .greet{
-  font-size:14px;
-  color:var(--muted);
-  margin:2px 0 12px;
+font-size:14px;
+color:var(--muted);
+margin:2px 0 12px;
 }
 
 .cards{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
 }
 
 .card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:14px;
-  box-shadow:0 3px 12px #14213d08;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:17px;
+padding:14px;
+box-shadow:0 3px 12px #14213d08;
 }
 
-.num{
-  font-size:25px;
-  font-weight:750;
-}
+.num{font-size:25px;font-weight:750}
+.lab{font-size:12px;color:var(--muted);margin-top:4px}
 
-.lab{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.section{
-  margin-top:20px;
-}
+.section{margin-top:20px}
 
 .sectionhead{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:9px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:9px;
 }
 
-.section h2{
-  font-size:17px;
-  margin:0;
-}
-
-.link{
-  font-size:12px;
-  color:var(--blue);
-}
-
-.job{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:14px;
-  margin:9px 0;
-}
-
-.jobtop{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-}
-
-.job b{
-  font-size:15px;
-}
-
-.muted{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.tag{
-  font-size:10px;
-  padding:5px 8px;
-  border-radius:20px;
-  background:#dcfce7;
-  color:#166534;
-  height:max-content;
-  white-space:nowrap;
-}
-
-.tag.orange{
-  background:#fff1db;
-  color:#9a5b00;
-}
-
-.tag.red{
-  background:#fee2e2;
-  color:#a61b1b;
-}
+.section h2{font-size:17px;margin:0}
 
 .add{
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:11px;
-  padding:9px 12px;
-  font-weight:600;
+background:var(--blue);
+color:white;
+border:0;
+border-radius:11px;
+padding:9px 12px;
+font-weight:600;
 }
 
 .search{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-  margin-bottom:12px;
+background:white;
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px;
+margin-bottom:12px;
 }
 
 .search input{
-  border:0;
-  outline:0;
-  width:100%;
-  font-size:14px;
-  background:transparent;
+width:100%;
+border:0;
+outline:0;
+font-size:14px;
 }
 
 .site{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:14px;
-  margin:9px 0;
+background:#fff;
+border:1px solid var(--line);
+border-radius:16px;
+padding:14px;
+margin:9px 0;
 }
 
 .row{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+
+.muted{
+font-size:12px;
+color:var(--muted);
+margin-top:4px;
+}
+
+.tag{
+font-size:10px;
+padding:5px 8px;
+border-radius:20px;
+background:#dcfce7;
+color:#166534;
+height:max-content;
 }
 
 .actions{
-  display:flex;
-  gap:8px;
-  margin-top:12px;
+display:flex;
+gap:8px;
+margin-top:12px;
 }
 
-.editBtn,
-.deleteBtn{
-  flex:1;
-  border:0;
-  border-radius:9px;
-  padding:9px;
-  font-weight:600;
+.editBtn,.deleteBtn{
+flex:1;
+border:0;
+border-radius:9px;
+padding:9px;
+font-weight:600;
 }
 
 .editBtn{
-  background:#e8f0ff;
-  color:#2563eb;
+background:#e8f0ff;
+color:#2563eb;
 }
 
 .deleteBtn{
-  background:#fee2e2;
-  color:#dc2626;
-}
-
-.calendar{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:14px;
-}
-
-.week,.days{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:5px;
-  text-align:center;
-}
-
-.week{
-  font-size:10px;
-  color:var(--muted);
-  margin-bottom:7px;
-}
-
-.days div{
-  padding:9px 2px;
-  border-radius:10px;
-  font-size:12px;
-}
-
-.days .today{
-  background:#2563eb;
-  color:white;
-  font-weight:bold;
+background:#fee2e2;
+color:#dc2626;
 }
 
 .bottom{
-  position:fixed;
-  bottom:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(430px,100%);
-  height:78px;
-  background:rgba(255,255,255,.96);
-  backdrop-filter:blur(16px);
-  border-top:1px solid var(--line);
-  display:flex;
-  justify-content:space-around;
-  padding:9px 4px calc(env(safe-area-inset-bottom) + 8px);
-  z-index:5;
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:min(430px,100%);
+height:78px;
+background:rgba(255,255,255,.96);
+backdrop-filter:blur(16px);
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-around;
+padding:9px 4px calc(env(safe-area-inset-bottom) + 8px);
+z-index:5;
 }
 
 .bottom button{
-  border:0;
-  background:none;
-  color:#7b8493;
-  font-size:10px;
-  min-width:62px;
+border:0;
+background:none;
+color:#7b8493;
+font-size:10px;
+min-width:62px;
 }
 
 .bottom button span{
-  display:block;
-  font-size:21px;
-  margin-bottom:2px;
+display:block;
+font-size:21px;
+margin-bottom:2px;
 }
 
 .bottom button.active{
-  color:#2563eb;
-  font-weight:700;
+color:#2563eb;
+font-weight:700;
 }
 
 .modal{
-  position:fixed;
-  inset:0;
-  background:#0008;
-  z-index:10;
-  display:flex;
-  align-items:flex-end;
+position:fixed;
+inset:0;
+background:#0008;
+z-index:10;
+display:flex;
+align-items:flex-end;
 }
 
 .sheet{
-  width:min(430px,100%);
-  margin:auto;
-  background:white;
-  border-radius:22px 22px 0 0;
-  padding:20px;
-  max-height:90vh;
-  overflow:auto;
+width:min(430px,100%);
+margin:auto;
+background:white;
+border-radius:22px 22px 0 0;
+padding:20px;
+max-height:90vh;
+overflow:auto;
 }
 
-.sheet h2{
-  margin:0 0 12px;
-}
+.sheet h2{margin:0 0 12px}
 
 .sheet label{
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin-top:7px;
+display:block;
+font-size:12px;
+color:var(--muted);
+margin-top:7px;
 }
 
-.sheet input,
-.sheet select{
-  width:100%;
-  padding:12px;
-  border:1px solid #d8dee8;
-  border-radius:10px;
-  margin:5px 0 10px;
-  font:inherit;
+.sheet input,.sheet select{
+width:100%;
+padding:12px;
+border:1px solid #d8dee8;
+border-radius:10px;
+margin:5px 0 10px;
+font:inherit;
 }
 
 .save{
-  width:100%;
-  background:#2563eb;
-  color:white;
-  border:0;
-  border-radius:11px;
-  padding:12px;
-  font-weight:700;
+width:100%;
+background:#2563eb;
+color:white;
+border:0;
+border-radius:11px;
+padding:12px;
+font-weight:700;
 }
 
 .cancel{
-  width:100%;
-  background:#eef1f5;
-  color:#333;
-  border:0;
-  border-radius:11px;
-  padding:12px;
-  margin-top:8px;
-  font-weight:600;
+width:100%;
+background:#eef1f5;
+border:0;
+border-radius:11px;
+padding:12px;
+margin-top:8px;
+font-weight:600;
+}
+
+.loading{
+text-align:center;
+padding:30px;
+color:var(--muted);
 }
 </style>
 </head>
@@ -361,993 +266,982 @@ body{
 <div class="phone">
 
 <header class="top">
-  <div class="small">FIRE PROTECTION • AMC</div>
-  <h1>FireCare</h1>
-  <p>Maintenance Management</p>
+<div class="small">FIRE PROTECTION • AMC</div>
+<h1>FireCare</h1>
+<p>Maintenance Management</p>
 </header>
 
-<main class="content" id="screen"></main>
+<main class="content" id="screen">
+<div class="loading">Loading FireCare...</div>
+</main>
 
 <nav class="bottom">
-  <button onclick="page('home')" id="home" class="active">
-    <span>⌂</span>Dashboard
-  </button>
 
-  <button onclick="page('sites')" id="sites">
-    <span>▦</span>Sites
-  </button>
+<button onclick="page('home')" id="home" class="active">
+<span>⌂</span>Dashboard
+</button>
 
-  <button onclick="page('schedule')" id="schedule">
-    <span>◷</span>Schedule
-  </button>
+<button onclick="page('sites')" id="sites">
+<span>▦</span>Sites
+</button>
 
-  <button onclick="page('amc')" id="amc">
-    <span>▤</span>AMC
-  </button>
+<button onclick="page('schedule')" id="schedule">
+<span>◷</span>Schedule
+</button>
 
-  <button onclick="page('more')" id="more">
-    <span>☰</span>More
-  </button>
+<button onclick="page('amc')" id="amc">
+<span>▤</span>AMC
+</button>
+
+<button onclick="page('more')" id="more">
+<span>☰</span>More
+</button>
+
 </nav>
-
 </div>
 
 <div id="modal"></div>
 
-<script>
+<script type="module">
 
-/* =========================
-   IMPORTANT ELEMENTS
-========================= */
+/* =====================================
+   FIREBASE
+===================================== */
 
-const screen = document.getElementById("screen");
-const modal = document.getElementById("modal");
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-/* =========================
-   DEFAULT SITES
-========================= */
+import {
+getFirestore,
+collection,
+getDocs,
+addDoc,
+updateDoc,
+deleteDoc,
+doc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const defaultSites = [
-  {
-    id:1,
-    name:"ABC Building",
-    client:"ABC Properties",
-    location:"Dubai",
-    system:"Fire Alarm",
-    frequency:"Quarterly",
-    next:"2026-08-25",
-    expiry:"2026-12-31"
-  },
-  {
-    id:2,
-    name:"XYZ Tower",
-    client:"XYZ Group",
-    location:"Dubai",
-    system:"Fire Fighting",
-    frequency:"Monthly",
-    next:"2026-08-24",
-    expiry:"2026-11-30"
-  },
-  {
-    id:3,
-    name:"DEF Warehouse",
-    client:"DEF Logistics",
-    location:"Dubai",
-    system:"FM200",
-    frequency:"Weekly",
-    next:"2026-08-22",
-    expiry:"2026-09-15"
-  },
-  {
-    id:4,
-    name:"GHI Residence",
-    client:"GHI Properties",
-    location:"Dubai",
-    system:"Fire Alarm",
-    frequency:"Quarterly",
-    next:"2026-08-28",
-    expiry:"2027-01-20"
-  }
-];
 
-/* =========================
-   LOAD / SAVE
-========================= */
+const firebaseConfig = {
+
+apiKey:"AIzaSyCCKTrpPHbhAK1G2K15SOFEgnPJoSVzAFs",
+
+authDomain:"firecare-51192.firebaseapp.com",
+
+projectId:"firecare-51192",
+
+storageBucket:"firecare-51192.firebasestorage.app",
+
+messagingSenderId:"931647578994",
+
+appId:"1:931647578994:web:6df4a3aaa6d98df799b3eb"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const screen =
+document.getElementById("screen");
+
+const modal =
+document.getElementById("modal");
+
+
+/* =====================================
+   DATA
+===================================== */
 
 let sites = [];
 
-function loadData(){
+const sitesCollection =
+collection(db,"sites");
 
-  try{
 
-    const saved = localStorage.getItem("firecare_sites");
+/* =====================================
+   LOAD SITES FROM FIREBASE
+===================================== */
 
-    if(saved){
+async function loadSites(){
 
-      sites = JSON.parse(saved);
+try{
 
-    }else{
+screen.innerHTML =
+`<div class="loading">Loading sites...</div>`;
 
-      sites = defaultSites;
+const snapshot =
+await getDocs(sitesCollection);
 
-      saveData();
+sites = [];
 
-    }
+snapshot.forEach(item => {
 
-  }catch(error){
+sites.push({
 
-    sites = defaultSites;
+id:item.id,
+...item.data()
 
-  }
+});
+
+});
+
+home();
+
+}catch(error){
+
+console.error(error);
+
+screen.innerHTML = `
+
+<div class="site">
+
+<b>Unable to load Firebase data</b>
+
+<div class="muted">
+${error.message}
+</div>
+
+</div>
+
+`;
 
 }
 
-function saveData(){
-
-  localStorage.setItem(
-    "firecare_sites",
-    JSON.stringify(sites)
-  );
-
 }
 
-/* =========================
+
+/* =====================================
    NAVIGATION
-========================= */
+===================================== */
 
 function nav(id){
 
-  document
-    .querySelectorAll(".bottom button")
-    .forEach(x => x.classList.remove("active"));
+document
+.querySelectorAll(".bottom button")
+.forEach(x =>
+x.classList.remove("active")
+);
 
-  const btn = document.getElementById(id);
+const button =
+document.getElementById(id);
 
-  if(btn){
-    btn.classList.add("active");
-  }
-
-}
-
-function page(p){
-
-  nav(p === "home" ? "home" : p);
-
-  if(p === "home") home();
-  if(p === "sites") sitePage();
-  if(p === "schedule") schedule();
-  if(p === "amc") amc();
-  if(p === "more") more();
+if(button)
+button.classList.add("active");
 
 }
 
-/* =========================
+
+window.page = function(p){
+
+nav(p === "home" ? "home" : p);
+
+if(p==="home") home();
+if(p==="sites") sitePage();
+if(p==="schedule") schedule();
+if(p==="amc") amc();
+if(p==="more") more();
+
+};
+
+
+/* =====================================
    DASHBOARD
-========================= */
+===================================== */
 
 function home(){
 
-  const today = new Date()
-    .toISOString()
-    .split("T")[0];
+screen.innerHTML = `
 
-  const overdue = sites.filter(
-    s => s.next < today
-  ).length;
+<div class="greet">
+Good morning 👋
+</div>
 
-  const dueToday = sites.filter(
-    s => s.next === today
-  ).length;
+<div class="cards">
 
-  const now = new Date();
+<div class="card">
+<div class="num">${sites.length}</div>
+<div class="lab">Total Sites</div>
+</div>
 
-  const expiring = sites.filter(s => {
+<div class="card">
+<div class="num">0</div>
+<div class="lab">Overdue</div>
+</div>
 
-    const d = new Date(s.expiry);
-    const diff = (d - now) / 86400000;
+<div class="card">
+<div class="num">0</div>
+<div class="lab">Due Today</div>
+</div>
 
-    return diff >= 0 && diff <= 90;
+<div class="card">
+<div class="num">0</div>
+<div class="lab">AMC Expiring</div>
+</div>
 
-  }).length;
+</div>
 
-  screen.innerHTML = `
+<div class="section">
 
-    <div class="greet">
-      Good morning 👋
-    </div>
+<div class="sectionhead">
+<h2>Sites</h2>
+</div>
 
-    <div class="cards">
+${
+sites.length
+?
+sites.slice(0,3).map(job).join("")
+:
+`
+<div class="site">
+<b>No sites yet</b>
+<div class="muted">
+Tap Sites → + Add to create your first site.
+</div>
+</div>
+`
+}
 
-      <div class="card">
-        <div class="num">${sites.length}</div>
-        <div class="lab">Total Sites</div>
-      </div>
+</div>
 
-      <div class="card">
-        <div class="num">${overdue}</div>
-        <div class="lab">Overdue</div>
-      </div>
-
-      <div class="card">
-        <div class="num">${dueToday}</div>
-        <div class="lab">Due Today</div>
-      </div>
-
-      <div class="card">
-        <div class="num">${expiring}</div>
-        <div class="lab">AMC Expiring</div>
-      </div>
-
-    </div>
-
-    <div class="section">
-
-      <div class="sectionhead">
-        <h2>Today's Maintenance</h2>
-      </div>
-
-      ${
-        sites
-        .filter(s => s.next === today)
-        .map(job)
-        .join("")
-        ||
-        `<div class="site">
-          <div class="muted">
-            No maintenance due today.
-          </div>
-        </div>`
-      }
-
-    </div>
-
-    <div class="section">
-
-      <div class="sectionhead">
-        <h2>Upcoming</h2>
-      </div>
-
-      ${
-        sites
-        .slice(0,3)
-        .map(job)
-        .join("")
-      }
-
-    </div>
-  `;
+`;
 
 }
 
-/* =========================
+
+/* =====================================
    JOB CARD
-========================= */
+===================================== */
 
 function job(s){
 
-  const today =
-    new Date().toISOString().split("T")[0];
+return `
 
-  let tag = "Upcoming";
-  let cls = "";
+<div class="site">
 
-  if(s.next < today){
+<div class="row">
 
-    tag = "Overdue";
-    cls = "red";
+<b>${escapeHTML(s.name)}</b>
 
-  }else if(s.next === today){
+<span class="tag">
+Active
+</span>
 
-    tag = "Due Today";
-    cls = "red";
+</div>
 
-  }else{
+<div class="muted">
+${escapeHTML(s.client || "")}
+</div>
 
-    const diff =
-      (new Date(s.next) - new Date()) / 86400000;
+<div class="muted">
+System: ${escapeHTML(s.system || "")}
+</div>
 
-    if(diff <= 7){
+<div class="muted">
+Next maintenance:
+${formatDate(s.next)}
+</div>
 
-      tag = "Due Soon";
-      cls = "orange";
+<div class="muted">
+AMC expiry:
+${formatDate(s.expiry)}
+</div>
 
-    }
+</div>
 
-  }
-
-  return `
-
-    <div class="job">
-
-      <div class="jobtop">
-
-        <div>
-
-          <b>${escapeHTML(s.name)}</b>
-
-          <div class="muted">
-            ${escapeHTML(s.system)}
-            ·
-            ${escapeHTML(s.frequency)}
-          </div>
-
-        </div>
-
-        <span class="tag ${cls}">
-          ${tag}
-        </span>
-
-      </div>
-
-      <div class="muted">
-        Next service:
-        ${formatDate(s.next)}
-      </div>
-
-      <div class="muted">
-        AMC expiry:
-        ${formatDate(s.expiry)}
-      </div>
-
-    </div>
-
-  `;
+`;
 
 }
 
-/* =========================
-   SITES PAGE
-========================= */
 
-function sitePage(searchText = ""){
+/* =====================================
+   SITES
+===================================== */
 
-  const search =
-    searchText.toLowerCase();
+window.sitePage = function(searchText=""){
 
-  const filtered = sites.filter(s =>
-    s.name.toLowerCase().includes(search) ||
-    s.client.toLowerCase().includes(search) ||
-    s.location.toLowerCase().includes(search)
-  );
+const search =
+searchText.toLowerCase();
 
-  screen.innerHTML = `
+const filtered =
+sites.filter(s =>
 
-    <div class="section">
+(s.name || "").toLowerCase().includes(search) ||
 
-      <div class="sectionhead">
+(s.client || "").toLowerCase().includes(search) ||
 
-        <h2>
-          Sites (${sites.length})
-        </h2>
+(s.location || "").toLowerCase().includes(search)
 
-        <button
-          class="add"
-          onclick="addSite()">
-          + Add
-        </button>
+);
 
-      </div>
 
-      <div class="search">
+screen.innerHTML = `
 
-        <input
-          type="text"
-          placeholder="⌕ Search site or client"
-          value="${escapeAttribute(searchText)}"
-          oninput="sitePage(this.value)"
-        >
+<div class="section">
 
-      </div>
+<div class="sectionhead">
 
-      ${
-        filtered.length
-        ?
-        filtered.map(siteCard).join("")
-        :
-        `<div class="site">
-          <b>No sites found</b>
-          <div class="muted">
-            Try another search.
-          </div>
-        </div>`
-      }
+<h2>
+Sites (${sites.length})
+</h2>
 
-    </div>
+<button
+class="add"
+onclick="addSite()">
++ Add
+</button>
 
-  `;
+</div>
 
+
+<div class="search">
+
+<input
+placeholder="⌕ Search site or client"
+value="${escapeAttribute(searchText)}"
+oninput="sitePage(this.value)">
+
+</div>
+
+
+${
+filtered.length
+?
+filtered.map(siteCard).join("")
+:
+`
+<div class="site">
+
+<b>No sites found</b>
+
+<div class="muted">
+Tap + Add to create a site.
+</div>
+
+</div>
+`
 }
 
-/* =========================
+</div>
+
+`;
+
+};
+
+
+/* =====================================
    SITE CARD
-========================= */
+===================================== */
 
 function siteCard(s){
 
-  return `
+return `
 
-    <div class="site">
+<div class="site">
 
-      <div class="row">
+<div class="row">
 
-        <b>
-          ${escapeHTML(s.name)}
-        </b>
+<b>
+${escapeHTML(s.name)}
+</b>
 
-        <span class="tag">
-          Active
-        </span>
+<span class="tag">
+Active
+</span>
 
-      </div>
+</div>
 
-      <div class="muted">
-        ${escapeHTML(s.client)}
-      </div>
+<div class="muted">
+${escapeHTML(s.client || "")}
+</div>
 
-      <div class="muted">
-        ${escapeHTML(s.location)}
-      </div>
+<div class="muted">
+${escapeHTML(s.location || "")}
+</div>
 
-      <div class="muted">
-        System:
-        ${escapeHTML(s.system)}
-      </div>
+<div class="muted">
+System:
+${escapeHTML(s.system || "")}
+</div>
 
-      <div class="muted">
-        Frequency:
-        ${escapeHTML(s.frequency)}
-      </div>
+<div class="muted">
+Frequency:
+${escapeHTML(s.frequency || "")}
+</div>
 
-      <div class="muted">
-        Next:
-        ${formatDate(s.next)}
-      </div>
+<div class="muted">
+Next:
+${formatDate(s.next)}
+</div>
 
-      <div class="muted">
-        AMC:
-        ${formatDate(s.expiry)}
-      </div>
+<div class="muted">
+AMC:
+${formatDate(s.expiry)}
+</div>
 
-      <div class="actions">
 
-        <button
-          class="editBtn"
-          onclick="editSite(${s.id})">
-          ✏️ Edit
-        </button>
+<div class="actions">
 
-        <button
-          class="deleteBtn"
-          onclick="deleteSite(${s.id})">
-          🗑️ Delete
-        </button>
+<button
+class="editBtn"
+onclick="editSite('${s.id}')">
+✏️ Edit
+</button>
 
-      </div>
+<button
+class="deleteBtn"
+onclick="deleteSite('${s.id}')">
+🗑️ Delete
+</button>
 
-    </div>
+</div>
 
-  `;
+</div>
 
-}
-
-/* =========================
-   ADD SITE
-========================= */
-
-function addSite(){
-
-  openSiteForm();
+`;
 
 }
 
-/* =========================
-   EDIT SITE
-========================= */
 
-function editSite(id){
+/* =====================================
+   ADD
+===================================== */
 
-  const site =
-    sites.find(s => s.id === id);
+window.addSite = function(){
 
-  if(!site) return;
+openSiteForm();
 
-  openSiteForm(site);
+};
 
-}
 
-/* =========================
+/* =====================================
+   EDIT
+===================================== */
+
+window.editSite = function(id){
+
+const site =
+sites.find(s => s.id === id);
+
+if(!site) return;
+
+openSiteForm(site);
+
+};
+
+
+/* =====================================
    FORM
-========================= */
+===================================== */
 
-function openSiteForm(site = null){
+function openSiteForm(site=null){
 
-  const editing = !!site;
+const editing =
+site !== null;
 
-  modal.innerHTML = `
 
-    <div
-      class="modal"
-      onclick="
-        if(event.target.className === 'modal')
-        closeModal()
-      ">
+modal.innerHTML = `
 
-      <div class="sheet">
+<div
+class="modal"
+onclick="
+if(event.target.className==='modal')
+closeModal()
+">
 
-        <h2>
-          ${editing ? "Edit Site" : "Add New Site"}
-        </h2>
+<div class="sheet">
 
-        <label>Site Name</label>
-        <input
-          id="siteName"
-          value="${editing ? escapeAttribute(site.name) : ""}"
-          placeholder="Enter site name">
+<h2>
+${editing ? "Edit Site" : "Add New Site"}
+</h2>
 
-        <label>Client Name</label>
-        <input
-          id="clientName"
-          value="${editing ? escapeAttribute(site.client) : ""}"
-          placeholder="Enter client name">
 
-        <label>Location</label>
-        <input
-          id="location"
-          value="${editing ? escapeAttribute(site.location) : ""}"
-          placeholder="Dubai">
+<label>Site Name</label>
 
-        <label>Fire Protection System</label>
+<input
+id="siteName"
+placeholder="Site name"
+value="${editing ? escapeAttribute(site.name) : ""}">
 
-        <select id="system">
 
-          <option ${editing && site.system==="Fire Alarm" ? "selected":""}>
-            Fire Alarm
-          </option>
+<label>Client Name</label>
 
-          <option ${editing && site.system==="Fire Fighting" ? "selected":""}>
-            Fire Fighting
-          </option>
+<input
+id="clientName"
+placeholder="Client name"
+value="${editing ? escapeAttribute(site.client || "") : ""}">
 
-          <option ${editing && site.system==="FM200" ? "selected":""}>
-            FM200
-          </option>
 
-          <option ${editing && site.system==="Foam" ? "selected":""}>
-            Foam
-          </option>
+<label>Location</label>
 
-          <option ${editing && site.system==="VESDA" ? "selected":""}>
-            VESDA
-          </option>
+<input
+id="location"
+placeholder="Dubai"
+value="${editing ? escapeAttribute(site.location || "") : ""}">
 
-        </select>
 
-        <label>Maintenance Frequency</label>
+<label>System</label>
 
-        <select id="frequency">
+<select id="system">
 
-          <option ${editing && site.frequency==="Weekly" ? "selected":""}>
-            Weekly
-          </option>
+<option>Fire Alarm</option>
+<option>Fire Fighting</option>
+<option>FM200</option>
+<option>Foam</option>
+<option>VESDA</option>
 
-          <option ${editing && site.frequency==="Monthly" ? "selected":""}>
-            Monthly
-          </option>
+</select>
 
-          <option ${editing && site.frequency==="Quarterly" ? "selected":""}>
-            Quarterly
-          </option>
 
-          <option ${editing && site.frequency==="Half-Yearly" ? "selected":""}>
-            Half-Yearly
-          </option>
+<label>Maintenance Frequency</label>
 
-          <option ${editing && site.frequency==="Yearly" ? "selected":""}>
-            Yearly
-          </option>
+<select id="frequency">
 
-        </select>
+<option>Weekly</option>
+<option>Monthly</option>
+<option>Quarterly</option>
+<option>Half-Yearly</option>
+<option>Yearly</option>
 
-        <label>Next Maintenance</label>
+</select>
 
-        <input
-          id="nextDate"
-          type="date"
-          value="${editing ? site.next : ""}">
 
-        <label>AMC Expiry</label>
+<label>Next Maintenance</label>
 
-        <input
-          id="expiryDate"
-          type="date"
-          value="${editing ? site.expiry : ""}">
+<input
+id="nextDate"
+type="date"
+value="${editing ? site.next || "" : ""}">
 
-        <button
-          class="save"
-          onclick="saveSite(${editing ? site.id : "null"})">
 
-          ${editing ? "Update Site" : "Save Site"}
+<label>AMC Expiry</label>
 
-        </button>
+<input
+id="expiryDate"
+type="date"
+value="${editing ? site.expiry || "" : ""}">
 
-        <button
-          class="cancel"
-          onclick="closeModal()">
 
-          Cancel
+<button
+class="save"
+onclick="saveSite('${editing ? site.id : ""}')">
 
-        </button>
+${editing ? "Update Site" : "Save Site"}
 
-      </div>
+</button>
 
-    </div>
 
-  `;
+<button
+class="cancel"
+onclick="closeModal()">
+
+Cancel
+
+</button>
+
+
+</div>
+</div>
+`;
+
+if(editing){
+
+document.getElementById("system").value =
+site.system || "Fire Alarm";
+
+document.getElementById("frequency").value =
+site.frequency || "Monthly";
 
 }
 
-/* =========================
-   SAVE SITE
-========================= */
+}
 
-function saveSite(id){
 
-  const name =
-    document.getElementById("siteName").value.trim();
+/* =====================================
+   SAVE
+===================================== */
 
-  const client =
-    document.getElementById("clientName").value.trim();
+window.saveSite = async function(id){
 
-  const location =
-    document.getElementById("location").value.trim();
+const name =
+document.getElementById("siteName").value.trim();
 
-  const system =
-    document.getElementById("system").value;
+const client =
+document.getElementById("clientName").value.trim();
 
-  const frequency =
-    document.getElementById("frequency").value;
+const location =
+document.getElementById("location").value.trim();
 
-  const next =
-    document.getElementById("nextDate").value;
+const system =
+document.getElementById("system").value;
 
-  const expiry =
-    document.getElementById("expiryDate").value;
+const frequency =
+document.getElementById("frequency").value;
 
-  if(!name){
+const next =
+document.getElementById("nextDate").value;
 
-    alert("Please enter Site Name.");
-    return;
+const expiry =
+document.getElementById("expiryDate").value;
 
-  }
 
-  if(!client){
+if(!name){
 
-    alert("Please enter Client Name.");
-    return;
+alert("Please enter Site Name.");
 
-  }
-
-  if(id === null){
-
-    sites.push({
-
-      id:Date.now(),
-
-      name:name,
-      client:client,
-      location:location,
-      system:system,
-      frequency:frequency,
-      next:next,
-      expiry:expiry
-
-    });
-
-  }else{
-
-    const site =
-      sites.find(s => s.id === id);
-
-    if(site){
-
-      site.name = name;
-      site.client = client;
-      site.location = location;
-      site.system = system;
-      site.frequency = frequency;
-      site.next = next;
-      site.expiry = expiry;
-
-    }
-
-  }
-
-  saveData();
-
-  closeModal();
-
-  sitePage();
+return;
 
 }
 
-/* =========================
-   DELETE SITE
-========================= */
 
-function deleteSite(id){
+if(!client){
 
-  const site =
-    sites.find(s => s.id === id);
+alert("Please enter Client Name.");
 
-  if(!site) return;
-
-  const confirmed =
-    confirm(
-      "Delete " +
-      site.name +
-      "?"
-    );
-
-  if(!confirmed) return;
-
-  sites =
-    sites.filter(s => s.id !== id);
-
-  saveData();
-
-  sitePage();
+return;
 
 }
 
-/* =========================
-   CLOSE MODAL
-========================= */
 
-function closeModal(){
+const data = {
 
-  modal.innerHTML = "";
+name,
+client,
+location,
+system,
+frequency,
+next,
+expiry
+
+};
+
+
+try{
+
+
+if(id){
+
+await updateDoc(
+doc(db,"sites",id),
+data
+);
+
+}else{
+
+await addDoc(
+sitesCollection,
+data
+);
 
 }
 
-/* =========================
+
+closeModal();
+
+await loadSites();
+
+alert(
+id
+?
+"Site updated successfully."
+:
+"Site added successfully."
+);
+
+
+}catch(error){
+
+console.error(error);
+
+alert(
+"Firebase error: " +
+error.message
+);
+
+}
+
+};
+
+
+/* =====================================
+   DELETE
+===================================== */
+
+window.deleteSite = async function(id){
+
+const site =
+sites.find(s => s.id === id);
+
+if(!site) return;
+
+
+const ok =
+confirm(
+"Delete " +
+site.name +
+"?");
+
+if(!ok) return;
+
+
+try{
+
+await deleteDoc(
+doc(db,"sites",id)
+);
+
+await loadSites();
+
+}catch(error){
+
+alert(
+"Unable to delete site: " +
+error.message
+);
+
+}
+
+};
+
+
+/* =====================================
+   CLOSE
+===================================== */
+
+window.closeModal = function(){
+
+modal.innerHTML = "";
+
+};
+
+
+/* =====================================
    SCHEDULE
-========================= */
+===================================== */
 
 function schedule(){
 
-  screen.innerHTML = `
+screen.innerHTML = `
 
-    <div class="section">
+<div class="section">
 
-      <div class="sectionhead">
+<div class="sectionhead">
 
-        <h2>August 2026</h2>
+<h2>Maintenance Schedule</h2>
 
-        <span class="link">
-          Month
-        </span>
+</div>
 
-      </div>
+${
+sites.length
+?
+sites.map(job).join("")
+:
+`
+<div class="site">
+No scheduled sites yet.
+</div>
+`
+}
 
-      <div class="calendar">
+</div>
 
-        <div class="week">
-
-          ${["S","M","T","W","T","F","S"]
-            .map(x => `<div>${x}</div>`)
-            .join("")}
-
-        </div>
-
-        <div class="days">
-
-          ${Array.from(
-            {length:31},
-            (_,i) => {
-
-              const day = i + 1;
-
-              return `
-                <div class="${
-                  day === 23 ? "today" : ""
-                }">
-                  ${day}
-                </div>
-              `;
-
-            }
-          ).join("")}
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="section">
-
-      <h2>
-        Maintenance Schedule
-      </h2>
-
-      ${
-        sites.map(job).join("")
-      }
-
-    </div>
-
-  `;
+`;
 
 }
 
-/* =========================
+
+/* =====================================
    AMC
-========================= */
+===================================== */
 
 function amc(){
 
-  screen.innerHTML = `
+screen.innerHTML = `
 
-    <div class="section">
+<div class="section">
 
-      <div class="sectionhead">
+<div class="sectionhead">
 
-        <h2>AMC Contracts</h2>
+<h2>AMC Contracts</h2>
 
-        <span class="link">
-          ${sites.length} contracts
-        </span>
+</div>
 
-      </div>
+${
+sites.length
+?
+sites.map(s => `
 
-      ${
-        sites.map(s => `
+<div class="site">
 
-          <div class="site">
+<div class="row">
 
-            <div class="row">
+<b>
+${escapeHTML(s.name)}
+</b>
 
-              <b>
-                ${escapeHTML(s.name)}
-              </b>
+<span class="tag">
+Active
+</span>
 
-              <span class="tag">
-                Active
-              </span>
+</div>
 
-            </div>
+<div class="muted">
+${escapeHTML(s.client || "")}
+</div>
 
-            <div class="muted">
-              ${escapeHTML(s.client)}
-            </div>
+<div style="margin-top:8px">
 
-            <div style="margin-top:8px">
+AMC Expiry:
+<b>
+${formatDate(s.expiry)}
+</b>
 
-              Expiry:
-              <b>${formatDate(s.expiry)}</b>
+</div>
 
-            </div>
+<div class="muted">
+System:
+${escapeHTML(s.system || "")}
+</div>
 
-            <div class="muted">
-              System:
-              ${escapeHTML(s.system)}
-            </div>
+</div>
 
-          </div>
+`).join("")
+:
+`
+<div class="site">
+No AMC contracts yet.
+</div>
+`
+}
 
-        `).join("")
-      }
+</div>
 
-    </div>
-
-  `;
+`;
 
 }
 
-/* =========================
+
+/* =====================================
    MORE
-========================= */
+===================================== */
 
 function more(){
 
-  screen.innerHTML = `
+screen.innerHTML = `
 
-    <div class="section">
+<div class="section">
 
-      <h2>More</h2>
+<h2>More</h2>
 
-      <div class="site">
-        <b>⚠️ Defects & Quotations</b>
-        <div class="muted">
-          Manage defects and quotations
-        </div>
-      </div>
 
-      <div class="site">
-        <b>📝 Service Reports</b>
-        <div class="muted">
-          View maintenance service reports
-        </div>
-      </div>
+<div class="site">
+<b>⚠️ Defects & Quotations</b>
+<div class="muted">
+Coming next
+</div>
+</div>
 
-      <div class="site">
-        <b>🔔 Notifications</b>
-        <div class="muted">
-          Maintenance reminders
-        </div>
-      </div>
 
-      <div class="site">
-        <b>👷 Technicians</b>
-        <div class="muted">
-          Manage technicians
-        </div>
-      </div>
+<div class="site">
+<b>📝 Service Reports</b>
+<div class="muted">
+Coming next
+</div>
+</div>
 
-      <div class="site">
-        <b>📊 Reports</b>
-        <div class="muted">
-          Maintenance and AMC reports
-        </div>
-      </div>
 
-      <div class="site">
-        <b>⚙️ Settings</b>
-        <div class="muted">
-          App settings
-        </div>
-      </div>
+<div class="site">
+<b>🔔 Notifications</b>
+<div class="muted">
+AMC reminders coming next
+</div>
+</div>
 
-    </div>
 
-  `;
+<div class="site">
+<b>👷 Technicians</b>
+<div class="muted">
+Coming next
+</div>
+</div>
+
+
+<div class="site">
+<b>📊 Reports</b>
+<div class="muted">
+Coming next
+</div>
+</div>
+
+
+<div class="site">
+<b>⚙️ Settings</b>
+<div class="muted">
+Coming next
+</div>
+</div>
+
+
+</div>
+
+`;
 
 }
 
-/* =========================
+
+/* =====================================
    HELPERS
-========================= */
+===================================== */
 
 function formatDate(date){
 
-  if(!date) return "-";
+if(!date)
+return "-";
 
-  const parts =
-    date.split("-");
+const p =
+date.split("-");
 
-  if(parts.length !== 3)
-    return date;
+if(p.length !== 3)
+return date;
 
-  return parts[2] + "/" +
-         parts[1] + "/" +
-         parts[0];
+return p[2] + "/" +
+p[1] + "/" +
+p[0];
 
 }
+
 
 function escapeHTML(value){
 
-  return String(value || "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+return String(value || "")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
 
 }
+
 
 function escapeAttribute(value){
 
-  return escapeHTML(value);
+return escapeHTML(value);
 
 }
 
-/* =========================
-   START APP
-========================= */
 
-loadData();
+/* =====================================
+   START
+===================================== */
 
-home();
+loadSites();
 
 </script>
 
