@@ -1,1247 +1,4693 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b1220">
 
-<title>FireCare - Maintenance Management</title>
+<title>FireCare | FLS Maintenance Management</title>
 
 <style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 :root{
---bg:#f4f6fa;
---card:#fff;
---ink:#101827;
---muted:#687386;
---blue:#2563eb;
---line:#e7ebf1;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --navy:#07111f;
+  --navy2:#0d1b2d;
+  --blue:#1976d2;
+  --blue2:#0d6efd;
+  --text:#172033;
+  --muted:#718096;
+  --border:#e4e9f0;
+  --green:#16a34a;
+  --orange:#f59e0b;
+  --red:#dc2626;
+  --purple:#7c3aed;
+  --shadow:0 8px 28px rgba(15,23,42,.07);
+  --radius:16px;
 }
 
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:#dfe4ec;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial;
-color:var(--ink);
+html,body{
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 }
 
-.phone{
-max-width:430px;
-margin:0 auto;
-min-height:100vh;
-background:var(--bg);
-position:relative;
-padding-bottom:90px;
+button,input,select,textarea{
+  font:inherit;
 }
 
-.top{
-background:#0b1220;
-color:white;
-padding:calc(env(safe-area-inset-top) + 18px) 20px 22px;
-border-radius:0 0 24px 24px;
+button{
+  cursor:pointer;
 }
 
-.top .small{font-size:13px;color:#aeb9c9}
-.top h1{margin:4px 0 0;font-size:25px}
-.top p{margin:5px 0 0;color:#c8d1df;font-size:13px}
-
-.content{padding:16px}
-
-.greet{
-font-size:14px;
-color:var(--muted);
-margin:2px 0 12px;
+.hidden{
+  display:none!important;
 }
 
-.cards{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
+/* LOGIN */
+
+#loginScreen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(circle at top right,#173b68 0,#07111f 40%,#030811 100%);
+}
+
+.login-box{
+  width:100%;
+  max-width:460px;
+  background:#fff;
+  border-radius:26px;
+  padding:34px;
+  box-shadow:0 25px 70px rgba(0,0,0,.28);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:28px;
+}
+
+.logo-icon{
+  width:54px;
+  height:54px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#e11d48,#ff7a18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:27px;
+  box-shadow:0 8px 22px rgba(225,29,72,.25);
+}
+
+.logo h1{
+  font-size:25px;
+  letter-spacing:-.5px;
+}
+
+.logo p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.login-title{
+  font-size:22px;
+  margin-bottom:7px;
+}
+
+.login-sub{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:22px;
+}
+
+.role-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f1f5f9;
+  padding:5px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.role-switch button{
+  border:0;
+  background:transparent;
+  padding:12px;
+  border-radius:9px;
+  font-weight:700;
+  color:#64748b;
+}
+
+.role-switch button.active{
+  background:#fff;
+  color:var(--blue);
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.form-group{
+  margin-bottom:15px;
+}
+
+.form-group label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.form-control{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:12px 13px;
+  outline:none;
+  background:#fff;
+  color:var(--text);
+}
+
+.form-control:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(25,118,210,.1);
+}
+
+.login-btn{
+  width:100%;
+  border:0;
+  padding:14px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#1976d2,#0d47a1);
+  color:#fff;
+  font-weight:800;
+  margin-top:4px;
+}
+
+.login-note{
+  margin-top:18px;
+  text-align:center;
+  font-size:11px;
+  color:#94a3b8;
+}
+
+/* APP */
+
+#app{
+  display:none;
+  min-height:100vh;
+}
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  width:250px;
+  background:var(--navy);
+  color:#fff;
+  z-index:100;
+  overflow-y:auto;
+}
+
+.sidebar-logo{
+  padding:23px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.sidebar-logo .logo-icon{
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  font-size:21px;
+}
+
+.sidebar-logo h2{
+  font-size:18px;
+}
+
+.sidebar-logo small{
+  color:#8da0b7;
+  font-size:10px;
+}
+
+.nav-section{
+  padding:20px 13px 7px;
+  color:#60748e;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.nav-item{
+  width:calc(100% - 18px);
+  margin:3px 9px;
+  padding:11px 12px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border:0;
+  border-radius:10px;
+  color:#aebbd0;
+  background:transparent;
+  text-align:left;
+  font-weight:600;
+  font-size:13px;
+}
+
+.nav-item:hover{
+  background:rgba(255,255,255,.05);
+  color:#fff;
+}
+
+.nav-item.active{
+  background:#12345a;
+  color:#fff;
+}
+
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.main{
+  margin-left:250px;
+  min-height:100vh;
+}
+
+.topbar{
+  height:70px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+
+.menu-btn{
+  display:none;
+  border:0;
+  background:#f1f5f9;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+}
+
+.page{
+  padding:26px;
+  max-width:1700px;
+  margin:auto;
+}
+
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:23px;
+}
+
+.page-title{
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+
+.page-sub{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+}
+
+.header-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border:0;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+}
+
+.btn-primary{
+  background:var(--blue);
+  color:#fff;
+}
+
+.btn-secondary{
+  background:#eef2f7;
+  color:#334155;
+}
+
+.btn-success{
+  background:#dcfce7;
+  color:#166534;
+}
+
+.btn-danger{
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+.btn-warning{
+  background:#fef3c7;
+  color:#92400e;
+}
+
+/* USER */
+
+.user-area{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.notification{
+  position:relative;
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:10px;
+  background:#f4f6f9;
+}
+
+.notification-dot{
+  position:absolute;
+  right:7px;
+  top:6px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#ef4444;
+}
+
+.avatar{
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#1976d2,#0d47a1);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:13px;
+}
+
+.user-info strong{
+  display:block;
+  font-size:13px;
+}
+
+.user-info span{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+}
+
+/* CARDS */
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.stat-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.stat-card:after{
+  content:"";
+  position:absolute;
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  right:-30px;
+  top:-30px;
+  background:rgba(25,118,210,.06);
+}
+
+.stat-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+
+.stat-icon{
+  width:37px;
+  height:37px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:11px;
+  background:#eef6ff;
+  font-size:18px;
+}
+
+.stat-value{
+  font-size:28px;
+  font-weight:850;
+  margin-top:12px;
+}
+
+.stat-bottom{
+  font-size:11px;
+  margin-top:5px;
+  color:var(--muted);
+}
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
 }
 
 .card{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:17px;
-padding:14px;
-box-shadow:0 3px 12px #14213d08;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
 }
 
-.num{font-size:25px;font-weight:750}
-.lab{font-size:12px;color:var(--muted);margin-top:4px}
-
-.section{margin-top:20px}
-
-.sectionhead{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:9px;
+.card-head{
+  padding:17px 19px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.section h2{font-size:17px;margin:0}
-
-.add{
-background:var(--blue);
-color:white;
-border:0;
-border-radius:11px;
-padding:9px 12px;
-font-weight:600;
+.card-head h3{
+  font-size:15px;
 }
 
-.search{
-background:white;
-border:1px solid var(--line);
-border-radius:12px;
-padding:12px;
-margin-bottom:12px;
+.card-body{
+  padding:18px;
 }
 
-.search input{
-width:100%;
-border:0;
-outline:0;
-font-size:14px;
+/* STATUS */
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
 }
 
-.site{
-background:#fff;
-border:1px solid var(--line);
-border-radius:16px;
-padding:14px;
-margin:9px 0;
+.badge-green{
+  color:#166534;
+  background:#dcfce7;
 }
 
-.row{
-display:flex;
-justify-content:space-between;
-gap:10px;
+.badge-orange{
+  color:#92400e;
+  background:#fef3c7;
 }
 
-.muted{
-font-size:12px;
-color:var(--muted);
-margin-top:4px;
+.badge-red{
+  color:#991b1b;
+  background:#fee2e2;
 }
 
-.tag{
-font-size:10px;
-padding:5px 8px;
-border-radius:20px;
-background:#dcfce7;
-color:#166534;
-height:max-content;
+.badge-blue{
+  color:#075985;
+  background:#e0f2fe;
 }
 
-.actions{
-display:flex;
-gap:8px;
-margin-top:12px;
+.badge-purple{
+  color:#5b21b6;
+  background:#ede9fe;
 }
 
-.editBtn,.deleteBtn{
-flex:1;
-border:0;
-border-radius:9px;
-padding:9px;
-font-weight:600;
+/* TABLE */
+
+.table-wrap{
+  overflow-x:auto;
 }
 
-.editBtn{
-background:#e8f0ff;
-color:#2563eb;
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
 }
 
-.deleteBtn{
-background:#fee2e2;
-color:#dc2626;
+th{
+  text-align:left;
+  background:#f8fafc;
+  color:#64748b;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  padding:11px 13px;
+  border-bottom:1px solid var(--border);
 }
 
-.bottom{
-position:fixed;
-bottom:0;
-left:50%;
-transform:translateX(-50%);
-width:min(430px,100%);
-height:78px;
-background:rgba(255,255,255,.96);
-backdrop-filter:blur(16px);
-border-top:1px solid var(--line);
-display:flex;
-justify-content:space-around;
-padding:9px 4px calc(env(safe-area-inset-bottom) + 8px);
-z-index:5;
+td{
+  padding:13px;
+  border-bottom:1px solid #edf1f5;
+  font-size:12px;
+  vertical-align:middle;
 }
 
-.bottom button{
-border:0;
-background:none;
-color:#7b8493;
-font-size:10px;
-min-width:62px;
+tr:hover td{
+  background:#fbfdff;
 }
 
-.bottom button span{
-display:block;
-font-size:21px;
-margin-bottom:2px;
+.site-name{
+  font-weight:800;
 }
 
-.bottom button.active{
-color:#2563eb;
-font-weight:700;
+.site-code{
+  color:#94a3b8;
+  font-size:10px;
+  margin-top:3px;
+}
+
+/* PROGRESS */
+
+.progress{
+  height:7px;
+  background:#edf2f7;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  border-radius:10px;
+  background:var(--blue);
+}
+
+/* CALENDAR */
+
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.calendar-head{
+  background:#f8fafc;
+  padding:10px 5px;
+  text-align:center;
+  font-size:10px;
+  font-weight:800;
+  color:#64748b;
+}
+
+.calendar-day{
+  min-height:90px;
+  border-top:1px solid var(--border);
+  border-right:1px solid var(--border);
+  padding:8px;
+  background:#fff;
+}
+
+.calendar-day:nth-child(7n){
+  border-right:0;
+}
+
+.calendar-num{
+  font-size:11px;
+  font-weight:800;
+  color:#64748b;
+}
+
+.calendar-event{
+  margin-top:7px;
+  padding:5px 6px;
+  border-radius:6px;
+  font-size:9px;
+  background:#e0f2fe;
+  color:#075985;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+/* FILTER */
+
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.search-box{
+  min-width:230px;
+  flex:1;
+}
+
+.filter-select{
+  min-width:150px;
+}
+
+/* GRID */
+
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.three-col{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+/* MODAL */
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(3,10,20,.58);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:500;
 }
 
 .modal{
-position:fixed;
-inset:0;
-background:#0008;
-z-index:10;
-display:flex;
-align-items:flex-end;
+  width:100%;
+  max-width:700px;
+  max-height:92vh;
+  overflow:auto;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
 }
 
-.sheet{
-width:min(430px,100%);
-margin:auto;
-background:white;
-border-radius:22px 22px 0 0;
-padding:20px;
-max-height:90vh;
-overflow:auto;
+.modal-head{
+  padding:18px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.sheet h2{margin:0 0 12px}
-
-.sheet label{
-display:block;
-font-size:12px;
-color:var(--muted);
-margin-top:7px;
+.modal-head h3{
+  font-size:17px;
 }
 
-.sheet input,.sheet select{
-width:100%;
-padding:12px;
-border:1px solid #d8dee8;
-border-radius:10px;
-margin:5px 0 10px;
-font:inherit;
+.close-btn{
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:9px;
+  background:#f1f5f9;
+  font-size:20px;
 }
 
-.save{
-width:100%;
-background:#2563eb;
-color:white;
-border:0;
-border-radius:11px;
-padding:12px;
-font-weight:700;
+.modal-body{
+  padding:20px;
 }
 
-.cancel{
-width:100%;
-background:#eef1f5;
-border:0;
-border-radius:11px;
-padding:12px;
-margin-top:8px;
-font-weight:600;
+.modal-footer{
+  padding:15px 20px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
 }
 
-.loading{
-text-align:center;
-padding:30px;
-color:var(--muted);
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+/* REPORT */
+
+.report-box{
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#fff;
+}
+
+.report-number{
+  font-size:25px;
+  font-weight:850;
+  margin:7px 0;
+}
+
+.report-label{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.bar-list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.bar-row{
+  display:grid;
+  grid-template-columns:130px 1fr 55px;
+  gap:10px;
+  align-items:center;
+  font-size:11px;
+}
+
+.bar{
+  height:9px;
+  border-radius:10px;
+  background:#edf2f7;
+  overflow:hidden;
+}
+
+.bar i{
+  display:block;
+  height:100%;
+  background:var(--blue);
+}
+
+/* EMPTY */
+
+.empty{
+  text-align:center;
+  padding:45px 20px;
+  color:#94a3b8;
+}
+
+.empty-icon{
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+  .stats-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .dashboard-grid{
+    grid-template-columns:1fr;
+  }
+
+  .three-col{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:800px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .main{
+    margin-left:0;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .topbar{
+    padding:0 15px;
+  }
+
+  .page{
+    padding:17px 13px;
+  }
+
+  .page-title{
+    font-size:21px;
+  }
+
+  .user-info{
+    display:none;
+  }
+
+  .stats-grid{
+    gap:10px;
+  }
+
+  .stat-card{
+    padding:14px;
+  }
+
+  .stat-value{
+    font-size:23px;
+  }
+
+  .two-col,
+  .three-col{
+    grid-template-columns:1fr;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  .calendar-day{
+    min-height:65px;
+    padding:5px;
+  }
+
+  .calendar-event{
+    font-size:8px;
+  }
+}
+
+@media(max-width:500px){
+  #loginScreen{
+    padding:13px;
+  }
+
+  .login-box{
+    padding:23px 18px;
+    border-radius:20px;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stat-label{
+    font-size:10px;
+  }
+
+  .stat-value{
+    font-size:21px;
+  }
+
+  .header-actions{
+    width:100%;
+  }
+
+  .page-header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .filters{
+    flex-direction:column;
+  }
+
+  .search-box,
+  .filter-select{
+    width:100%;
+    min-width:0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="phone">
+<!-- ================= LOGIN ================= -->
 
-<header class="top">
-<div class="small">FIRE PROTECTION • AMC</div>
-<h1>FireCare</h1>
-<p>Maintenance Management</p>
-</header>
+<section id="loginScreen">
 
-<main class="content" id="screen">
-<div class="loading">Loading FireCare...</div>
-</main>
+  <div class="login-box">
 
-<nav class="bottom">
+    <div class="logo">
+      <div class="logo-icon">🔥</div>
+      <div>
+        <h1>FireCare</h1>
+        <p>FLS Maintenance Management</p>
+      </div>
+    </div>
 
-<button onclick="page('home')" id="home" class="active">
-<span>⌂</span>Dashboard
-</button>
+    <div class="login-title">Welcome back</div>
+    <div class="login-sub">
+      Sign in to manage FLS AMC maintenance operations.
+    </div>
 
-<button onclick="page('sites')" id="sites">
-<span>▦</span>Sites
-</button>
+    <div class="role-switch">
+      <button id="staffRoleBtn" class="active" onclick="selectRole('Staff')">
+        👨‍💼 Staff
+      </button>
 
-<button onclick="page('schedule')" id="schedule">
-<span>◷</span>Schedule
-</button>
+      <button id="techRoleBtn" onclick="selectRole('Technician')">
+        👷 Technician
+      </button>
+    </div>
 
-<button onclick="page('amc')" id="amc">
-<span>▤</span>AMC
-</button>
+    <div class="form-group">
+      <label>Email / User ID</label>
+      <input id="loginEmail"
+             class="form-control"
+             type="text"
+             placeholder="Enter your email or ID">
+    </div>
 
-<button onclick="page('more')" id="more">
-<span>☰</span>More
-</button>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="loginPassword"
+             class="form-control"
+             type="password"
+             placeholder="Enter password">
+    </div>
 
-</nav>
+    <button class="login-btn" onclick="login()">
+      Sign In
+    </button>
+
+    <div class="login-note">
+      FireCare • FLS AMC Maintenance Management System
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================= APPLICATION ================= -->
+
+<div id="app">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="logo-icon">🔥</div>
+      <div>
+        <h2>FireCare</h2>
+        <small>FLS MAINTENANCE</small>
+      </div>
+    </div>
+
+    <div class="nav-section">Main</div>
+
+    <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+      <span class="nav-icon">📊</span> Dashboard
+    </button>
+
+    <button class="nav-item" data-page="sites" onclick="showPage('sites')">
+      <span class="nav-icon">🏢</span> Sites
+    </button>
+
+    <button class="nav-item" data-page="schedule" onclick="showPage('schedule')">
+      <span class="nav-icon">📅</span> Maintenance Schedule
+    </button>
+
+    <button class="nav-item" data-page="calendar" onclick="showPage('calendar')">
+      <span class="nav-icon">🗓️</span> Calendar
+    </button>
+
+    <div class="nav-section">AMC Management</div>
+
+    <button class="nav-item" data-page="contracts" onclick="showPage('contracts')">
+      <span class="nav-icon">📄</span> AMC Contracts
+    </button>
+
+    <button class="nav-item" data-page="technicians" onclick="showPage('technicians')">
+      <span class="nav-icon">👷</span> Technicians
+    </button>
+
+    <button class="nav-item" data-page="notifications" onclick="showPage('notifications')">
+      <span class="nav-icon">🔔</span> Notifications
+    </button>
+
+    <div class="nav-section">Management</div>
+
+    <button class="nav-item" data-page="reports" onclick="showPage('reports')">
+      <span class="nav-icon">📈</span> Reports
+    </button>
+
+    <button class="nav-item" data-page="administration" onclick="showPage('administration')">
+      <span class="nav-icon">⚙️</span> Administration
+    </button>
+
+    <div style="height:20px"></div>
+
+    <button class="nav-item" onclick="logout()">
+      <span class="nav-icon">🚪</span> Logout
+    </button>
+
+  </aside>
+
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div style="display:flex;align-items:center;gap:12px">
+
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+        <div>
+          <strong id="topTitle">Dashboard</strong>
+        </div>
+
+      </div>
+
+      <div class="user-area">
+
+        <button class="notification" onclick="showPage('notifications')">
+          🔔
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="avatar" id="avatar">ST</div>
+
+        <div class="user-info">
+          <strong id="userName">Staff User</strong>
+          <span id="userRole">Staff</span>
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section id="page-dashboard" class="page">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Maintenance Dashboard</div>
+          <div class="page-sub">
+            FLS AMC portfolio overview and maintenance status
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="exportData()">
+            ⬇ Export
+          </button>
+
+          <button class="btn btn-primary" onclick="openSiteModal()">
+            + Add Site
+          </button>
+        </div>
+
+      </div>
+
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">TOTAL SITES</span>
+            <span class="stat-icon">🏢</span>
+          </div>
+          <div class="stat-value" id="statSites">0</div>
+          <div class="stat-bottom">Active AMC locations</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">ACTIVE AMC</span>
+            <span class="stat-icon">📄</span>
+          </div>
+          <div class="stat-value" id="statActive">0</div>
+          <div class="stat-bottom">Current contracts</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">DUE / UPCOMING</span>
+            <span class="stat-icon">⏰</span>
+          </div>
+          <div class="stat-value" id="statDue">0</div>
+          <div class="stat-bottom">Maintenance attention</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">AMC PORTFOLIO</span>
+            <span class="stat-icon">💰</span>
+          </div>
+          <div class="stat-value" id="statValue">AED 0</div>
+          <div class="stat-bottom">Annual contract value</div>
+        </div>
+
+      </div>
+
+
+      <div class="dashboard-grid">
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>Maintenance Status</h3>
+            <button class="btn btn-secondary" onclick="showPage('schedule')">
+              View Schedule
+            </button>
+          </div>
+
+          <div class="card-body">
+
+            <div class="bar-list">
+
+              <div class="bar-row">
+                <span>Completed</span>
+                <div class="bar">
+                  <i id="completedBar" style="width:0%"></i>
+                </div>
+                <strong id="completedPercent">0%</strong>
+              </div>
+
+              <div class="bar-row">
+                <span>Upcoming</span>
+                <div class="bar">
+                  <i id="upcomingBar" style="width:0%"></i>
+                </div>
+                <strong id="upcomingPercent">0%</strong>
+              </div>
+
+              <div class="bar-row">
+                <span>Due</span>
+                <div class="bar">
+                  <i id="dueBar" style="width:0%"></i>
+                </div>
+                <strong id="duePercent">0%</strong>
+              </div>
+
+              <div class="bar-row">
+                <span>Overdue</span>
+                <div class="bar">
+                  <i id="overdueBar" style="width:0%"></i>
+                </div>
+                <strong id="overduePercent">0%</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>AMC Expiry Alerts</h3>
+            <button class="btn btn-secondary" onclick="showPage('contracts')">
+              All
+            </button>
+          </div>
+
+          <div class="card-body" id="expiryAlerts">
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div style="height:18px"></div>
+
+
+      <div class="card">
+
+        <div class="card-head">
+          <h3>Today's Maintenance</h3>
+
+          <button class="btn btn-secondary" onclick="showPage('schedule')">
+            Full Schedule
+          </button>
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Maintenance</th>
+                <th>Technician</th>
+                <th>Schedule</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="todayTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SITES ================= -->
+
+    <section id="page-sites" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Maintenance Sites</div>
+          <div class="page-sub">
+            Manage all FLS AMC customer locations
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="openSiteModal()">
+          + Add New Site
+        </button>
+
+      </div>
+
+
+      <div class="filters">
+
+        <input id="siteSearch"
+               class="form-control search-box"
+               placeholder="🔎 Search site, client or location..."
+               oninput="renderSites()">
+
+        <select id="siteStatusFilter"
+                class="form-control filter-select"
+                onchange="renderSites()">
+
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Expiring">Expiring</option>
+          <option value="Expired">Expired</option>
+
+        </select>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Client</th>
+                <th>Location</th>
+                <th>Contract</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th>Technician</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="sitesTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SCHEDULE ================= -->
+
+    <section id="page-schedule" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Maintenance Schedule</div>
+          <div class="page-sub">
+            Weekly and quarterly PPM maintenance planning
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="openMaintenanceModal()">
+          + Schedule Maintenance
+        </button>
+
+      </div>
+
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-label">TODAY</span>
+          <div class="stat-value" id="scheduleToday">0</div>
+          <div class="stat-bottom">Scheduled today</div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">THIS WEEK</span>
+          <div class="stat-value" id="scheduleWeek">0</div>
+          <div class="stat-bottom">Maintenance jobs</div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">COMPLETED</span>
+          <div class="stat-value" id="scheduleCompleted">0</div>
+          <div class="stat-bottom">Completed jobs</div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">OVERDUE</span>
+          <div class="stat-value" id="scheduleOverdue">0</div>
+          <div class="stat-bottom">Needs attention</div>
+        </div>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="card-head">
+          <h3>PPM Schedule</h3>
+
+          <select id="maintenanceFilter"
+                  class="form-control"
+                  style="width:160px"
+                  onchange="renderSchedule()">
+            <option value="">All</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Quarterly">Quarterly</option>
+            <option value="Completed">Completed</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Technician</th>
+                <th>System</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="scheduleTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= CALENDAR ================= -->
+
+    <section id="page-calendar" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Maintenance Calendar</div>
+          <div class="page-sub">Monthly PPM planning calendar</div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="changeMonth(-1)">‹</button>
+          <button class="btn btn-secondary" onclick="goToday()">Today</button>
+          <button class="btn btn-secondary" onclick="changeMonth(1)">›</button>
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-head">
+          <h3 id="calendarTitle">Calendar</h3>
+        </div>
+
+        <div class="card-body">
+
+          <div class="calendar">
+
+            <div class="calendar-head">MON</div>
+            <div class="calendar-head">TUE</div>
+            <div class="calendar-head">WED</div>
+            <div class="calendar-head">THU</div>
+            <div class="calendar-head">FRI</div>
+            <div class="calendar-head">SAT</div>
+            <div class="calendar-head">SUN</div>
+
+            <div id="calendarDays" style="display:contents"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= CONTRACTS ================= -->
+
+    <section id="page-contracts" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">AMC Contract Register</div>
+          <div class="page-sub">
+            Yearly FLS AMC contracts and commercial information
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="openSiteModal()">
+          + New AMC Contract
+        </button>
+
+      </div>
+
+
+      <div class="three-col">
+
+        <div class="report-box">
+          <div class="report-label">TOTAL CONTRACT VALUE</div>
+          <div class="report-number" id="contractTotal">AED 0</div>
+        </div>
+
+        <div class="report-box">
+          <div class="report-label">ACTIVE CONTRACTS</div>
+          <div class="report-number" id="contractActive">0</div>
+        </div>
+
+        <div class="report-box">
+          <div class="report-label">EXPIRING WITHIN 30 DAYS</div>
+          <div class="report-number" id="contractExpiring">0</div>
+        </div>
+
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="card">
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Site</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Annual Value</th>
+                <th>Remaining</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody id="contractsTable"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= TECHNICIANS ================= -->
+
+    <section id="page-technicians" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Technicians</div>
+          <div class="page-sub">
+            Technician assignment and workload management
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="openTechnicianModal()">
+          + Add Technician
+        </button>
+
+      </div>
+
+
+      <div class="three-col" id="technicianCards"></div>
+
+    </section>
+
+
+    <!-- ================= NOTIFICATIONS ================= -->
+
+    <section id="page-notifications" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Notification Centre</div>
+          <div class="page-sub">
+            AMC expiry and maintenance alerts
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="markAllRead()">
+          Mark All Read
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div id="notificationList"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= REPORTS ================= -->
+
+    <section id="page-reports" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Reports</div>
+          <div class="page-sub">
+            AMC portfolio and maintenance performance
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="exportData()">
+          ⬇ Export Report
+        </button>
+
+      </div>
+
+
+      <div class="three-col">
+
+        <div class="report-box">
+          <div class="report-label">SITES</div>
+          <div class="report-number" id="reportSites">0</div>
+        </div>
+
+        <div class="report-box">
+          <div class="report-label">AMC VALUE</div>
+          <div class="report-number" id="reportValue">AED 0</div>
+        </div>
+
+        <div class="report-box">
+          <div class="report-label">COMPLETION RATE</div>
+          <div class="report-number" id="reportCompletion">0%</div>
+        </div>
+
+      </div>
+
+      <div style="height:18px"></div>
+
+      <div class="two-col">
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>Maintenance Performance</h3>
+          </div>
+
+          <div class="card-body">
+
+            <div class="bar-list">
+
+              <div class="bar-row">
+                <span>Completed</span>
+                <div class="bar"><i id="rCompleted"></i></div>
+                <strong id="rCompletedText">0</strong>
+              </div>
+
+              <div class="bar-row">
+                <span>Upcoming</span>
+                <div class="bar"><i id="rUpcoming"></i></div>
+                <strong id="rUpcomingText">0</strong>
+              </div>
+
+              <div class="bar-row">
+                <span>Overdue</span>
+                <div class="bar"><i id="rOverdue"></i></div>
+                <strong id="rOverdueText">0</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>AMC Portfolio</h3>
+          </div>
+
+          <div class="card-body">
+
+            <div id="portfolioReport"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ADMIN ================= -->
+
+    <section id="page-administration" class="page hidden">
+
+      <div class="page-header">
+
+        <div>
+          <div class="page-title">Administration</div>
+          <div class="page-sub">
+            FireCare system configuration
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="two-col">
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>Company Information</h3>
+          </div>
+
+          <div class="card-body">
+
+            <div class="form-group">
+              <label>Company Name</label>
+              <input id="companyName"
+                     class="form-control"
+                     value="Trikon Technical Services L.L.C">
+            </div>
+
+            <div class="form-group">
+              <label>System Name</label>
+              <input id="systemName"
+                     class="form-control"
+                     value="FireCare">
+            </div>
+
+            <button class="btn btn-primary" onclick="saveAdminSettings()">
+              Save Settings
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>System Information</h3>
+          </div>
+
+          <div class="card-body">
+
+            <p style="font-size:13px;margin-bottom:10px">
+              <strong>Application:</strong> FireCare
+            </p>
+
+            <p style="font-size:13px;margin-bottom:10px">
+              <strong>System:</strong> FLS AMC Maintenance
+            </p>
+
+            <p style="font-size:13px;margin-bottom:10px">
+              <strong>Storage:</strong> Local browser storage
+            </p>
+
+            <p style="font-size:13px;margin-bottom:10px">
+              <strong>Cloud:</strong> Firebase-ready
+            </p>
+
+            <p style="font-size:13px">
+              <strong>Version:</strong> 1.0 Professional
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div style="height:18px"></div>
+
+
+      <div class="card">
+
+        <div class="card-head">
+          <h3>Data Management</h3>
+        </div>
+
+        <div class="card-body">
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+
+            <button class="btn btn-secondary" onclick="exportData()">
+              ⬇ Export All Data
+            </button>
+
+            <button class="btn btn-warning" onclick="loadDemoData()">
+              Load Demo Data
+            </button>
+
+            <button class="btn btn-danger" onclick="clearAllData()">
+              Clear Local Data
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
 </div>
 
-<div id="modal"></div>
 
-<script type="module">
+<!-- ================= SITE MODAL ================= -->
 
-/* =====================================
-   FIREBASE
-===================================== */
+<div id="siteModal" class="modal-backdrop hidden">
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  <div class="modal">
 
-import {
-getFirestore,
-collection,
-getDocs,
-addDoc,
-updateDoc,
-deleteDoc,
-doc
+    <div class="modal-head">
+
+      <h3 id="siteModalTitle">Add Maintenance Site</h3>
+
+      <button class="close-btn" onclick="closeModal('siteModal')">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <input type="hidden" id="editSiteId">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Site Name *</label>
+          <input id="siteName" class="form-control" placeholder="Customer / Building name">
+        </div>
+
+        <div class="form-group">
+          <label>Site Code</label>
+          <input id="siteCode" class="form-control" placeholder="FLS-001">
+        </div>
+
+        <div class="form-group">
+          <label>Client</label>
+          <input id="clientName" class="form-control" placeholder="Client name">
+        </div>
+
+        <div class="form-group">
+          <label>Location</label>
+          <input id="siteLocation" class="form-control" placeholder="Dubai">
+        </div>
+
+        <div class="form-group">
+          <label>Contract Start *</label>
+          <input id="contractStart" type="date" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Contract End *</label>
+          <input id="contractEnd" type="date" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Annual Contract Value (AED)</label>
+          <input id="contractValue"
+                 type="number"
+                 class="form-control"
+                 placeholder="0">
+        </div>
+
+        <div class="form-group">
+          <label>Technician</label>
+
+          <select id="siteTechnician" class="form-control">
+            <option value="">Unassigned</option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+          <label>PPM Frequency</label>
+
+          <select id="ppmFrequency" class="form-control">
+            <option value="Weekly">Weekly</option>
+            <option value="Quarterly">Quarterly</option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+          <label>FLS Systems</label>
+
+          <input id="flsSystems"
+                 class="form-control"
+                 placeholder="Fire Alarm, FM200, Vesda...">
+
+        </div>
+
+        <div class="form-group full">
+          <label>Notes</label>
+          <textarea id="siteNotes"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Additional information"></textarea>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button class="btn btn-secondary"
+              onclick="closeModal('siteModal')">
+        Cancel
+      </button>
+
+      <button class="btn btn-primary"
+              onclick="saveSite()">
+        Save Site
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= MAINTENANCE MODAL ================= -->
+
+<div id="maintenanceModal" class="modal-backdrop hidden">
+
+  <div class="modal">
+
+    <div class="modal-head">
+
+      <h3>Schedule Maintenance</h3>
+
+      <button class="close-btn"
+              onclick="closeModal('maintenanceModal')">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Site *</label>
+
+          <select id="maintenanceSite"
+                  class="form-control">
+          </select>
+
+        </div>
+
+        <div class="form-group">
+          <label>Maintenance Type</label>
+
+          <select id="maintenanceType"
+                  class="form-control">
+
+            <option value="Weekly">Weekly PPM</option>
+            <option value="Quarterly">Quarterly PPM</option>
+
+          </select>
+
+        </div>
+
+        <div class="form-group">
+          <label>Date *</label>
+
+          <input id="maintenanceDate"
+                 type="date"
+                 class="form-control">
+
+        </div>
+
+        <div class="form-group">
+          <label>Technician</label>
+
+          <select id="maintenanceTechnician"
+                  class="form-control">
+          </select>
+
+        </div>
+
+        <div class="form-group full">
+          <label>System / Work Scope</label>
+
+          <input id="maintenanceSystem"
+                 class="form-control"
+                 placeholder="Fire Alarm / FM200 / Vesda / Emergency Lighting">
+
+        </div>
+
+        <div class="form-group full">
+          <label>Notes</label>
+
+          <textarea id="maintenanceNotes"
+                    class="form-control"
+                    rows="3"></textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button class="btn btn-secondary"
+              onclick="closeModal('maintenanceModal')">
+        Cancel
+      </button>
+
+      <button class="btn btn-primary"
+              onclick="saveMaintenance()">
+        Schedule
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= TECHNICIAN MODAL ================= -->
+
+<div id="technicianModal" class="modal-backdrop hidden">
+
+  <div class="modal">
+
+    <div class="modal-head">
+
+      <h3>Add Technician</h3>
+
+      <button class="close-btn"
+              onclick="closeModal('technicianModal')">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label>Technician Name</label>
+
+        <input id="technicianName"
+               class="form-control"
+               placeholder="Full name">
+
+      </div>
+
+      <div class="form-group">
+        <label>Employee ID</label>
+
+        <input id="technicianId"
+               class="form-control"
+               placeholder="TECH-001">
+
+      </div>
+
+      <div class="form-group">
+        <label>Phone</label>
+
+        <input id="technicianPhone"
+               class="form-control"
+               placeholder="+971">
+
+      </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button class="btn btn-secondary"
+              onclick="closeModal('technicianModal')">
+        Cancel
+      </button>
+
+      <button class="btn btn-primary"
+              onclick="saveTechnician()">
+        Save Technician
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   FIRECARE APPLICATION
+   ========================================================= */
+
+/*
+  FIREBASE CONFIGURATION
+
+  When you are ready to connect Firebase, put your Firebase
+  project configuration here.
+
+  Example:
+
+  const firebaseConfig = {
+    apiKey: "...",
+    authDomain: "...",
+    projectId: "...",
+    storageBucket: "...",
+    messagingSenderId: "...",
+    appId: "..."
+  };
+
+  This current version works without Firebase using
+  browser localStorage.
+*/
+
+
+let selectedRole = "Staff";
+
+let currentUser = {
+  name:"Staff User",
+  role:"Staff"
+};
+
+let currentCalendarDate = new Date();
+
+
+/* ================= STORAGE ================= */
+
+const STORAGE_KEYS = {
+  sites:"firecare_sites",
+  maintenance:"firecare_maintenance",
+  technicians:"firecare_technicians",
+  notifications:"firecare_notifications",
+  settings:"firecare_settings"
+};
+
+
+function getData(key){
+
+  try{
+
+    return JSON.parse(
+      localStorage.getItem(key) || "[]"
+    );
+
+  }catch(e){
+
+    return [];
+
+  }
+
 }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-const firebaseConfig = {
+function setData(key,data){
 
-apiKey:"AIzaSyCCKTrpPHbhAK1G2K15SOFEgnPJoSVzAFs",
+  localStorage.setItem(
+    key,
+    JSON.stringify(data)
+  );
 
-authDomain:"firecare-51192.firebaseapp.com",
+}
 
-projectId:"firecare-51192",
 
-storageBucket:"firecare-51192.firebasestorage.app",
+let sites = getData(STORAGE_KEYS.sites);
+let maintenance = getData(STORAGE_KEYS.maintenance);
+let technicians = getData(STORAGE_KEYS.technicians);
+let notifications = getData(STORAGE_KEYS.notifications);
 
-messagingSenderId:"931647578994",
 
-appId:"1:931647578994:web:6df4a3aaa6d98df799b3eb"
+/* ================= ROLE ================= */
+
+function selectRole(role){
+
+  selectedRole = role;
+
+  document
+    .getElementById("staffRoleBtn")
+    .classList.toggle("active",role==="Staff");
+
+  document
+    .getElementById("techRoleBtn")
+    .classList.toggle("active",role==="Technician");
+
+}
+
+
+/* ================= LOGIN ================= */
+
+function login(){
+
+  const email =
+    document.getElementById("loginEmail").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value.trim();
+
+
+  /*
+    Demo login:
+
+    Staff:
+    any email / any password
+
+    Technician:
+    any email / any password
+
+    Real Firebase Authentication should replace this
+    when cloud authentication is connected.
+  */
+
+  if(!email || !password){
+
+    alert("Please enter your login details.");
+
+    return;
+
+  }
+
+
+  currentUser = {
+
+    name:
+      selectedRole==="Technician"
+        ? "Technician User"
+        : "Staff User",
+
+    role:selectedRole
+
+  };
+
+
+  document.getElementById("loginScreen").style.display="none";
+
+  document.getElementById("app").style.display="block";
+
+
+  document.getElementById("userName").textContent =
+    currentUser.name;
+
+  document.getElementById("userRole").textContent =
+    currentUser.role;
+
+  document.getElementById("avatar").textContent =
+    currentUser.role==="Technician" ? "TE" : "ST";
+
+
+  refreshAll();
+
+}
+
+
+function logout(){
+
+  document.getElementById("app").style.display="none";
+
+  document.getElementById("loginScreen").style.display="flex";
+
+  document.getElementById("loginPassword").value="";
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+const pageNames = {
+
+  dashboard:"Dashboard",
+
+  sites:"Sites",
+
+  schedule:"Maintenance Schedule",
+
+  calendar:"Maintenance Calendar",
+
+  contracts:"AMC Contracts",
+
+  technicians:"Technicians",
+
+  notifications:"Notifications",
+
+  reports:"Reports",
+
+  administration:"Administration"
 
 };
 
 
-const app = initializeApp(firebaseConfig);
+function showPage(page){
 
-const db = getFirestore(app);
-
-
-/* =====================================
-   ELEMENTS
-===================================== */
-
-const screen =
-document.getElementById("screen");
-
-const modal =
-document.getElementById("modal");
+  document
+    .querySelectorAll("[id^='page-']")
+    .forEach(el=>{
+      el.classList.add("hidden");
+    });
 
 
-/* =====================================
-   DATA
-===================================== */
+  const target =
+    document.getElementById("page-"+page);
 
-let sites = [];
-
-const sitesCollection =
-collection(db,"sites");
+  if(target){
+    target.classList.remove("hidden");
+  }
 
 
-/* =====================================
-   LOAD SITES FROM FIREBASE
-===================================== */
+  document
+    .querySelectorAll(".nav-item[data-page]")
+    .forEach(item=>{
+      item.classList.toggle(
+        "active",
+        item.dataset.page===page
+      );
+    });
 
-async function loadSites(){
 
-try{
+  document.getElementById("topTitle").textContent =
+    pageNames[page] || "FireCare";
 
-screen.innerHTML =
-`<div class="loading">Loading sites...</div>`;
 
-const snapshot =
-await getDocs(sitesCollection);
+  if(window.innerWidth<=800){
 
-sites = [];
+    document
+      .getElementById("sidebar")
+      .classList.remove("open");
 
-snapshot.forEach(item => {
+  }
 
-sites.push({
 
-id:item.id,
-...item.data()
-
-});
-
-});
-
-home();
-
-}catch(error){
-
-console.error(error);
-
-screen.innerHTML = `
-
-<div class="site">
-
-<b>Unable to load Firebase data</b>
-
-<div class="muted">
-${error.message}
-</div>
-
-</div>
-
-`;
-
-}
+  if(page==="dashboard") renderDashboard();
+  if(page==="sites") renderSites();
+  if(page==="schedule") renderSchedule();
+  if(page==="calendar") renderCalendar();
+  if(page==="contracts") renderContracts();
+  if(page==="technicians") renderTechnicians();
+  if(page==="notifications") renderNotifications();
+  if(page==="reports") renderReports();
 
 }
 
 
-/* =====================================
-   NAVIGATION
-===================================== */
+function toggleSidebar(){
 
-function nav(id){
+  document
+    .getElementById("sidebar")
+    .classList.toggle("open");
 
-document
-.querySelectorAll(".bottom button")
-.forEach(x =>
-x.classList.remove("active")
+}
+
+
+/* ================= HELPERS ================= */
+
+function uid(prefix){
+
+  return prefix+"_"+Date.now()+"_"+Math.random()
+    .toString(36)
+    .substring(2,8);
+
+}
+
+
+function todayISO(){
+
+  const d = new Date();
+
+  const month =
+    String(d.getMonth()+1).padStart(2,"0");
+
+  const day =
+    String(d.getDate()).padStart(2,"0");
+
+  return d.getFullYear()+"-"+month+"-"+day;
+
+}
+
+
+function formatDate(value){
+
+  if(!value) return "-";
+
+  const d = new Date(value+"T00:00:00");
+
+  return d.toLocaleDateString(
+    "en-GB",
+    {
+      day:"2-digit",
+      month:"short",
+      year:"numeric"
+    }
+  );
+
+}
+
+
+function money(value){
+
+  return "AED "+
+    Number(value||0).toLocaleString(
+      "en-US",
+      {
+        maximumFractionDigits:0
+      }
+    );
+
+}
+
+
+function daysBetween(date){
+
+  if(!date) return 0;
+
+  const now =
+    new Date();
+
+  now.setHours(0,0,0,0);
+
+  const target =
+    new Date(date+"T00:00:00");
+
+  return Math.ceil(
+    (target-now)/86400000
+  );
+
+}
+
+
+/* ================= SITE STATUS ================= */
+
+function siteStatus(site){
+
+  const days =
+    daysBetween(site.contractEnd);
+
+  if(days < 0){
+
+    return {
+      text:"Expired",
+      class:"badge-red"
+    };
+
+  }
+
+  if(days <= 30){
+
+    return {
+      text:"Expiring",
+      class:"badge-orange"
+    };
+
+  }
+
+  return {
+    text:"Active",
+    class:"badge-green"
+  };
+
+}
+
+
+/* ================= MODALS ================= */
+
+function openModal(id){
+
+  document
+    .getElementById(id)
+    .classList.remove("hidden");
+
+}
+
+
+function closeModal(id){
+
+  document
+    .getElementById(id)
+    .classList.add("hidden");
+
+}
+
+
+/* ================= SITE MODAL ================= */
+
+function populateTechnicianSelects(){
+
+  const siteSelect =
+    document.getElementById("siteTechnician");
+
+  const maintenanceTech =
+    document.getElementById("maintenanceTechnician");
+
+
+  if(siteSelect){
+
+    siteSelect.innerHTML =
+      '<option value="">Unassigned</option>';
+
+    technicians.forEach(t=>{
+
+      siteSelect.innerHTML +=
+        `<option value="${t.id}">
+          ${escapeHtml(t.name)}
+        </option>`;
+
+    });
+
+  }
+
+
+  if(maintenanceTech){
+
+    maintenanceTech.innerHTML =
+      '<option value="">Unassigned</option>';
+
+    technicians.forEach(t=>{
+
+      maintenanceTech.innerHTML +=
+        `<option value="${t.id}">
+          ${escapeHtml(t.name)}
+        </option>`;
+
+    });
+
+  }
+
+}
+
+
+function openSiteModal(id=null){
+
+  populateTechnicianSelects();
+
+  document.getElementById("editSiteId").value =
+    id || "";
+
+  document.getElementById("siteModalTitle").textContent =
+    id ? "Edit Maintenance Site" : "Add Maintenance Site";
+
+
+  [
+    "siteName",
+    "siteCode",
+    "clientName",
+    "siteLocation",
+    "contractStart",
+    "contractEnd",
+    "contractValue",
+    "siteTechnician",
+    "ppmFrequency",
+    "flsSystems",
+    "siteNotes"
+  ].forEach(field=>{
+
+    const el =
+      document.getElementById(field);
+
+    if(el) el.value="";
+
+  });
+
+
+  if(id){
+
+    const site =
+      sites.find(s=>s.id===id);
+
+    if(site){
+
+      document.getElementById("siteName").value =
+        site.name || "";
+
+      document.getElementById("siteCode").value =
+        site.code || "";
+
+      document.getElementById("clientName").value =
+        site.client || "";
+
+      document.getElementById("siteLocation").value =
+        site.location || "";
+
+      document.getElementById("contractStart").value =
+        site.contractStart || "";
+
+      document.getElementById("contractEnd").value =
+        site.contractEnd || "";
+
+      document.getElementById("contractValue").value =
+        site.contractValue || "";
+
+      document.getElementById("siteTechnician").value =
+        site.technicianId || "";
+
+      document.getElementById("ppmFrequency").value =
+        site.ppmFrequency || "Weekly";
+
+      document.getElementById("flsSystems").value =
+        site.systems || "";
+
+      document.getElementById("siteNotes").value =
+        site.notes || "";
+
+    }
+
+  }
+
+
+  openModal("siteModal");
+
+}
+
+
+function saveSite(){
+
+  const name =
+    document.getElementById("siteName").value.trim();
+
+  const start =
+    document.getElementById("contractStart").value;
+
+  const end =
+    document.getElementById("contractEnd").value;
+
+
+  if(!name || !start || !end){
+
+    alert(
+      "Please enter Site Name, Contract Start and Contract End."
+    );
+
+    return;
+
+  }
+
+
+  if(end < start){
+
+    alert("Contract End cannot be before Contract Start.");
+
+    return;
+
+  }
+
+
+  const id =
+    document.getElementById("editSiteId").value;
+
+
+  const data = {
+
+    id:id || uid("SITE"),
+
+    name:name,
+
+    code:
+      document.getElementById("siteCode").value.trim()
+      || "FLS-"+String(sites.length+1).padStart(3,"0"),
+
+    client:
+      document.getElementById("clientName").value.trim(),
+
+    location:
+      document.getElementById("siteLocation").value.trim(),
+
+    contractStart:start,
+
+    contractEnd:end,
+
+    contractValue:
+      Number(document.getElementById("contractValue").value || 0),
+
+    technicianId:
+      document.getElementById("siteTechnician").value,
+
+    ppmFrequency:
+      document.getElementById("ppmFrequency").value,
+
+    systems:
+      document.getElementById("flsSystems").value.trim(),
+
+    notes:
+      document.getElementById("siteNotes").value.trim(),
+
+    updatedAt:
+      new Date().toISOString()
+
+  };
+
+
+  if(id){
+
+    const index =
+      sites.findIndex(s=>s.id===id);
+
+    if(index!==-1){
+
+      sites[index]={
+        ...sites[index],
+        ...data
+      };
+
+    }
+
+  }else{
+
+    sites.push(data);
+
+  }
+
+
+  setData(STORAGE_KEYS.sites,sites);
+
+  closeModal("siteModal");
+
+  refreshAll();
+
+  alert("Site saved successfully.");
+
+}
+
+
+/* ================= SITES TABLE ================= */
+
+function getTechnicianName(id){
+
+  if(!id) return "Unassigned";
+
+  const t =
+    technicians.find(x=>x.id===id);
+
+  return t ? t.name : "Unassigned";
+
+}
+
+
+function renderSites(){
+
+  const tbody =
+    document.getElementById("sitesTable");
+
+  if(!tbody) return;
+
+
+  const search =
+    (document.getElementById("siteSearch")?.value || "")
+      .toLowerCase();
+
+  const filter =
+    document.getElementById("siteStatusFilter")?.value || "";
+
+
+  let list =
+    sites.filter(site=>{
+
+      const status =
+        siteStatus(site).text;
+
+      const matchSearch =
+        !search ||
+        [
+          site.name,
+          site.code,
+          site.client,
+          site.location
+        ]
+        .join(" ")
+        .toLowerCase()
+        .includes(search);
+
+      const matchFilter =
+        !filter || status===filter;
+
+      return matchSearch && matchFilter;
+
+    });
+
+
+  if(!list.length){
+
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8">
+          <div class="empty">
+            <div class="empty-icon">🏢</div>
+            No sites found.
+          </div>
+        </td>
+      </tr>
+    `;
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    list.map(site=>{
+
+      const status =
+        siteStatus(site);
+
+      return `
+        <tr>
+
+          <td>
+            <div class="site-name">
+              ${escapeHtml(site.name)}
+            </div>
+            <div class="site-code">
+              ${escapeHtml(site.code)}
+            </div>
+          </td>
+
+          <td>${escapeHtml(site.client || "-")}</td>
+
+          <td>${escapeHtml(site.location || "-")}</td>
+
+          <td>
+            ${formatDate(site.contractStart)}
+            →
+            ${formatDate(site.contractEnd)}
+          </td>
+
+          <td>
+            <strong>${money(site.contractValue)}</strong>
+          </td>
+
+          <td>
+            <span class="badge ${status.class}">
+              ${status.text}
+            </span>
+          </td>
+
+          <td>
+            ${escapeHtml(getTechnicianName(site.technicianId))}
+          </td>
+
+          <td>
+
+            <button class="btn btn-secondary"
+                    onclick="openSiteModal('${site.id}')">
+              Edit
+            </button>
+
+            <button class="btn btn-danger"
+                    onclick="deleteSite('${site.id}')">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+      `;
+
+    })
+    .join("");
+
+}
+
+
+function deleteSite(id){
+
+  if(!confirm("Delete this site?")) return;
+
+  sites =
+    sites.filter(s=>s.id!==id);
+
+  setData(STORAGE_KEYS.sites,sites);
+
+  refreshAll();
+
+}
+
+
+/* ================= MAINTENANCE ================= */
+
+function openMaintenanceModal(){
+
+  const siteSelect =
+    document.getElementById("maintenanceSite");
+
+
+  siteSelect.innerHTML =
+    '<option value="">Select Site</option>';
+
+
+  sites.forEach(site=>{
+
+    siteSelect.innerHTML +=
+      `<option value="${site.id}">
+        ${escapeHtml(site.name)}
+      </option>`;
+
+  });
+
+
+  populateTechnicianSelects();
+
+
+  document.getElementById("maintenanceDate").value =
+    todayISO();
+
+
+  document.getElementById("maintenanceSystem").value="";
+  document.getElementById("maintenanceNotes").value="";
+
+
+  openModal("maintenanceModal");
+
+}
+
+
+function saveMaintenance(){
+
+  const siteId =
+    document.getElementById("maintenanceSite").value;
+
+  const date =
+    document.getElementById("maintenanceDate").value;
+
+
+  if(!siteId || !date){
+
+    alert("Please select a site and date.");
+
+    return;
+
+  }
+
+
+  const item = {
+
+    id:uid("PM"),
+
+    siteId:siteId,
+
+    type:
+      document.getElementById("maintenanceType").value,
+
+    date:date,
+
+    technicianId:
+      document.getElementById("maintenanceTechnician").value,
+
+    system:
+      document.getElementById("maintenanceSystem").value.trim(),
+
+    notes:
+      document.getElementById("maintenanceNotes").value.trim(),
+
+    status:
+      "Scheduled",
+
+    createdAt:
+      new Date().toISOString()
+
+  };
+
+
+  maintenance.push(item);
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
+
+  closeModal("maintenanceModal");
+
+  refreshAll();
+
+  alert("Maintenance scheduled successfully.");
+
+}
+
+
+function maintenanceStatus(item){
+
+  if(item.status==="Completed"){
+
+    return {
+      text:"Completed",
+      class:"badge-green"
+    };
+
+  }
+
+
+  const days =
+    daysBetween(item.date);
+
+
+  if(days<0){
+
+    return {
+      text:"Overdue",
+      class:"badge-red"
+    };
+
+  }
+
+  if(days===0){
+
+    return {
+      text:"Due Today",
+      class:"badge-orange"
+    };
+
+  }
+
+  return {
+    text:"Upcoming",
+    class:"badge-blue"
+  };
+
+}
+
+
+function renderSchedule(){
+
+  const tbody =
+    document.getElementById("scheduleTable");
+
+  if(!tbody) return;
+
+
+  const filter =
+    document.getElementById("maintenanceFilter")?.value || "";
+
+
+  let list =
+    [...maintenance]
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+
+  if(filter){
+
+    list =
+      list.filter(item=>{
+
+        if(filter==="Completed")
+          return item.status==="Completed";
+
+        if(filter==="Overdue")
+          return maintenanceStatus(item).text==="Overdue";
+
+        return item.type===filter;
+
+      });
+
+  }
+
+
+  if(!list.length){
+
+    tbody.innerHTML=`
+      <tr>
+        <td colspan="7">
+          <div class="empty">
+            <div class="empty-icon">📅</div>
+            No maintenance scheduled.
+          </div>
+        </td>
+      </tr>
+    `;
+
+    updateScheduleStats();
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    list.map(item=>{
+
+      const site =
+        sites.find(s=>s.id===item.siteId);
+
+      const status =
+        maintenanceStatus(item);
+
+
+      return `
+        <tr>
+
+          <td>
+            <strong>
+              ${escapeHtml(site?.name || "Unknown")}
+            </strong>
+          </td>
+
+          <td>
+            <span class="badge badge-purple">
+              ${escapeHtml(item.type)}
+            </span>
+          </td>
+
+          <td>${formatDate(item.date)}</td>
+
+          <td>
+            ${escapeHtml(
+              getTechnicianName(item.technicianId)
+            )}
+          </td>
+
+          <td>${escapeHtml(item.system || "-")}</td>
+
+          <td>
+            <span class="badge ${status.class}">
+              ${status.text}
+            </span>
+          </td>
+
+          <td>
+
+            ${
+              item.status!=="Completed"
+              ?
+              `<button class="btn btn-success"
+                       onclick="completeMaintenance('${item.id}')">
+                 Complete
+               </button>`
+              :
+              `<span style="color:#16a34a;font-weight:700">
+                 ✓ Done
+               </span>`
+            }
+
+          </td>
+
+        </tr>
+      `;
+
+    })
+    .join("");
+
+
+  updateScheduleStats();
+
+}
+
+
+function completeMaintenance(id){
+
+  const item =
+    maintenance.find(x=>x.id===id);
+
+  if(!item) return;
+
+  item.status="Completed";
+
+  item.completedAt =
+    new Date().toISOString();
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
+  refreshAll();
+
+}
+
+
+/* ================= SCHEDULE STATS ================= */
+
+function updateScheduleStats(){
+
+  const today =
+    todayISO();
+
+
+  const todayCount =
+    maintenance.filter(x=>x.date===today).length;
+
+
+  const now =
+    new Date();
+
+  const day =
+    now.getDay();
+
+  const diff =
+    day===0 ? -6 : 1-day;
+
+  const monday =
+    new Date(now);
+
+  monday.setDate(now.getDate()+diff);
+
+  monday.setHours(0,0,0,0);
+
+
+  const sunday =
+    new Date(monday);
+
+  sunday.setDate(monday.getDate()+6);
+
+  sunday.setHours(23,59,59,999);
+
+
+  const weekCount =
+    maintenance.filter(x=>{
+
+      const d =
+        new Date(x.date+"T00:00:00");
+
+      return d>=monday && d<=sunday;
+
+    }).length;
+
+
+  const completed =
+    maintenance.filter(
+      x=>x.status==="Completed"
+    ).length;
+
+
+  const overdue =
+    maintenance.filter(
+      x=>maintenanceStatus(x).text==="Overdue"
+    ).length;
+
+
+  document.getElementById("scheduleToday").textContent =
+    todayCount;
+
+  document.getElementById("scheduleWeek").textContent =
+    weekCount;
+
+  document.getElementById("scheduleCompleted").textContent =
+    completed;
+
+  document.getElementById("scheduleOverdue").textContent =
+    overdue;
+
+}
+
+
+/* ================= CALENDAR ================= */
+
+function changeMonth(amount){
+
+  currentCalendarDate.setMonth(
+    currentCalendarDate.getMonth()+amount
+  );
+
+  renderCalendar();
+
+}
+
+
+function goToday(){
+
+  currentCalendarDate =
+    new Date();
+
+  renderCalendar();
+
+}
+
+
+function renderCalendar(){
+
+  const container =
+    document.getElementById("calendarDays");
+
+  if(!container) return;
+
+
+  const year =
+    currentCalendarDate.getFullYear();
+
+  const month =
+    currentCalendarDate.getMonth();
+
+
+  document.getElementById("calendarTitle").textContent =
+    currentCalendarDate.toLocaleDateString(
+      "en-US",
+      {
+        month:"long",
+        year:"numeric"
+      }
+    );
+
+
+  const first =
+    new Date(year,month,1);
+
+  let start =
+    first.getDay();
+
+  start =
+    start===0 ? 6 : start-1;
+
+
+  const last =
+    new Date(year,month+1,0);
+
+  const totalDays =
+    last.getDate();
+
+
+  let html="";
+
+
+  for(let i=0;i<start;i++){
+
+    html+=`
+      <div class="calendar-day"
+           style="background:#f8fafc">
+      </div>
+    `;
+
+  }
+
+
+  for(let day=1;day<=totalDays;day++){
+
+    const iso =
+      year+"-"+
+      String(month+1).padStart(2,"0")+"-"+
+      String(day).padStart(2,"0");
+
+
+    const events =
+      maintenance.filter(
+        x=>x.date===iso
+      );
+
+
+    html+=`
+      <div class="calendar-day">
+
+        <div class="calendar-num">
+          ${day}
+        </div>
+
+        ${
+          events.map(event=>{
+
+            const site =
+              sites.find(s=>s.id===event.siteId);
+
+            return `
+              <div class="calendar-event"
+                   title="${escapeHtml(site?.name || "")}">
+                ${escapeHtml(
+                  site?.name || "Maintenance"
+                )}
+              </div>
+            `;
+
+          }).join("")
+        }
+
+      </div>
+    `;
+
+  }
+
+
+  container.innerHTML=html;
+
+}
+
+
+/* ================= CONTRACTS ================= */
+
+function renderContracts(){
+
+  const tbody =
+    document.getElementById("contractsTable");
+
+  if(!tbody) return;
+
+
+  const total =
+    sites.reduce(
+      (sum,s)=>sum+Number(s.contractValue||0),
+      0
+    );
+
+
+  const active =
+    sites.filter(
+      s=>siteStatus(s).text==="Active"
+    ).length;
+
+
+  const expiring =
+    sites.filter(
+      s=>siteStatus(s).text==="Expiring"
+    ).length;
+
+
+  document.getElementById("contractTotal").textContent =
+    money(total);
+
+  document.getElementById("contractActive").textContent =
+    active;
+
+  document.getElementById("contractExpiring").textContent =
+    expiring;
+
+
+  if(!sites.length){
+
+    tbody.innerHTML=`
+      <tr>
+        <td colspan="8">
+          <div class="empty">
+            <div class="empty-icon">📄</div>
+            No AMC contracts.
+          </div>
+        </td>
+      </tr>
+    `;
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    sites.map(site=>{
+
+      const days =
+        daysBetween(site.contractEnd);
+
+      const status =
+        siteStatus(site);
+
+
+      return `
+        <tr>
+
+          <td>
+            <strong>${escapeHtml(site.code)}</strong>
+          </td>
+
+          <td>
+            ${escapeHtml(site.name)}
+          </td>
+
+          <td>${formatDate(site.contractStart)}</td>
+
+          <td>${formatDate(site.contractEnd)}</td>
+
+          <td>
+            <strong>${money(site.contractValue)}</strong>
+          </td>
+
+          <td>
+            ${
+              days<0
+              ? Math.abs(days)+" days expired"
+              : days+" days"
+            }
+          </td>
+
+          <td>
+            <span class="badge ${status.class}">
+              ${status.text}
+            </span>
+          </td>
+
+          <td>
+
+            <button class="btn btn-secondary"
+                    onclick="openSiteModal('${site.id}')">
+              Edit
+            </button>
+
+          </td>
+
+        </tr>
+      `;
+
+    }).join("");
+
+}
+
+
+/* ================= TECHNICIANS ================= */
+
+function openTechnicianModal(){
+
+  document.getElementById("technicianName").value="";
+  document.getElementById("technicianId").value="";
+  document.getElementById("technicianPhone").value="";
+
+  openModal("technicianModal");
+
+}
+
+
+function saveTechnician(){
+
+  const name =
+    document.getElementById("technicianName")
+      .value.trim();
+
+
+  if(!name){
+
+    alert("Please enter technician name.");
+
+    return;
+
+  }
+
+
+  technicians.push({
+
+    id:
+      uid("TECH"),
+
+    name:name,
+
+    employeeId:
+      document.getElementById("technicianId")
+        .value.trim(),
+
+    phone:
+      document.getElementById("technicianPhone")
+        .value.trim(),
+
+    createdAt:
+      new Date().toISOString()
+
+  });
+
+
+  setData(
+    STORAGE_KEYS.technicians,
+    technicians
+  );
+
+
+  closeModal("technicianModal");
+
+  refreshAll();
+
+}
+
+
+function renderTechnicians(){
+
+  const container =
+    document.getElementById("technicianCards");
+
+  if(!container) return;
+
+
+  if(!technicians.length){
+
+    container.innerHTML=`
+      <div class="card">
+        <div class="empty">
+          <div class="empty-icon">👷</div>
+          No technicians added yet.
+        </div>
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    technicians.map(t=>{
+
+      const assignedSites =
+        sites.filter(
+          s=>s.technicianId===t.id
+        ).length;
+
+
+      const jobs =
+        maintenance.filter(
+          m=>m.technicianId===t.id
+        ).length;
+
+
+      const completed =
+        maintenance.filter(
+          m=>m.technicianId===t.id &&
+          m.status==="Completed"
+        ).length;
+
+
+      return `
+        <div class="card">
+
+          <div class="card-body">
+
+            <div style="
+              display:flex;
+              align-items:center;
+              gap:12px;
+              margin-bottom:18px;
+            ">
+
+              <div class="avatar">
+                ${escapeHtml(
+                  t.name
+                    .split(" ")
+                    .map(x=>x[0])
+                    .join("")
+                    .substring(0,2)
+                    .toUpperCase()
+                )}
+              </div>
+
+              <div>
+                <strong>${escapeHtml(t.name)}</strong>
+
+                <div style="
+                  font-size:10px;
+                  color:#94a3b8;
+                  margin-top:3px;
+                ">
+                  ${escapeHtml(t.employeeId || "Technician")}
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div style="
+              display:grid;
+              grid-template-columns:repeat(3,1fr);
+              gap:8px;
+            ">
+
+              <div>
+                <div class="report-label">Sites</div>
+                <strong>${assignedSites}</strong>
+              </div>
+
+              <div>
+                <div class="report-label">Jobs</div>
+                <strong>${jobs}</strong>
+              </div>
+
+              <div>
+                <div class="report-label">Done</div>
+                <strong>${completed}</strong>
+              </div>
+
+            </div>
+
+
+            <div style="
+              margin-top:15px;
+              padding-top:12px;
+              border-top:1px solid #edf1f5;
+              font-size:11px;
+              color:#64748b;
+            ">
+              📞 ${escapeHtml(t.phone || "No phone")}
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+}
+
+
+/* ================= NOTIFICATIONS ================= */
+
+function buildNotifications(){
+
+  const list=[];
+
+
+  sites.forEach(site=>{
+
+    const days =
+      daysBetween(site.contractEnd);
+
+
+    if(days<0){
+
+      list.push({
+
+        id:"expiry-"+site.id,
+
+        title:"AMC Contract Expired",
+
+        message:
+          `${site.name} contract expired ${Math.abs(days)} days ago.`,
+
+        type:"danger",
+
+        date:new Date().toISOString(),
+
+        read:false
+
+      });
+
+    }else if(days<=30){
+
+      list.push({
+
+        id:"expiry-"+site.id,
+
+        title:"AMC Contract Expiring",
+
+        message:
+          `${site.name} contract expires in ${days} days.`,
+
+        type:"warning",
+
+        date:new Date().toISOString(),
+
+        read:false
+
+      });
+
+    }
+
+  });
+
+
+  maintenance.forEach(item=>{
+
+    const status =
+      maintenanceStatus(item);
+
+
+    if(
+      status.text==="Overdue" ||
+      status.text==="Due Today"
+    ){
+
+      const site =
+        sites.find(s=>s.id===item.siteId);
+
+
+      list.push({
+
+        id:"maintenance-"+item.id,
+
+        title:
+          status.text==="Overdue"
+          ? "Maintenance Overdue"
+          : "Maintenance Due Today",
+
+        message:
+          `${site?.name || "Site"} — ${item.type}`,
+
+        type:
+          status.text==="Overdue"
+          ? "danger"
+          : "warning",
+
+        date:new Date().toISOString(),
+
+        read:false
+
+      });
+
+    }
+
+  });
+
+
+  notifications =
+    list.concat(
+      notifications.filter(n=>
+        !list.some(x=>x.id===n.id)
+      )
+    );
+
+
+  setData(
+    STORAGE_KEYS.notifications,
+    notifications
+  );
+
+}
+
+
+function renderNotifications(){
+
+  buildNotifications();
+
+
+  const container =
+    document.getElementById("notificationList");
+
+  if(!container) return;
+
+
+  if(!notifications.length){
+
+    container.innerHTML=`
+      <div class="empty">
+        <div class="empty-icon">🔔</div>
+        No notifications.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    notifications.map(n=>{
+
+      const bg =
+        n.type==="danger"
+        ? "#fee2e2"
+        : "#fef3c7";
+
+
+      return `
+        <div style="
+          padding:17px 19px;
+          border-bottom:1px solid #edf1f5;
+          display:flex;
+          gap:13px;
+          align-items:flex-start;
+          background:${n.read ? "#fff" : "#fcfdff"};
+        ">
+
+          <div style="
+            width:38px;
+            height:38px;
+            border-radius:10px;
+            background:${bg};
+            display:flex;
+            align-items:center;
+            justify-content:center;
+          ">
+            ${n.type==="danger" ? "🔴" : "🟠"}
+          </div>
+
+          <div style="flex:1">
+
+            <strong style="font-size:13px">
+              ${escapeHtml(n.title)}
+            </strong>
+
+            <div style="
+              color:#64748b;
+              font-size:11px;
+              margin-top:4px;
+            ">
+              ${escapeHtml(n.message)}
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+}
+
+
+function markAllRead(){
+
+  notifications =
+    notifications.map(n=>({
+      ...n,
+      read:true
+    }));
+
+  setData(
+    STORAGE_KEYS.notifications,
+    notifications
+  );
+
+  renderNotifications();
+
+}
+
+
+/* ================= DASHBOARD ================= */
+
+function renderDashboard(){
+
+  buildNotifications();
+
+
+  const totalSites =
+    sites.length;
+
+
+  const active =
+    sites.filter(
+      s=>siteStatus(s).text==="Active"
+    ).length;
+
+
+  const due =
+    maintenance.filter(x=>{
+
+      const s =
+        maintenanceStatus(x).text;
+
+      return (
+        s==="Due Today" ||
+        s==="Upcoming" ||
+        s==="Overdue"
+      );
+
+    }).length;
+
+
+  const totalValue =
+    sites.reduce(
+      (sum,s)=>sum+Number(s.contractValue||0),
+      0
+    );
+
+
+  document.getElementById("statSites").textContent =
+    totalSites;
+
+  document.getElementById("statActive").textContent =
+    active;
+
+  document.getElementById("statDue").textContent =
+    due;
+
+  document.getElementById("statValue").textContent =
+    money(totalValue);
+
+
+  const totalJobs =
+    maintenance.length || 1;
+
+
+  const completed =
+    maintenance.filter(
+      x=>x.status==="Completed"
+    ).length;
+
+
+  const upcoming =
+    maintenance.filter(
+      x=>maintenanceStatus(x).text==="Upcoming"
+    ).length;
+
+
+  const dueToday =
+    maintenance.filter(
+      x=>maintenanceStatus(x).text==="Due Today"
+    ).length;
+
+
+  const overdue =
+    maintenance.filter(
+      x=>maintenanceStatus(x).text==="Overdue"
+    ).length;
+
+
+  setBar("completed",completed,totalJobs);
+  setBar("upcoming",upcoming,totalJobs);
+  setBar("due",dueToday,totalJobs);
+  setBar("overdue",overdue,totalJobs);
+
+
+  renderExpiryAlerts();
+
+  renderTodayTable();
+
+}
+
+
+function setBar(name,count,total){
+
+  const percent =
+    Math.round((count/total)*100);
+
+
+  document.getElementById(
+    name+"Bar"
+  ).style.width =
+    percent+"%";
+
+
+  document.getElementById(
+    name+"Percent"
+  ).textContent =
+    percent+"%";
+
+}
+
+
+function renderExpiryAlerts(){
+
+  const container =
+    document.getElementById("expiryAlerts");
+
+
+  const expiring =
+    sites
+      .filter(s=>{
+
+        const days =
+          daysBetween(s.contractEnd);
+
+        return days<=60;
+
+      })
+      .sort(
+        (a,b)=>
+          daysBetween(a.contractEnd) -
+          daysBetween(b.contractEnd)
+      )
+      .slice(0,5);
+
+
+  if(!expiring.length){
+
+    container.innerHTML=`
+      <div class="empty" style="padding:25px">
+        <div class="empty-icon">✅</div>
+        No immediate expiry alerts.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  container.innerHTML =
+    expiring.map(site=>{
+
+      const days =
+        daysBetween(site.contractEnd);
+
+      return `
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          padding:11px 0;
+          border-bottom:1px solid #edf1f5;
+        ">
+
+          <div>
+            <strong style="font-size:12px">
+              ${escapeHtml(site.name)}
+            </strong>
+
+            <div style="
+              color:#94a3b8;
+              font-size:10px;
+              margin-top:3px;
+            ">
+              Ends ${formatDate(site.contractEnd)}
+            </div>
+
+          </div>
+
+          <span class="badge ${
+            days<0
+            ? "badge-red"
+            : days<=30
+            ? "badge-orange"
+            : "badge-blue"
+          }">
+
+            ${
+              days<0
+              ? "Expired"
+              : days+" days"
+            }
+
+          </span>
+
+        </div>
+      `;
+
+    }).join("");
+
+}
+
+
+function renderTodayTable(){
+
+  const tbody =
+    document.getElementById("todayTable");
+
+
+  const today =
+    todayISO();
+
+
+  const list =
+    maintenance
+      .filter(x=>x.date===today)
+      .slice(0,10);
+
+
+  if(!list.length){
+
+    tbody.innerHTML=`
+      <tr>
+        <td colspan="5">
+          <div class="empty">
+            <div class="empty-icon">🎉</div>
+            No maintenance scheduled today.
+          </div>
+        </td>
+      </tr>
+    `;
+
+    return;
+
+  }
+
+
+  tbody.innerHTML =
+    list.map(item=>{
+
+      const site =
+        sites.find(s=>s.id===item.siteId);
+
+      const status =
+        maintenanceStatus(item);
+
+
+      return `
+        <tr>
+
+          <td>
+            <strong>
+              ${escapeHtml(site?.name || "-")}
+            </strong>
+          </td>
+
+          <td>${escapeHtml(item.type)}</td>
+
+          <td>
+            ${escapeHtml(
+              getTechnicianName(item.technicianId)
+            )}
+          </td>
+
+          <td>${formatDate(item.date)}</td>
+
+          <td>
+            <span class="badge ${status.class}">
+              ${status.text}
+            </span>
+          </td>
+
+        </tr>
+      `;
+
+    }).join("");
+
+}
+
+
+/* ================= REPORTS ================= */
+
+function renderReports(){
+
+  const totalValue =
+    sites.reduce(
+      (sum,s)=>sum+Number(s.contractValue||0),
+      0
+    );
+
+
+  const total =
+    maintenance.length;
+
+
+  const completed =
+    maintenance.filter(
+      x=>x.status==="Completed"
+    ).length;
+
+
+  const upcoming =
+    maintenance.filter(
+      x=>maintenanceStatus(x).text==="Upcoming"
+    ).length;
+
+
+  const overdue =
+    maintenance.filter(
+      x=>maintenanceStatus(x).text==="Overdue"
+    ).length;
+
+
+  const completionRate =
+    total
+      ? Math.round(completed/total*100)
+      : 0;
+
+
+  document.getElementById("reportSites").textContent =
+    sites.length;
+
+  document.getElementById("reportValue").textContent =
+    money(totalValue);
+
+  document.getElementById("reportCompletion").textContent =
+    completionRate+"%";
+
+
+  setReportBar(
+    "rCompleted",
+    completed,
+    Math.max(total,1)
+  );
+
+  setReportBar(
+    "rUpcoming",
+    upcoming,
+    Math.max(total,1)
+  );
+
+  setReportBar(
+    "rOverdue",
+    overdue,
+    Math.max(total,1)
+  );
+
+
+  document.getElementById("rCompletedText").textContent =
+    completed;
+
+  document.getElementById("rUpcomingText").textContent =
+    upcoming;
+
+  document.getElementById("rOverdueText").textContent =
+    overdue;
+
+
+  const portfolio =
+    document.getElementById("portfolioReport");
+
+
+  portfolio.innerHTML =
+    sites
+      .slice()
+      .sort(
+        (a,b)=>
+          Number(b.contractValue||0) -
+          Number(a.contractValue||0)
+      )
+      .slice(0,8)
+      .map(site=>{
+
+        return `
+          <div style="
+            padding:9px 0;
+            border-bottom:1px solid #edf1f5;
+            display:flex;
+            justify-content:space-between;
+            gap:10px;
+          ">
+
+            <span style="font-size:11px">
+              ${escapeHtml(site.name)}
+            </span>
+
+            <strong style="font-size:11px">
+              ${money(site.contractValue)}
+            </strong>
+
+          </div>
+        `;
+
+      }).join("");
+
+}
+
+
+function setReportBar(id,count,total){
+
+  document.getElementById(id).style.width =
+    Math.min(100,Math.round(count/total*100))+"%";
+
+}
+
+
+/* ================= ADMIN ================= */
+
+function saveAdminSettings(){
+
+  const settings = {
+
+    companyName:
+      document.getElementById("companyName").value,
+
+    systemName:
+      document.getElementById("systemName").value
+
+  };
+
+
+  localStorage.setItem(
+    STORAGE_KEYS.settings,
+    JSON.stringify(settings)
+  );
+
+
+  alert("Settings saved.");
+
+}
+
+
+/* ================= EXPORT ================= */
+
+function exportData(){
+
+  const data = {
+
+    exportedAt:
+      new Date().toISOString(),
+
+    sites:sites,
+
+    maintenance:maintenance,
+
+    technicians:technicians,
+
+    notifications:notifications
+
+  };
+
+
+  const blob =
+    new Blob(
+      [JSON.stringify(data,null,2)],
+      {
+        type:"application/json"
+      }
+    );
+
+
+  const url =
+    URL.createObjectURL(blob);
+
+
+  const a =
+    document.createElement("a");
+
+  a.href=url;
+
+  a.download =
+    "FireCare_Backup_"+
+    todayISO()+
+    ".json";
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+}
+
+
+/* ================= DEMO DATA ================= */
+
+function loadDemoData(){
+
+  if(
+    sites.length &&
+    !confirm(
+      "Demo data will be added to existing data. Continue?"
+    )
+  ){
+
+    return;
+
+  }
+
+
+  const demoTechnicians = [
+
+    {
+      id:"TECH_DEMO_1",
+      name:"Ahmed Khan",
+      employeeId:"TECH-001",
+      phone:"+971 50 000 0001"
+    },
+
+    {
+      id:"TECH_DEMO_2",
+      name:"Mohammed Ali",
+      employeeId:"TECH-002",
+      phone:"+971 50 000 0002"
+    },
+
+    {
+      id:"TECH_DEMO_3",
+      name:"Raj Kumar",
+      employeeId:"TECH-003",
+      phone:"+971 50 000 0003"
+    }
+
+  ];
+
+
+  demoTechnicians.forEach(t=>{
+
+    if(!technicians.some(x=>x.id===t.id))
+      technicians.push(t);
+
+  });
+
+
+  const today =
+    new Date();
+
+
+  function addDays(n){
+
+    const d =
+      new Date(today);
+
+    d.setDate(
+      d.getDate()+n
+    );
+
+    return d.toISOString().slice(0,10);
+
+  }
+
+
+  for(let i=1;i<=10;i++){
+
+    sites.push({
+
+      id:"SITE_DEMO_"+i,
+
+      name:"Maintenance Site "+i,
+
+      code:"FLS-"+String(i).padStart(3,"0"),
+
+      client:"Client "+i,
+
+      location:
+        i%2
+        ? "Dubai"
+        : "Abu Dhabi",
+
+      contractStart:
+        addDays(-120),
+
+      contractEnd:
+        addDays(
+          i===1
+          ? 15
+          : i===2
+          ? 25
+          : 300+i
+        ),
+
+      contractValue:
+        25000+(i*5000),
+
+      technicianId:
+        demoTechnicians[
+          (i-1)%demoTechnicians.length
+        ].id,
+
+      ppmFrequency:
+        i%2
+        ? "Weekly"
+        : "Quarterly",
+
+      systems:
+        "Fire Alarm, Emergency Lighting, FM200, Vesda",
+
+      notes:"Demo AMC site"
+
+    });
+
+  }
+
+
+  sites
+    .slice(-10)
+    .forEach((site,index)=>{
+
+      maintenance.push({
+
+        id:"PM_DEMO_"+index,
+
+        siteId:site.id,
+
+        type:
+          site.ppmFrequency,
+
+        date:
+          addDays(index-4),
+
+        technicianId:
+          site.technicianId,
+
+        system:
+          "Fire Alarm System",
+
+        status:
+          index<4
+          ? "Completed"
+          : "Scheduled",
+
+        notes:"Demo PPM"
+
+      });
+
+    });
+
+
+  setData(
+    STORAGE_KEYS.sites,
+    sites
+  );
+
+  setData(
+    STORAGE_KEYS.technicians,
+    technicians
+  );
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
+
+  refreshAll();
+
+  alert("Demo data loaded.");
+
+}
+
+
+/* ================= CLEAR ================= */
+
+function clearAllData(){
+
+  if(
+    !confirm(
+      "This will delete all FireCare data stored in this browser. Continue?"
+    )
+  ){
+
+    return;
+
+  }
+
+
+  Object.values(STORAGE_KEYS)
+    .forEach(key=>{
+      localStorage.removeItem(key);
+    });
+
+
+  sites=[];
+  maintenance=[];
+  technicians=[];
+  notifications=[];
+
+
+  refreshAll();
+
+  alert("Local FireCare data cleared.");
+
+}
+
+
+/* ================= ESCAPE ================= */
+
+function escapeHtml(value){
+
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* ================= REFRESH ================= */
+
+function refreshAll(){
+
+  sites =
+    getData(STORAGE_KEYS.sites);
+
+  maintenance =
+    getData(STORAGE_KEYS.maintenance);
+
+  technicians =
+    getData(STORAGE_KEYS.technicians);
+
+  notifications =
+    getData(STORAGE_KEYS.notifications);
+
+
+  renderDashboard();
+
+  renderSites();
+
+  renderSchedule();
+
+  renderCalendar();
+
+  renderContracts();
+
+  renderTechnicians();
+
+  renderNotifications();
+
+  renderReports();
+
+  populateTechnicianSelects();
+
+}
+
+
+/* ================= START ================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  ()=>{
+
+    /*
+      Demo login is intentionally simple in this version.
+      Firebase Authentication will replace this later.
+    */
+
+    refreshAll();
+
+  }
 );
-
-const button =
-document.getElementById(id);
-
-if(button)
-button.classList.add("active");
-
-}
-
-
-window.page = function(p){
-
-nav(p === "home" ? "home" : p);
-
-if(p==="home") home();
-if(p==="sites") sitePage();
-if(p==="schedule") schedule();
-if(p==="amc") amc();
-if(p==="more") more();
-
-};
-
-
-/* =====================================
-   DASHBOARD
-===================================== */
-
-function home(){
-
-screen.innerHTML = `
-
-<div class="greet">
-Good morning 👋
-</div>
-
-<div class="cards">
-
-<div class="card">
-<div class="num">${sites.length}</div>
-<div class="lab">Total Sites</div>
-</div>
-
-<div class="card">
-<div class="num">0</div>
-<div class="lab">Overdue</div>
-</div>
-
-<div class="card">
-<div class="num">0</div>
-<div class="lab">Due Today</div>
-</div>
-
-<div class="card">
-<div class="num">0</div>
-<div class="lab">AMC Expiring</div>
-</div>
-
-</div>
-
-<div class="section">
-
-<div class="sectionhead">
-<h2>Sites</h2>
-</div>
-
-${
-sites.length
-?
-sites.slice(0,3).map(job).join("")
-:
-`
-<div class="site">
-<b>No sites yet</b>
-<div class="muted">
-Tap Sites → + Add to create your first site.
-</div>
-</div>
-`
-}
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================
-   JOB CARD
-===================================== */
-
-function job(s){
-
-return `
-
-<div class="site">
-
-<div class="row">
-
-<b>${escapeHTML(s.name)}</b>
-
-<span class="tag">
-Active
-</span>
-
-</div>
-
-<div class="muted">
-${escapeHTML(s.client || "")}
-</div>
-
-<div class="muted">
-System: ${escapeHTML(s.system || "")}
-</div>
-
-<div class="muted">
-Next maintenance:
-${formatDate(s.next)}
-</div>
-
-<div class="muted">
-AMC expiry:
-${formatDate(s.expiry)}
-</div>
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================
-   SITES
-===================================== */
-
-window.sitePage = function(searchText=""){
-
-const search =
-searchText.toLowerCase();
-
-const filtered =
-sites.filter(s =>
-
-(s.name || "").toLowerCase().includes(search) ||
-
-(s.client || "").toLowerCase().includes(search) ||
-
-(s.location || "").toLowerCase().includes(search)
-
-);
-
-
-screen.innerHTML = `
-
-<div class="section">
-
-<div class="sectionhead">
-
-<h2>
-Sites (${sites.length})
-</h2>
-
-<button
-class="add"
-onclick="addSite()">
-+ Add
-</button>
-
-</div>
-
-
-<div class="search">
-
-<input
-placeholder="⌕ Search site or client"
-value="${escapeAttribute(searchText)}"
-oninput="sitePage(this.value)">
-
-</div>
-
-
-${
-filtered.length
-?
-filtered.map(siteCard).join("")
-:
-`
-<div class="site">
-
-<b>No sites found</b>
-
-<div class="muted">
-Tap + Add to create a site.
-</div>
-
-</div>
-`
-}
-
-</div>
-
-`;
-
-};
-
-
-/* =====================================
-   SITE CARD
-===================================== */
-
-function siteCard(s){
-
-return `
-
-<div class="site">
-
-<div class="row">
-
-<b>
-${escapeHTML(s.name)}
-</b>
-
-<span class="tag">
-Active
-</span>
-
-</div>
-
-<div class="muted">
-${escapeHTML(s.client || "")}
-</div>
-
-<div class="muted">
-${escapeHTML(s.location || "")}
-</div>
-
-<div class="muted">
-System:
-${escapeHTML(s.system || "")}
-</div>
-
-<div class="muted">
-Frequency:
-${escapeHTML(s.frequency || "")}
-</div>
-
-<div class="muted">
-Next:
-${formatDate(s.next)}
-</div>
-
-<div class="muted">
-AMC:
-${formatDate(s.expiry)}
-</div>
-
-
-<div class="actions">
-
-<button
-class="editBtn"
-onclick="editSite('${s.id}')">
-✏️ Edit
-</button>
-
-<button
-class="deleteBtn"
-onclick="deleteSite('${s.id}')">
-🗑️ Delete
-</button>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================
-   ADD
-===================================== */
-
-window.addSite = function(){
-
-openSiteForm();
-
-};
-
-
-/* =====================================
-   EDIT
-===================================== */
-
-window.editSite = function(id){
-
-const site =
-sites.find(s => s.id === id);
-
-if(!site) return;
-
-openSiteForm(site);
-
-};
-
-
-/* =====================================
-   FORM
-===================================== */
-
-function openSiteForm(site=null){
-
-const editing =
-site !== null;
-
-
-modal.innerHTML = `
-
-<div
-class="modal"
-onclick="
-if(event.target.className==='modal')
-closeModal()
-">
-
-<div class="sheet">
-
-<h2>
-${editing ? "Edit Site" : "Add New Site"}
-</h2>
-
-
-<label>Site Name</label>
-
-<input
-id="siteName"
-placeholder="Site name"
-value="${editing ? escapeAttribute(site.name) : ""}">
-
-
-<label>Client Name</label>
-
-<input
-id="clientName"
-placeholder="Client name"
-value="${editing ? escapeAttribute(site.client || "") : ""}">
-
-
-<label>Location</label>
-
-<input
-id="location"
-placeholder="Dubai"
-value="${editing ? escapeAttribute(site.location || "") : ""}">
-
-
-<label>System</label>
-
-<select id="system">
-
-<option>Fire Alarm</option>
-<option>Fire Fighting</option>
-<option>FM200</option>
-<option>Foam</option>
-<option>VESDA</option>
-
-</select>
-
-
-<label>Maintenance Frequency</label>
-
-<select id="frequency">
-
-<option>Weekly</option>
-<option>Monthly</option>
-<option>Quarterly</option>
-<option>Half-Yearly</option>
-<option>Yearly</option>
-
-</select>
-
-
-<label>Next Maintenance</label>
-
-<input
-id="nextDate"
-type="date"
-value="${editing ? site.next || "" : ""}">
-
-
-<label>AMC Expiry</label>
-
-<input
-id="expiryDate"
-type="date"
-value="${editing ? site.expiry || "" : ""}">
-
-
-<button
-class="save"
-onclick="saveSite('${editing ? site.id : ""}')">
-
-${editing ? "Update Site" : "Save Site"}
-
-</button>
-
-
-<button
-class="cancel"
-onclick="closeModal()">
-
-Cancel
-
-</button>
-
-
-</div>
-</div>
-`;
-
-if(editing){
-
-document.getElementById("system").value =
-site.system || "Fire Alarm";
-
-document.getElementById("frequency").value =
-site.frequency || "Monthly";
-
-}
-
-}
-
-
-/* =====================================
-   SAVE
-===================================== */
-
-window.saveSite = async function(id){
-
-const name =
-document.getElementById("siteName").value.trim();
-
-const client =
-document.getElementById("clientName").value.trim();
-
-const location =
-document.getElementById("location").value.trim();
-
-const system =
-document.getElementById("system").value;
-
-const frequency =
-document.getElementById("frequency").value;
-
-const next =
-document.getElementById("nextDate").value;
-
-const expiry =
-document.getElementById("expiryDate").value;
-
-
-if(!name){
-
-alert("Please enter Site Name.");
-
-return;
-
-}
-
-
-if(!client){
-
-alert("Please enter Client Name.");
-
-return;
-
-}
-
-
-const data = {
-
-name,
-client,
-location,
-system,
-frequency,
-next,
-expiry
-
-};
-
-
-try{
-
-
-if(id){
-
-await updateDoc(
-doc(db,"sites",id),
-data
-);
-
-}else{
-
-await addDoc(
-sitesCollection,
-data
-);
-
-}
-
-
-closeModal();
-
-await loadSites();
-
-alert(
-id
-?
-"Site updated successfully."
-:
-"Site added successfully."
-);
-
-
-}catch(error){
-
-console.error(error);
-
-alert(
-"Firebase error: " +
-error.message
-);
-
-}
-
-};
-
-
-/* =====================================
-   DELETE
-===================================== */
-
-window.deleteSite = async function(id){
-
-const site =
-sites.find(s => s.id === id);
-
-if(!site) return;
-
-
-const ok =
-confirm(
-"Delete " +
-site.name +
-"?");
-
-if(!ok) return;
-
-
-try{
-
-await deleteDoc(
-doc(db,"sites",id)
-);
-
-await loadSites();
-
-}catch(error){
-
-alert(
-"Unable to delete site: " +
-error.message
-);
-
-}
-
-};
-
-
-/* =====================================
-   CLOSE
-===================================== */
-
-window.closeModal = function(){
-
-modal.innerHTML = "";
-
-};
-
-
-/* =====================================
-   SCHEDULE
-===================================== */
-
-function schedule(){
-
-screen.innerHTML = `
-
-<div class="section">
-
-<div class="sectionhead">
-
-<h2>Maintenance Schedule</h2>
-
-</div>
-
-${
-sites.length
-?
-sites.map(job).join("")
-:
-`
-<div class="site">
-No scheduled sites yet.
-</div>
-`
-}
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================
-   AMC
-===================================== */
-
-function amc(){
-
-screen.innerHTML = `
-
-<div class="section">
-
-<div class="sectionhead">
-
-<h2>AMC Contracts</h2>
-
-</div>
-
-${
-sites.length
-?
-sites.map(s => `
-
-<div class="site">
-
-<div class="row">
-
-<b>
-${escapeHTML(s.name)}
-</b>
-
-<span class="tag">
-Active
-</span>
-
-</div>
-
-<div class="muted">
-${escapeHTML(s.client || "")}
-</div>
-
-<div style="margin-top:8px">
-
-AMC Expiry:
-<b>
-${formatDate(s.expiry)}
-</b>
-
-</div>
-
-<div class="muted">
-System:
-${escapeHTML(s.system || "")}
-</div>
-
-</div>
-
-`).join("")
-:
-`
-<div class="site">
-No AMC contracts yet.
-</div>
-`
-}
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================
-   MORE
-===================================== */
-
-function more(){
-
-screen.innerHTML = `
-
-<div class="section">
-
-<h2>More</h2>
-
-
-<div class="site">
-<b>⚠️ Defects & Quotations</b>
-<div class="muted">
-Coming next
-</div>
-</div>
-
-
-<div class="site">
-<b>📝 Service Reports</b>
-<div class="muted">
-Coming next
-</div>
-</div>
-
-
-<div class="site">
-<b>🔔 Notifications</b>
-<div class="muted">
-AMC reminders coming next
-</div>
-</div>
-
-
-<div class="site">
-<b>👷 Technicians</b>
-<div class="muted">
-Coming next
-</div>
-</div>
-
-
-<div class="site">
-<b>📊 Reports</b>
-<div class="muted">
-Coming next
-</div>
-</div>
-
-
-<div class="site">
-<b>⚙️ Settings</b>
-<div class="muted">
-Coming next
-</div>
-</div>
-
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================
-   HELPERS
-===================================== */
-
-function formatDate(date){
-
-if(!date)
-return "-";
-
-const p =
-date.split("-");
-
-if(p.length !== 3)
-return date;
-
-return p[2] + "/" +
-p[1] + "/" +
-p[0];
-
-}
-
-
-function escapeHTML(value){
-
-return String(value || "")
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
-
-}
-
-
-function escapeAttribute(value){
-
-return escapeHTML(value);
-
-}
-
-
-/* =====================================
-   START
-===================================== */
-
-loadSites();
 
 </script>
 
