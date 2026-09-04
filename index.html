@@ -360,6 +360,11 @@ button{
   color:#92400e;
 }
 
+.btn-purple{
+  background:#ede9fe;
+  color:#5b21b6;
+}
+
 /* USER */
 
 .user-area{
@@ -496,6 +501,7 @@ button{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
 }
 
 .card-head h3{
@@ -516,6 +522,7 @@ button{
   border-radius:20px;
   font-size:10px;
   font-weight:800;
+  white-space:nowrap;
 }
 
 .badge-green{
@@ -541,6 +548,11 @@ button{
 .badge-purple{
   color:#5b21b6;
   background:#ede9fe;
+}
+
+.badge-gray{
+  color:#475569;
+  background:#e2e8f0;
 }
 
 /* TABLE */
@@ -584,6 +596,13 @@ tr:hover td{
 .site-code{
   color:#94a3b8;
   font-size:10px;
+  margin-top:3px;
+}
+
+.dcd-number{
+  color:#1976d2;
+  font-weight:800;
+  font-size:11px;
   margin-top:3px;
 }
 
@@ -698,12 +717,16 @@ tr:hover td{
 
 .modal{
   width:100%;
-  max-width:700px;
+  max-width:760px;
   max-height:92vh;
   overflow:auto;
   background:#fff;
   border-radius:18px;
   box-shadow:0 30px 80px rgba(0,0,0,.25);
+}
+
+.modal-wide{
+  max-width:950px;
 }
 
 .modal-head{
@@ -809,6 +832,58 @@ tr:hover td{
   margin-bottom:10px;
 }
 
+/* INFO BOX */
+
+.info-box{
+  padding:12px 14px;
+  border-radius:11px;
+  background:#eff6ff;
+  border:1px solid #dbeafe;
+  color:#1e40af;
+  font-size:11px;
+  margin-bottom:15px;
+}
+
+.warning-box{
+  padding:12px 14px;
+  border-radius:11px;
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  color:#92400e;
+  font-size:11px;
+  margin-bottom:15px;
+}
+
+.history-item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  margin-bottom:10px;
+  background:#fafcff;
+}
+
+.history-title{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-bottom:7px;
+}
+
+.history-meta{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  font-size:11px;
+}
+
+.history-meta span{
+  display:block;
+  color:#94a3b8;
+  font-size:9px;
+  margin-bottom:2px;
+}
+
 /* MOBILE */
 
 @media(max-width:1100px){
@@ -821,6 +896,10 @@ tr:hover td{
   }
 
   .three-col{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .history-meta{
     grid-template-columns:1fr 1fr;
   }
 }
@@ -892,6 +971,10 @@ tr:hover td{
   .calendar-event{
     font-size:8px;
   }
+
+  .history-meta{
+    grid-template-columns:1fr 1fr;
+  }
 }
 
 @media(max-width:500px){
@@ -934,6 +1017,18 @@ tr:hover td{
     width:100%;
     min-width:0;
   }
+
+  .modal-backdrop{
+    padding:8px;
+  }
+
+  .modal{
+    max-height:96vh;
+  }
+
+  .history-meta{
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
@@ -955,22 +1050,27 @@ tr:hover td{
     </div>
 
     <div class="login-title">Welcome back</div>
+
     <div class="login-sub">
       Sign in to manage FLS AMC maintenance operations.
     </div>
 
     <div class="role-switch">
-      <button id="staffRoleBtn" class="active" onclick="selectRole('Staff')">
+      <button id="staffRoleBtn"
+              class="active"
+              onclick="selectRole('Staff')">
         👨‍💼 Staff
       </button>
 
-      <button id="techRoleBtn" onclick="selectRole('Technician')">
+      <button id="techRoleBtn"
+              onclick="selectRole('Technician')">
         👷 Technician
       </button>
     </div>
 
     <div class="form-group">
       <label>Email / User ID</label>
+
       <input id="loginEmail"
              class="form-control"
              type="text"
@@ -979,6 +1079,7 @@ tr:hover td{
 
     <div class="form-group">
       <label>Password</label>
+
       <input id="loginPassword"
              class="form-control"
              type="password"
@@ -1007,59 +1108,90 @@ tr:hover td{
   <aside class="sidebar" id="sidebar">
 
     <div class="sidebar-logo">
+
       <div class="logo-icon">🔥</div>
+
       <div>
         <h2>FireCare</h2>
         <small>FLS MAINTENANCE</small>
       </div>
+
     </div>
 
     <div class="nav-section">Main</div>
 
-    <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
-      <span class="nav-icon">📊</span> Dashboard
+    <button class="nav-item active"
+            data-page="dashboard"
+            onclick="showPage('dashboard')">
+      <span class="nav-icon">📊</span>
+      Dashboard
     </button>
 
-    <button class="nav-item" data-page="sites" onclick="showPage('sites')">
-      <span class="nav-icon">🏢</span> Sites
+    <button class="nav-item"
+            data-page="sites"
+            onclick="showPage('sites')">
+      <span class="nav-icon">🏢</span>
+      Sites
     </button>
 
-    <button class="nav-item" data-page="schedule" onclick="showPage('schedule')">
-      <span class="nav-icon">📅</span> Maintenance Schedule
+    <button class="nav-item"
+            data-page="schedule"
+            onclick="showPage('schedule')">
+      <span class="nav-icon">📅</span>
+      Maintenance Schedule
     </button>
 
-    <button class="nav-item" data-page="calendar" onclick="showPage('calendar')">
-      <span class="nav-icon">🗓️</span> Calendar
+    <button class="nav-item"
+            data-page="calendar"
+            onclick="showPage('calendar')">
+      <span class="nav-icon">🗓️</span>
+      Calendar
     </button>
 
     <div class="nav-section">AMC Management</div>
 
-    <button class="nav-item" data-page="contracts" onclick="showPage('contracts')">
-      <span class="nav-icon">📄</span> AMC Contracts
+    <button class="nav-item"
+            data-page="contracts"
+            onclick="showPage('contracts')">
+      <span class="nav-icon">📄</span>
+      AMC Contracts
     </button>
 
-    <button class="nav-item" data-page="technicians" onclick="showPage('technicians')">
-      <span class="nav-icon">👷</span> Technicians
+    <button class="nav-item"
+            data-page="technicians"
+            onclick="showPage('technicians')">
+      <span class="nav-icon">👷</span>
+      Technicians
     </button>
 
-    <button class="nav-item" data-page="notifications" onclick="showPage('notifications')">
-      <span class="nav-icon">🔔</span> Notifications
+    <button class="nav-item"
+            data-page="notifications"
+            onclick="showPage('notifications')">
+      <span class="nav-icon">🔔</span>
+      Notifications
     </button>
 
     <div class="nav-section">Management</div>
 
-    <button class="nav-item" data-page="reports" onclick="showPage('reports')">
-      <span class="nav-icon">📈</span> Reports
+    <button class="nav-item"
+            data-page="reports"
+            onclick="showPage('reports')">
+      <span class="nav-icon">📈</span>
+      Reports
     </button>
 
-    <button class="nav-item" data-page="administration" onclick="showPage('administration')">
-      <span class="nav-icon">⚙️</span> Administration
+    <button class="nav-item"
+            data-page="administration"
+            onclick="showPage('administration')">
+      <span class="nav-icon">⚙️</span>
+      Administration
     </button>
 
     <div style="height:20px"></div>
 
     <button class="nav-item" onclick="logout()">
-      <span class="nav-icon">🚪</span> Logout
+      <span class="nav-icon">🚪</span>
+      Logout
     </button>
 
   </aside>
@@ -1073,7 +1205,10 @@ tr:hover td{
 
       <div style="display:flex;align-items:center;gap:12px">
 
-        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <button class="menu-btn"
+                onclick="toggleSidebar()">
+          ☰
+        </button>
 
         <div>
           <strong id="topTitle">Dashboard</strong>
@@ -1083,12 +1218,20 @@ tr:hover td{
 
       <div class="user-area">
 
-        <button class="notification" onclick="showPage('notifications')">
+        <button class="notification"
+                onclick="showPage('notifications')">
+
           🔔
-          <span class="notification-dot"></span>
+
+          <span class="notification-dot"
+                id="notificationDot">
+          </span>
+
         </button>
 
-        <div class="avatar" id="avatar">ST</div>
+        <div class="avatar" id="avatar">
+          ST
+        </div>
 
         <div class="user-info">
           <strong id="userName">Staff User</strong>
@@ -1107,20 +1250,27 @@ tr:hover td{
       <div class="page-header">
 
         <div>
-          <div class="page-title">Maintenance Dashboard</div>
+          <div class="page-title">
+            Maintenance Dashboard
+          </div>
+
           <div class="page-sub">
             FLS AMC portfolio overview and maintenance status
           </div>
         </div>
 
         <div class="header-actions">
-          <button class="btn btn-secondary" onclick="exportData()">
+
+          <button class="btn btn-secondary"
+                  onclick="exportData()">
             ⬇ Export
           </button>
 
-          <button class="btn btn-primary" onclick="openSiteModal()">
+          <button class="btn btn-primary"
+                  onclick="openSiteModal()">
             + Add Site
           </button>
+
         </div>
 
       </div>
@@ -1129,39 +1279,98 @@ tr:hover td{
       <div class="stats-grid">
 
         <div class="stat-card">
+
           <div class="stat-top">
-            <span class="stat-label">TOTAL SITES</span>
-            <span class="stat-icon">🏢</span>
+            <span class="stat-label">
+              TOTAL SITES
+            </span>
+
+            <span class="stat-icon">
+              🏢
+            </span>
           </div>
-          <div class="stat-value" id="statSites">0</div>
-          <div class="stat-bottom">Active AMC locations</div>
+
+          <div class="stat-value"
+               id="statSites">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Active AMC locations
+          </div>
+
         </div>
 
-        <div class="stat-card">
-          <div class="stat-top">
-            <span class="stat-label">ACTIVE AMC</span>
-            <span class="stat-icon">📄</span>
-          </div>
-          <div class="stat-value" id="statActive">0</div>
-          <div class="stat-bottom">Current contracts</div>
-        </div>
 
         <div class="stat-card">
+
           <div class="stat-top">
-            <span class="stat-label">DUE / UPCOMING</span>
-            <span class="stat-icon">⏰</span>
+            <span class="stat-label">
+              ACTIVE AMC
+            </span>
+
+            <span class="stat-icon">
+              📄
+            </span>
           </div>
-          <div class="stat-value" id="statDue">0</div>
-          <div class="stat-bottom">Maintenance attention</div>
+
+          <div class="stat-value"
+               id="statActive">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Current contracts
+          </div>
+
         </div>
 
+
         <div class="stat-card">
+
           <div class="stat-top">
-            <span class="stat-label">AMC PORTFOLIO</span>
-            <span class="stat-icon">💰</span>
+            <span class="stat-label">
+              DUE / UPCOMING
+            </span>
+
+            <span class="stat-icon">
+              ⏰
+            </span>
           </div>
-          <div class="stat-value" id="statValue">AED 0</div>
-          <div class="stat-bottom">Annual contract value</div>
+
+          <div class="stat-value"
+               id="statDue">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Maintenance attention
+          </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-label">
+              AMC PORTFOLIO
+            </span>
+
+            <span class="stat-icon">
+              💰
+            </span>
+          </div>
+
+          <div class="stat-value"
+               id="statValue">
+            AED 0
+          </div>
+
+          <div class="stat-bottom">
+            Annual contract value
+          </div>
+
         </div>
 
       </div>
@@ -1172,10 +1381,16 @@ tr:hover td{
         <div class="card">
 
           <div class="card-head">
-            <h3>Maintenance Status</h3>
-            <button class="btn btn-secondary" onclick="showPage('schedule')">
+
+            <h3>
+              Maintenance Status
+            </h3>
+
+            <button class="btn btn-secondary"
+                    onclick="showPage('schedule')">
               View Schedule
             </button>
+
           </div>
 
           <div class="card-body">
@@ -1184,34 +1399,61 @@ tr:hover td{
 
               <div class="bar-row">
                 <span>Completed</span>
+
                 <div class="bar">
-                  <i id="completedBar" style="width:0%"></i>
+                  <i id="completedBar"
+                     style="width:0%">
+                  </i>
                 </div>
-                <strong id="completedPercent">0%</strong>
+
+                <strong id="completedPercent">
+                  0%
+                </strong>
               </div>
+
 
               <div class="bar-row">
                 <span>Upcoming</span>
+
                 <div class="bar">
-                  <i id="upcomingBar" style="width:0%"></i>
+                  <i id="upcomingBar"
+                     style="width:0%">
+                  </i>
                 </div>
-                <strong id="upcomingPercent">0%</strong>
+
+                <strong id="upcomingPercent">
+                  0%
+                </strong>
               </div>
+
 
               <div class="bar-row">
                 <span>Due</span>
+
                 <div class="bar">
-                  <i id="dueBar" style="width:0%"></i>
+                  <i id="dueBar"
+                     style="width:0%">
+                  </i>
                 </div>
-                <strong id="duePercent">0%</strong>
+
+                <strong id="duePercent">
+                  0%
+                </strong>
               </div>
+
 
               <div class="bar-row">
                 <span>Overdue</span>
+
                 <div class="bar">
-                  <i id="overdueBar" style="width:0%"></i>
+                  <i id="overdueBar"
+                     style="width:0%">
+                  </i>
                 </div>
-                <strong id="overduePercent">0%</strong>
+
+                <strong id="overduePercent">
+                  0%
+                </strong>
               </div>
 
             </div>
@@ -1224,13 +1466,20 @@ tr:hover td{
         <div class="card">
 
           <div class="card-head">
-            <h3>AMC Expiry Alerts</h3>
-            <button class="btn btn-secondary" onclick="showPage('contracts')">
+
+            <h3>
+              AMC Expiry Alerts
+            </h3>
+
+            <button class="btn btn-secondary"
+                    onclick="showPage('contracts')">
               All
             </button>
+
           </div>
 
-          <div class="card-body" id="expiryAlerts">
+          <div class="card-body"
+               id="expiryAlerts">
           </div>
 
         </div>
@@ -1244,11 +1493,16 @@ tr:hover td{
       <div class="card">
 
         <div class="card-head">
-          <h3>Today's Maintenance</h3>
 
-          <button class="btn btn-secondary" onclick="showPage('schedule')">
+          <h3>
+            Today's Maintenance
+          </h3>
+
+          <button class="btn btn-secondary"
+                  onclick="showPage('schedule')">
             Full Schedule
           </button>
+
         </div>
 
         <div class="table-wrap">
@@ -1256,6 +1510,7 @@ tr:hover td{
           <table>
 
             <thead>
+
               <tr>
                 <th>Site</th>
                 <th>Maintenance</th>
@@ -1263,6 +1518,7 @@ tr:hover td{
                 <th>Schedule</th>
                 <th>Status</th>
               </tr>
+
             </thead>
 
             <tbody id="todayTable"></tbody>
@@ -1278,18 +1534,25 @@ tr:hover td{
 
     <!-- ================= SITES ================= -->
 
-    <section id="page-sites" class="page hidden">
+    <section id="page-sites"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Maintenance Sites</div>
+
+          <div class="page-title">
+            Maintenance Sites
+          </div>
+
           <div class="page-sub">
             Manage all FLS AMC customer locations
           </div>
+
         </div>
 
-        <button class="btn btn-primary" onclick="openSiteModal()">
+        <button class="btn btn-primary"
+                onclick="openSiteModal()">
           + Add New Site
         </button>
 
@@ -1300,17 +1563,32 @@ tr:hover td{
 
         <input id="siteSearch"
                class="form-control search-box"
-               placeholder="🔎 Search site, client or location..."
+               placeholder="🔎 Search site, client, DCD number or location..."
                oninput="renderSites()">
 
         <select id="siteStatusFilter"
                 class="form-control filter-select"
                 onchange="renderSites()">
 
-          <option value="">All Status</option>
-          <option value="Active">Active</option>
-          <option value="Expiring">Expiring</option>
-          <option value="Expired">Expired</option>
+          <option value="">
+            All Status
+          </option>
+
+          <option value="Active">
+            Active
+          </option>
+
+          <option value="Expiring">
+            Expiring
+          </option>
+
+          <option value="Expired">
+            Expired
+          </option>
+
+          <option value="Cancelled">
+            Cancelled
+          </option>
 
         </select>
 
@@ -1324,16 +1602,19 @@ tr:hover td{
           <table>
 
             <thead>
+
               <tr>
                 <th>Site</th>
                 <th>Client</th>
                 <th>Location</th>
+                <th>DCD Contract</th>
                 <th>Contract</th>
                 <th>Value</th>
                 <th>Status</th>
                 <th>Technician</th>
                 <th>Action</th>
               </tr>
+
             </thead>
 
             <tbody id="sitesTable"></tbody>
@@ -1349,20 +1630,36 @@ tr:hover td{
 
     <!-- ================= SCHEDULE ================= -->
 
-    <section id="page-schedule" class="page hidden">
+    <section id="page-schedule"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Maintenance Schedule</div>
-          <div class="page-sub">
-            Weekly and quarterly PPM maintenance planning
+
+          <div class="page-title">
+            Maintenance Schedule
           </div>
+
+          <div class="page-sub">
+            Automatic Weekly, Monthly and Quarterly PPM maintenance planning
+          </div>
+
         </div>
 
-        <button class="btn btn-primary" onclick="openMaintenanceModal()">
-          + Schedule Maintenance
-        </button>
+        <div class="header-actions">
+
+          <button class="btn btn-secondary"
+                  onclick="generateAllSchedules(true)">
+            🔄 Generate PPM
+          </button>
+
+          <button class="btn btn-primary"
+                  onclick="openMaintenanceModal()">
+            + Schedule Maintenance
+          </button>
+
+        </div>
 
       </div>
 
@@ -1370,27 +1667,66 @@ tr:hover td{
       <div class="stats-grid">
 
         <div class="stat-card">
-          <span class="stat-label">TODAY</span>
-          <div class="stat-value" id="scheduleToday">0</div>
-          <div class="stat-bottom">Scheduled today</div>
+          <span class="stat-label">
+            TODAY
+          </span>
+
+          <div class="stat-value"
+               id="scheduleToday">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Scheduled today
+          </div>
         </div>
 
-        <div class="stat-card">
-          <span class="stat-label">THIS WEEK</span>
-          <div class="stat-value" id="scheduleWeek">0</div>
-          <div class="stat-bottom">Maintenance jobs</div>
-        </div>
 
         <div class="stat-card">
-          <span class="stat-label">COMPLETED</span>
-          <div class="stat-value" id="scheduleCompleted">0</div>
-          <div class="stat-bottom">Completed jobs</div>
+          <span class="stat-label">
+            THIS WEEK
+          </span>
+
+          <div class="stat-value"
+               id="scheduleWeek">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Maintenance jobs
+          </div>
         </div>
 
+
         <div class="stat-card">
-          <span class="stat-label">OVERDUE</span>
-          <div class="stat-value" id="scheduleOverdue">0</div>
-          <div class="stat-bottom">Needs attention</div>
+          <span class="stat-label">
+            COMPLETED
+          </span>
+
+          <div class="stat-value"
+               id="scheduleCompleted">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Completed jobs
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <span class="stat-label">
+            OVERDUE
+          </span>
+
+          <div class="stat-value"
+               id="scheduleOverdue">
+            0
+          </div>
+
+          <div class="stat-bottom">
+            Needs attention
+          </div>
         </div>
 
       </div>
@@ -1399,17 +1735,40 @@ tr:hover td{
       <div class="card">
 
         <div class="card-head">
-          <h3>PPM Schedule</h3>
+
+          <h3>
+            PPM Schedule
+          </h3>
 
           <select id="maintenanceFilter"
                   class="form-control"
-                  style="width:160px"
+                  style="width:180px"
                   onchange="renderSchedule()">
-            <option value="">All</option>
-            <option value="Weekly">Weekly</option>
-            <option value="Quarterly">Quarterly</option>
-            <option value="Completed">Completed</option>
-            <option value="Overdue">Overdue</option>
+
+            <option value="">
+              All
+            </option>
+
+            <option value="Weekly">
+              Weekly
+            </option>
+
+            <option value="Monthly">
+              Monthly
+            </option>
+
+            <option value="Quarterly">
+              Quarterly
+            </option>
+
+            <option value="Completed">
+              Completed
+            </option>
+
+            <option value="Overdue">
+              Overdue
+            </option>
+
           </select>
 
         </div>
@@ -1419,6 +1778,7 @@ tr:hover td{
           <table>
 
             <thead>
+
               <tr>
                 <th>Site</th>
                 <th>Type</th>
@@ -1428,6 +1788,7 @@ tr:hover td{
                 <th>Status</th>
                 <th>Action</th>
               </tr>
+
             </thead>
 
             <tbody id="scheduleTable"></tbody>
@@ -1443,27 +1804,53 @@ tr:hover td{
 
     <!-- ================= CALENDAR ================= -->
 
-    <section id="page-calendar" class="page hidden">
+    <section id="page-calendar"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Maintenance Calendar</div>
-          <div class="page-sub">Monthly PPM planning calendar</div>
+
+          <div class="page-title">
+            Maintenance Calendar
+          </div>
+
+          <div class="page-sub">
+            Monthly PPM planning calendar
+          </div>
+
         </div>
 
         <div class="header-actions">
-          <button class="btn btn-secondary" onclick="changeMonth(-1)">‹</button>
-          <button class="btn btn-secondary" onclick="goToday()">Today</button>
-          <button class="btn btn-secondary" onclick="changeMonth(1)">›</button>
+
+          <button class="btn btn-secondary"
+                  onclick="changeMonth(-1)">
+            ‹
+          </button>
+
+          <button class="btn btn-secondary"
+                  onclick="goToday()">
+            Today
+          </button>
+
+          <button class="btn btn-secondary"
+                  onclick="changeMonth(1)">
+            ›
+          </button>
+
         </div>
 
       </div>
 
+
       <div class="card">
 
         <div class="card-head">
-          <h3 id="calendarTitle">Calendar</h3>
+
+          <h3 id="calendarTitle">
+            Calendar
+          </h3>
+
         </div>
 
         <div class="card-body">
@@ -1478,7 +1865,9 @@ tr:hover td{
             <div class="calendar-head">SAT</div>
             <div class="calendar-head">SUN</div>
 
-            <div id="calendarDays" style="display:contents"></div>
+            <div id="calendarDays"
+                 style="display:contents">
+            </div>
 
           </div>
 
@@ -1491,18 +1880,25 @@ tr:hover td{
 
     <!-- ================= CONTRACTS ================= -->
 
-    <section id="page-contracts" class="page hidden">
+    <section id="page-contracts"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">AMC Contract Register</div>
-          <div class="page-sub">
-            Yearly FLS AMC contracts and commercial information
+
+          <div class="page-title">
+            AMC Contract Register
           </div>
+
+          <div class="page-sub">
+            FLS AMC contracts, DCD information, renewal and cancellation management
+          </div>
+
         </div>
 
-        <button class="btn btn-primary" onclick="openSiteModal()">
+        <button class="btn btn-primary"
+                onclick="openSiteModal()">
           + New AMC Contract
         </button>
 
@@ -1512,23 +1908,51 @@ tr:hover td{
       <div class="three-col">
 
         <div class="report-box">
-          <div class="report-label">TOTAL CONTRACT VALUE</div>
-          <div class="report-number" id="contractTotal">AED 0</div>
+
+          <div class="report-label">
+            TOTAL CONTRACT VALUE
+          </div>
+
+          <div class="report-number"
+               id="contractTotal">
+            AED 0
+          </div>
+
         </div>
 
-        <div class="report-box">
-          <div class="report-label">ACTIVE CONTRACTS</div>
-          <div class="report-number" id="contractActive">0</div>
-        </div>
 
         <div class="report-box">
-          <div class="report-label">EXPIRING WITHIN 30 DAYS</div>
-          <div class="report-number" id="contractExpiring">0</div>
+
+          <div class="report-label">
+            ACTIVE CONTRACTS
+          </div>
+
+          <div class="report-number"
+               id="contractActive">
+            0
+          </div>
+
+        </div>
+
+
+        <div class="report-box">
+
+          <div class="report-label">
+            EXPIRING WITHIN 30 DAYS
+          </div>
+
+          <div class="report-number"
+               id="contractExpiring">
+            0
+          </div>
+
         </div>
 
       </div>
 
+
       <div style="height:18px"></div>
+
 
       <div class="card">
 
@@ -1537,8 +1961,9 @@ tr:hover td{
           <table>
 
             <thead>
+
               <tr>
-                <th>Contract</th>
+                <th>DCD Contract</th>
                 <th>Site</th>
                 <th>Start</th>
                 <th>End</th>
@@ -1547,6 +1972,7 @@ tr:hover td{
                 <th>Status</th>
                 <th>Action</th>
               </tr>
+
             </thead>
 
             <tbody id="contractsTable"></tbody>
@@ -1562,43 +1988,59 @@ tr:hover td{
 
     <!-- ================= TECHNICIANS ================= -->
 
-    <section id="page-technicians" class="page hidden">
+    <section id="page-technicians"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Technicians</div>
+
+          <div class="page-title">
+            Technicians
+          </div>
+
           <div class="page-sub">
             Technician assignment and workload management
           </div>
+
         </div>
 
-        <button class="btn btn-primary" onclick="openTechnicianModal()">
+        <button class="btn btn-primary"
+                onclick="openTechnicianModal()">
           + Add Technician
         </button>
 
       </div>
 
 
-      <div class="three-col" id="technicianCards"></div>
+      <div class="three-col"
+           id="technicianCards">
+      </div>
 
     </section>
 
 
     <!-- ================= NOTIFICATIONS ================= -->
 
-    <section id="page-notifications" class="page hidden">
+    <section id="page-notifications"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Notification Centre</div>
-          <div class="page-sub">
-            AMC expiry and maintenance alerts
+
+          <div class="page-title">
+            Notification Centre
           </div>
+
+          <div class="page-sub">
+            AMC expiry, renewal and maintenance alerts
+          </div>
+
         </div>
 
-        <button class="btn btn-secondary" onclick="markAllRead()">
+        <button class="btn btn-secondary"
+                onclick="markAllRead()">
           Mark All Read
         </button>
 
@@ -1616,18 +2058,25 @@ tr:hover td{
 
     <!-- ================= REPORTS ================= -->
 
-    <section id="page-reports" class="page hidden">
+    <section id="page-reports"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Reports</div>
+
+          <div class="page-title">
+            Reports
+          </div>
+
           <div class="page-sub">
             AMC portfolio and maintenance performance
           </div>
+
         </div>
 
-        <button class="btn btn-primary" onclick="exportData()">
+        <button class="btn btn-primary"
+                onclick="exportData()">
           ⬇ Export Report
         </button>
 
@@ -1637,30 +2086,60 @@ tr:hover td{
       <div class="three-col">
 
         <div class="report-box">
-          <div class="report-label">SITES</div>
-          <div class="report-number" id="reportSites">0</div>
+
+          <div class="report-label">
+            SITES
+          </div>
+
+          <div class="report-number"
+               id="reportSites">
+            0
+          </div>
+
         </div>
 
-        <div class="report-box">
-          <div class="report-label">AMC VALUE</div>
-          <div class="report-number" id="reportValue">AED 0</div>
-        </div>
 
         <div class="report-box">
-          <div class="report-label">COMPLETION RATE</div>
-          <div class="report-number" id="reportCompletion">0%</div>
+
+          <div class="report-label">
+            AMC VALUE
+          </div>
+
+          <div class="report-number"
+               id="reportValue">
+            AED 0
+          </div>
+
+        </div>
+
+
+        <div class="report-box">
+
+          <div class="report-label">
+            COMPLETION RATE
+          </div>
+
+          <div class="report-number"
+               id="reportCompletion">
+            0%
+          </div>
+
         </div>
 
       </div>
 
+
       <div style="height:18px"></div>
+
 
       <div class="two-col">
 
         <div class="card">
 
           <div class="card-head">
-            <h3>Maintenance Performance</h3>
+            <h3>
+              Maintenance Performance
+            </h3>
           </div>
 
           <div class="card-body">
@@ -1668,21 +2147,53 @@ tr:hover td{
             <div class="bar-list">
 
               <div class="bar-row">
-                <span>Completed</span>
-                <div class="bar"><i id="rCompleted"></i></div>
-                <strong id="rCompletedText">0</strong>
+
+                <span>
+                  Completed
+                </span>
+
+                <div class="bar">
+                  <i id="rCompleted"></i>
+                </div>
+
+                <strong id="rCompletedText">
+                  0
+                </strong>
+
               </div>
 
-              <div class="bar-row">
-                <span>Upcoming</span>
-                <div class="bar"><i id="rUpcoming"></i></div>
-                <strong id="rUpcomingText">0</strong>
-              </div>
 
               <div class="bar-row">
-                <span>Overdue</span>
-                <div class="bar"><i id="rOverdue"></i></div>
-                <strong id="rOverdueText">0</strong>
+
+                <span>
+                  Upcoming
+                </span>
+
+                <div class="bar">
+                  <i id="rUpcoming"></i>
+                </div>
+
+                <strong id="rUpcomingText">
+                  0
+                </strong>
+
+              </div>
+
+
+              <div class="bar-row">
+
+                <span>
+                  Overdue
+                </span>
+
+                <div class="bar">
+                  <i id="rOverdue"></i>
+                </div>
+
+                <strong id="rOverdueText">
+                  0
+                </strong>
+
               </div>
 
             </div>
@@ -1695,7 +2206,9 @@ tr:hover td{
         <div class="card">
 
           <div class="card-head">
-            <h3>AMC Portfolio</h3>
+            <h3>
+              AMC Portfolio
+            </h3>
           </div>
 
           <div class="card-body">
@@ -1713,15 +2226,21 @@ tr:hover td{
 
     <!-- ================= ADMIN ================= -->
 
-    <section id="page-administration" class="page hidden">
+    <section id="page-administration"
+             class="page hidden">
 
       <div class="page-header">
 
         <div>
-          <div class="page-title">Administration</div>
+
+          <div class="page-title">
+            Administration
+          </div>
+
           <div class="page-sub">
             FireCare system configuration
           </div>
+
         </div>
 
       </div>
@@ -1732,26 +2251,41 @@ tr:hover td{
         <div class="card">
 
           <div class="card-head">
-            <h3>Company Information</h3>
+            <h3>
+              Company Information
+            </h3>
           </div>
 
           <div class="card-body">
 
             <div class="form-group">
-              <label>Company Name</label>
+
+              <label>
+                Company Name
+              </label>
+
               <input id="companyName"
                      class="form-control"
                      value="Trikon Technical Services L.L.C">
+
             </div>
 
+
             <div class="form-group">
-              <label>System Name</label>
+
+              <label>
+                System Name
+              </label>
+
               <input id="systemName"
                      class="form-control"
                      value="FireCare">
+
             </div>
 
-            <button class="btn btn-primary" onclick="saveAdminSettings()">
+
+            <button class="btn btn-primary"
+                    onclick="saveAdminSettings()">
               Save Settings
             </button>
 
@@ -1763,29 +2297,36 @@ tr:hover td{
         <div class="card">
 
           <div class="card-head">
-            <h3>System Information</h3>
+            <h3>
+              System Information
+            </h3>
           </div>
 
           <div class="card-body">
 
             <p style="font-size:13px;margin-bottom:10px">
-              <strong>Application:</strong> FireCare
+              <strong>Application:</strong>
+              FireCare
             </p>
 
             <p style="font-size:13px;margin-bottom:10px">
-              <strong>System:</strong> FLS AMC Maintenance
+              <strong>System:</strong>
+              FLS AMC Maintenance
             </p>
 
             <p style="font-size:13px;margin-bottom:10px">
-              <strong>Storage:</strong> Local browser storage
+              <strong>Storage:</strong>
+              Local browser storage
             </p>
 
             <p style="font-size:13px;margin-bottom:10px">
-              <strong>Cloud:</strong> Firebase-ready
+              <strong>Cloud:</strong>
+              Firebase-ready
             </p>
 
             <p style="font-size:13px">
-              <strong>Version:</strong> 1.0 Professional
+              <strong>Version:</strong>
+              2.0 Professional
             </p>
 
           </div>
@@ -1801,22 +2342,27 @@ tr:hover td{
       <div class="card">
 
         <div class="card-head">
-          <h3>Data Management</h3>
+          <h3>
+            Data Management
+          </h3>
         </div>
 
         <div class="card-body">
 
           <div style="display:flex;gap:10px;flex-wrap:wrap">
 
-            <button class="btn btn-secondary" onclick="exportData()">
+            <button class="btn btn-secondary"
+                    onclick="exportData()">
               ⬇ Export All Data
             </button>
 
-            <button class="btn btn-warning" onclick="loadDemoData()">
+            <button class="btn btn-warning"
+                    onclick="loadDemoData()">
               Load Demo Data
             </button>
 
-            <button class="btn btn-danger" onclick="clearAllData()">
+            <button class="btn btn-danger"
+                    onclick="clearAllData()">
               Clear Local Data
             </button>
 
@@ -1835,15 +2381,19 @@ tr:hover td{
 
 <!-- ================= SITE MODAL ================= -->
 
-<div id="siteModal" class="modal-backdrop hidden">
+<div id="siteModal"
+     class="modal-backdrop hidden">
 
   <div class="modal">
 
     <div class="modal-head">
 
-      <h3 id="siteModalTitle">Add Maintenance Site</h3>
+      <h3 id="siteModalTitle">
+        Add Maintenance Site
+      </h3>
 
-      <button class="close-btn" onclick="closeModal('siteModal')">
+      <button class="close-btn"
+              onclick="closeModal('siteModal')">
         ×
       </button>
 
@@ -1852,69 +2402,165 @@ tr:hover td{
 
     <div class="modal-body">
 
-      <input type="hidden" id="editSiteId">
+      <input type="hidden"
+             id="editSiteId">
 
       <div class="form-grid">
 
         <div class="form-group">
-          <label>Site Name *</label>
-          <input id="siteName" class="form-control" placeholder="Customer / Building name">
+
+          <label>
+            Site Name *
+          </label>
+
+          <input id="siteName"
+                 class="form-control"
+                 placeholder="Customer / Building name">
+
         </div>
 
-        <div class="form-group">
-          <label>Site Code</label>
-          <input id="siteCode" class="form-control" placeholder="FLS-001">
-        </div>
 
         <div class="form-group">
-          <label>Client</label>
-          <input id="clientName" class="form-control" placeholder="Client name">
+
+          <label>
+            Site Code
+          </label>
+
+          <input id="siteCode"
+                 class="form-control"
+                 placeholder="FLS-001">
+
         </div>
 
-        <div class="form-group">
-          <label>Location</label>
-          <input id="siteLocation" class="form-control" placeholder="Dubai">
-        </div>
 
         <div class="form-group">
-          <label>Contract Start *</label>
-          <input id="contractStart" type="date" class="form-control">
+
+          <label>
+            Client
+          </label>
+
+          <input id="clientName"
+                 class="form-control"
+                 placeholder="Client name">
+
         </div>
 
-        <div class="form-group">
-          <label>Contract End *</label>
-          <input id="contractEnd" type="date" class="form-control">
-        </div>
 
         <div class="form-group">
-          <label>Annual Contract Value (AED)</label>
+
+          <label>
+            Location
+          </label>
+
+          <input id="siteLocation"
+                 class="form-control"
+                 placeholder="Dubai">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            DCD Contract No.
+          </label>
+
+          <input id="dcdContractNo"
+                 class="form-control"
+                 placeholder="DCD-XXXXXX">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Contract Start *
+          </label>
+
+          <input id="contractStart"
+                 type="date"
+                 class="form-control">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Contract End *
+          </label>
+
+          <input id="contractEnd"
+                 type="date"
+                 class="form-control">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Annual Contract Value (AED)
+          </label>
+
           <input id="contractValue"
                  type="number"
                  class="form-control"
                  placeholder="0">
+
         </div>
 
-        <div class="form-group">
-          <label>Technician</label>
 
-          <select id="siteTechnician" class="form-control">
-            <option value="">Unassigned</option>
+        <div class="form-group">
+
+          <label>
+            Technician
+          </label>
+
+          <select id="siteTechnician"
+                  class="form-control">
+
+            <option value="">
+              Unassigned
+            </option>
+
           </select>
 
         </div>
 
-        <div class="form-group">
-          <label>PPM Frequency</label>
 
-          <select id="ppmFrequency" class="form-control">
-            <option value="Weekly">Weekly</option>
-            <option value="Quarterly">Quarterly</option>
+        <div class="form-group">
+
+          <label>
+            PPM Frequency
+          </label>
+
+          <select id="ppmFrequency"
+                  class="form-control">
+
+            <option value="Weekly">
+              Weekly
+            </option>
+
+            <option value="Monthly">
+              Monthly
+            </option>
+
+            <option value="Quarterly">
+              Quarterly
+            </option>
+
           </select>
 
         </div>
 
+
         <div class="form-group">
-          <label>FLS Systems</label>
+
+          <label>
+            FLS Systems
+          </label>
 
           <input id="flsSystems"
                  class="form-control"
@@ -1922,12 +2568,19 @@ tr:hover td{
 
         </div>
 
+
         <div class="form-group full">
-          <label>Notes</label>
+
+          <label>
+            Notes
+          </label>
+
           <textarea id="siteNotes"
                     class="form-control"
                     rows="3"
-                    placeholder="Additional information"></textarea>
+                    placeholder="Additional information">
+          </textarea>
+
         </div>
 
       </div>
@@ -1954,15 +2607,228 @@ tr:hover td{
 </div>
 
 
-<!-- ================= MAINTENANCE MODAL ================= -->
+<!-- ================= RENEWAL MODAL ================= -->
 
-<div id="maintenanceModal" class="modal-backdrop hidden">
+<div id="renewModal"
+     class="modal-backdrop hidden">
 
   <div class="modal">
 
     <div class="modal-head">
 
-      <h3>Schedule Maintenance</h3>
+      <h3>
+        Renew AMC Contract
+      </h3>
+
+      <button class="close-btn"
+              onclick="closeModal('renewModal')">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <input type="hidden"
+             id="renewSiteId">
+
+      <div id="renewSiteInfo"
+           class="info-box">
+      </div>
+
+
+      <div class="form-grid">
+
+        <div class="form-group">
+
+          <label>
+            New Contract Start *
+          </label>
+
+          <input id="renewStart"
+                 type="date"
+                 class="form-control">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            New Contract End *
+          </label>
+
+          <input id="renewEnd"
+                 type="date"
+                 class="form-control">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            New DCD Contract No.
+          </label>
+
+          <input id="renewDcd"
+                 class="form-control"
+                 placeholder="DCD-XXXXXX">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            New Annual Contract Value (AED)
+          </label>
+
+          <input id="renewValue"
+                 type="number"
+                 class="form-control"
+                 placeholder="0">
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            PPM Frequency
+          </label>
+
+          <select id="renewFrequency"
+                  class="form-control">
+
+            <option value="Weekly">
+              Weekly
+            </option>
+
+            <option value="Monthly">
+              Monthly
+            </option>
+
+            <option value="Quarterly">
+              Quarterly
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Technician
+          </label>
+
+          <select id="renewTechnician"
+                  class="form-control">
+
+            <option value="">
+              Unassigned
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-group full">
+
+          <label>
+            Renewal Notes
+          </label>
+
+          <textarea id="renewNotes"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Renewal details">
+          </textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button class="btn btn-secondary"
+              onclick="closeModal('renewModal')">
+        Cancel
+      </button>
+
+      <button class="btn btn-primary"
+              onclick="renewAMC()">
+        Renew AMC
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= HISTORY MODAL ================= -->
+
+<div id="historyModal"
+     class="modal-backdrop hidden">
+
+  <div class="modal modal-wide">
+
+    <div class="modal-head">
+
+      <h3>
+        AMC Contract History
+      </h3>
+
+      <button class="close-btn"
+              onclick="closeModal('historyModal')">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="modal-body">
+
+      <div id="historyContent"></div>
+
+    </div>
+
+
+    <div class="modal-footer">
+
+      <button class="btn btn-secondary"
+              onclick="closeModal('historyModal')">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ================= MAINTENANCE MODAL ================= -->
+
+<div id="maintenanceModal"
+     class="modal-backdrop hidden">
+
+  <div class="modal">
+
+    <div class="modal-head">
+
+      <h3>
+        Schedule Maintenance
+      </h3>
 
       <button class="close-btn"
               onclick="closeModal('maintenanceModal')">
@@ -1974,10 +2840,18 @@ tr:hover td{
 
     <div class="modal-body">
 
+      <div class="info-box">
+        Automatic PPM schedules are generated from the site's AMC dates and PPM frequency. You can also manually schedule an additional job here.
+      </div>
+
+
       <div class="form-grid">
 
         <div class="form-group">
-          <label>Site *</label>
+
+          <label>
+            Site *
+          </label>
 
           <select id="maintenanceSite"
                   class="form-control">
@@ -1985,21 +2859,38 @@ tr:hover td{
 
         </div>
 
+
         <div class="form-group">
-          <label>Maintenance Type</label>
+
+          <label>
+            Maintenance Type
+          </label>
 
           <select id="maintenanceType"
                   class="form-control">
 
-            <option value="Weekly">Weekly PPM</option>
-            <option value="Quarterly">Quarterly PPM</option>
+            <option value="Weekly">
+              Weekly PPM
+            </option>
+
+            <option value="Monthly">
+              Monthly PPM
+            </option>
+
+            <option value="Quarterly">
+              Quarterly PPM
+            </option>
 
           </select>
 
         </div>
 
+
         <div class="form-group">
-          <label>Date *</label>
+
+          <label>
+            Date *
+          </label>
 
           <input id="maintenanceDate"
                  type="date"
@@ -2007,8 +2898,12 @@ tr:hover td{
 
         </div>
 
+
         <div class="form-group">
-          <label>Technician</label>
+
+          <label>
+            Technician
+          </label>
 
           <select id="maintenanceTechnician"
                   class="form-control">
@@ -2016,8 +2911,12 @@ tr:hover td{
 
         </div>
 
+
         <div class="form-group full">
-          <label>System / Work Scope</label>
+
+          <label>
+            System / Work Scope
+          </label>
 
           <input id="maintenanceSystem"
                  class="form-control"
@@ -2025,12 +2924,17 @@ tr:hover td{
 
         </div>
 
+
         <div class="form-group full">
-          <label>Notes</label>
+
+          <label>
+            Notes
+          </label>
 
           <textarea id="maintenanceNotes"
                     class="form-control"
-                    rows="3"></textarea>
+                    rows="3">
+          </textarea>
 
         </div>
 
@@ -2060,13 +2964,16 @@ tr:hover td{
 
 <!-- ================= TECHNICIAN MODAL ================= -->
 
-<div id="technicianModal" class="modal-backdrop hidden">
+<div id="technicianModal"
+     class="modal-backdrop hidden">
 
   <div class="modal">
 
     <div class="modal-head">
 
-      <h3>Add Technician</h3>
+      <h3>
+        Add Technician
+      </h3>
 
       <button class="close-btn"
               onclick="closeModal('technicianModal')">
@@ -2079,7 +2986,10 @@ tr:hover td{
     <div class="modal-body">
 
       <div class="form-group">
-        <label>Technician Name</label>
+
+        <label>
+          Technician Name
+        </label>
 
         <input id="technicianName"
                class="form-control"
@@ -2087,8 +2997,12 @@ tr:hover td{
 
       </div>
 
+
       <div class="form-group">
-        <label>Employee ID</label>
+
+        <label>
+          Employee ID
+        </label>
 
         <input id="technicianId"
                class="form-control"
@@ -2096,8 +3010,12 @@ tr:hover td{
 
       </div>
 
+
       <div class="form-group">
-        <label>Phone</label>
+
+        <label>
+          Phone
+        </label>
 
         <input id="technicianPhone"
                class="form-control"
@@ -2133,28 +3051,6 @@ tr:hover td{
    FIRECARE APPLICATION
    ========================================================= */
 
-/*
-  FIREBASE CONFIGURATION
-
-  When you are ready to connect Firebase, put your Firebase
-  project configuration here.
-
-  Example:
-
-  const firebaseConfig = {
-    apiKey: "...",
-    authDomain: "...",
-    projectId: "...",
-    storageBucket: "...",
-    messagingSenderId: "...",
-    appId: "..."
-  };
-
-  This current version works without Firebase using
-  browser localStorage.
-*/
-
-
 let selectedRole = "Staff";
 
 let currentUser = {
@@ -2168,11 +3064,17 @@ let currentCalendarDate = new Date();
 /* ================= STORAGE ================= */
 
 const STORAGE_KEYS = {
+
   sites:"firecare_sites",
+
   maintenance:"firecare_maintenance",
+
   technicians:"firecare_technicians",
+
   notifications:"firecare_notifications",
+
   settings:"firecare_settings"
+
 };
 
 
@@ -2203,10 +3105,17 @@ function setData(key,data){
 }
 
 
-let sites = getData(STORAGE_KEYS.sites);
-let maintenance = getData(STORAGE_KEYS.maintenance);
-let technicians = getData(STORAGE_KEYS.technicians);
-let notifications = getData(STORAGE_KEYS.notifications);
+let sites =
+  getData(STORAGE_KEYS.sites);
+
+let maintenance =
+  getData(STORAGE_KEYS.maintenance);
+
+let technicians =
+  getData(STORAGE_KEYS.technicians);
+
+let notifications =
+  getData(STORAGE_KEYS.notifications);
 
 
 /* ================= ROLE ================= */
@@ -2217,11 +3126,17 @@ function selectRole(role){
 
   document
     .getElementById("staffRoleBtn")
-    .classList.toggle("active",role==="Staff");
+    .classList.toggle(
+      "active",
+      role==="Staff"
+    );
 
   document
     .getElementById("techRoleBtn")
-    .classList.toggle("active",role==="Technician");
+    .classList.toggle(
+      "active",
+      role==="Technician"
+    );
 
 }
 
@@ -2231,28 +3146,23 @@ function selectRole(role){
 function login(){
 
   const email =
-    document.getElementById("loginEmail").value.trim();
+    document
+      .getElementById("loginEmail")
+      .value
+      .trim();
 
   const password =
-    document.getElementById("loginPassword").value.trim();
+    document
+      .getElementById("loginPassword")
+      .value
+      .trim();
 
-
-  /*
-    Demo login:
-
-    Staff:
-    any email / any password
-
-    Technician:
-    any email / any password
-
-    Real Firebase Authentication should replace this
-    when cloud authentication is connected.
-  */
 
   if(!email || !password){
 
-    alert("Please enter your login details.");
+    alert(
+      "Please enter your login details."
+    );
 
     return;
 
@@ -2271,19 +3181,31 @@ function login(){
   };
 
 
-  document.getElementById("loginScreen").style.display="none";
+  document
+    .getElementById("loginScreen")
+    .style.display="none";
 
-  document.getElementById("app").style.display="block";
+  document
+    .getElementById("app")
+    .style.display="block";
 
 
-  document.getElementById("userName").textContent =
-    currentUser.name;
+  document
+    .getElementById("userName")
+    .textContent =
+      currentUser.name;
 
-  document.getElementById("userRole").textContent =
-    currentUser.role;
+  document
+    .getElementById("userRole")
+    .textContent =
+      currentUser.role;
 
-  document.getElementById("avatar").textContent =
-    currentUser.role==="Technician" ? "TE" : "ST";
+  document
+    .getElementById("avatar")
+    .textContent =
+      currentUser.role==="Technician"
+        ? "TE"
+        : "ST";
 
 
   refreshAll();
@@ -2293,11 +3215,17 @@ function login(){
 
 function logout(){
 
-  document.getElementById("app").style.display="none";
+  document
+    .getElementById("app")
+    .style.display="none";
 
-  document.getElementById("loginScreen").style.display="flex";
+  document
+    .getElementById("loginScreen")
+    .style.display="flex";
 
-  document.getElementById("loginPassword").value="";
+  document
+    .getElementById("loginPassword")
+    .value="";
 
 }
 
@@ -2337,25 +3265,36 @@ function showPage(page){
 
 
   const target =
-    document.getElementById("page-"+page);
+    document.getElementById(
+      "page-"+page
+    );
+
 
   if(target){
+
     target.classList.remove("hidden");
+
   }
 
 
   document
-    .querySelectorAll(".nav-item[data-page]")
+    .querySelectorAll(
+      ".nav-item[data-page]"
+    )
     .forEach(item=>{
+
       item.classList.toggle(
         "active",
         item.dataset.page===page
       );
+
     });
 
 
-  document.getElementById("topTitle").textContent =
-    pageNames[page] || "FireCare";
+  document
+    .getElementById("topTitle")
+    .textContent =
+      pageNames[page] || "FireCare";
 
 
   if(window.innerWidth<=800){
@@ -2367,14 +3306,29 @@ function showPage(page){
   }
 
 
-  if(page==="dashboard") renderDashboard();
-  if(page==="sites") renderSites();
-  if(page==="schedule") renderSchedule();
-  if(page==="calendar") renderCalendar();
-  if(page==="contracts") renderContracts();
-  if(page==="technicians") renderTechnicians();
-  if(page==="notifications") renderNotifications();
-  if(page==="reports") renderReports();
+  if(page==="dashboard")
+    renderDashboard();
+
+  if(page==="sites")
+    renderSites();
+
+  if(page==="schedule")
+    renderSchedule();
+
+  if(page==="calendar")
+    renderCalendar();
+
+  if(page==="contracts")
+    renderContracts();
+
+  if(page==="technicians")
+    renderTechnicians();
+
+  if(page==="notifications")
+    renderNotifications();
+
+  if(page==="reports")
+    renderReports();
 
 }
 
@@ -2392,33 +3346,52 @@ function toggleSidebar(){
 
 function uid(prefix){
 
-  return prefix+"_"+Date.now()+"_"+Math.random()
-    .toString(36)
-    .substring(2,8);
+  return prefix+
+    "_"+
+    Date.now()+
+    "_"+
+    Math.random()
+      .toString(36)
+      .substring(2,8);
 
 }
 
 
 function todayISO(){
 
-  const d = new Date();
+  const d =
+    new Date();
 
   const month =
-    String(d.getMonth()+1).padStart(2,"0");
+    String(
+      d.getMonth()+1
+    ).padStart(2,"0");
 
   const day =
-    String(d.getDate()).padStart(2,"0");
+    String(
+      d.getDate()
+    ).padStart(2,"0");
 
-  return d.getFullYear()+"-"+month+"-"+day;
+  return (
+    d.getFullYear()+
+    "-"+
+    month+
+    "-"+
+    day
+  );
 
 }
 
 
 function formatDate(value){
 
-  if(!value) return "-";
+  if(!value)
+    return "-";
 
-  const d = new Date(value+"T00:00:00");
+  const d =
+    new Date(
+      value+"T00:00:00"
+    );
 
   return d.toLocaleDateString(
     "en-GB",
@@ -2435,31 +3408,99 @@ function formatDate(value){
 function money(value){
 
   return "AED "+
-    Number(value||0).toLocaleString(
-      "en-US",
-      {
-        maximumFractionDigits:0
-      }
-    );
+    Number(value||0)
+      .toLocaleString(
+        "en-US",
+        {
+          maximumFractionDigits:0
+        }
+      );
 
 }
 
 
 function daysBetween(date){
 
-  if(!date) return 0;
+  if(!date)
+    return 0;
 
   const now =
     new Date();
 
-  now.setHours(0,0,0,0);
+  now.setHours(
+    0,0,0,0
+  );
 
   const target =
-    new Date(date+"T00:00:00");
+    new Date(
+      date+"T00:00:00"
+    );
 
   return Math.ceil(
-    (target-now)/86400000
+    (
+      target-now
+    ) /
+    86400000
   );
+
+}
+
+
+function addDaysISO(dateString,days){
+
+  const d =
+    new Date(
+      dateString+"T00:00:00"
+    );
+
+  d.setDate(
+    d.getDate()+days
+  );
+
+  return d.toISOString()
+    .slice(0,10);
+
+}
+
+
+function addMonthsISO(dateString,months){
+
+  const d =
+    new Date(
+      dateString+"T00:00:00"
+    );
+
+  const originalDay =
+    d.getDate();
+
+  d.setMonth(
+    d.getMonth()+months
+  );
+
+  /*
+    Handles months with fewer days.
+  */
+
+  if(d.getDate() !== originalDay){
+
+    d.setDate(0);
+
+  }
+
+  return d.toISOString()
+    .slice(0,10);
+
+}
+
+
+function escapeHtml(value){
+
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
 
 }
 
@@ -2468,10 +3509,23 @@ function daysBetween(date){
 
 function siteStatus(site){
 
-  const days =
-    daysBetween(site.contractEnd);
+  if(site.status==="Cancelled"){
 
-  if(days < 0){
+    return {
+      text:"Cancelled",
+      class:"badge-gray"
+    };
+
+  }
+
+
+  const days =
+    daysBetween(
+      site.contractEnd
+    );
+
+
+  if(days<0){
 
     return {
       text:"Expired",
@@ -2480,7 +3534,8 @@ function siteStatus(site){
 
   }
 
-  if(days <= 30){
+
+  if(days<=30){
 
     return {
       text:"Expiring",
@@ -2488,6 +3543,7 @@ function siteStatus(site){
     };
 
   }
+
 
   return {
     text:"Active",
@@ -2517,15 +3573,24 @@ function closeModal(id){
 }
 
 
-/* ================= SITE MODAL ================= */
+/* ================= TECHNICIANS SELECT ================= */
 
 function populateTechnicianSelects(){
 
   const siteSelect =
-    document.getElementById("siteTechnician");
+    document.getElementById(
+      "siteTechnician"
+    );
 
   const maintenanceTech =
-    document.getElementById("maintenanceTechnician");
+    document.getElementById(
+      "maintenanceTechnician"
+    );
+
+  const renewTech =
+    document.getElementById(
+      "renewTechnician"
+    );
 
 
   if(siteSelect){
@@ -2536,7 +3601,7 @@ function populateTechnicianSelects(){
     technicians.forEach(t=>{
 
       siteSelect.innerHTML +=
-        `<option value="${t.id}">
+        `<option value="${escapeHtml(t.id)}">
           ${escapeHtml(t.name)}
         </option>`;
 
@@ -2553,7 +3618,24 @@ function populateTechnicianSelects(){
     technicians.forEach(t=>{
 
       maintenanceTech.innerHTML +=
-        `<option value="${t.id}">
+        `<option value="${escapeHtml(t.id)}">
+          ${escapeHtml(t.name)}
+        </option>`;
+
+    });
+
+  }
+
+
+  if(renewTech){
+
+    renewTech.innerHTML =
+      '<option value="">Unassigned</option>';
+
+    technicians.forEach(t=>{
+
+      renewTech.innerHTML +=
+        `<option value="${escapeHtml(t.id)}">
           ${escapeHtml(t.name)}
         </option>`;
 
@@ -2564,22 +3646,16 @@ function populateTechnicianSelects(){
 }
 
 
-function openSiteModal(id=null){
+/* ================= SITE MODAL ================= */
 
-  populateTechnicianSelects();
-
-  document.getElementById("editSiteId").value =
-    id || "";
-
-  document.getElementById("siteModalTitle").textContent =
-    id ? "Edit Maintenance Site" : "Add Maintenance Site";
-
+function clearSiteForm(){
 
   [
     "siteName",
     "siteCode",
     "clientName",
     "siteLocation",
+    "dcdContractNo",
     "contractStart",
     "contractEnd",
     "contractValue",
@@ -2592,50 +3668,109 @@ function openSiteModal(id=null){
     const el =
       document.getElementById(field);
 
-    if(el) el.value="";
+    if(el)
+      el.value="";
 
   });
+
+}
+
+
+function openSiteModal(id=null){
+
+  populateTechnicianSelects();
+
+  document
+    .getElementById("editSiteId")
+    .value =
+      id || "";
+
+
+  document
+    .getElementById("siteModalTitle")
+    .textContent =
+      id
+        ? "Edit Maintenance Site"
+        : "Add Maintenance Site";
+
+
+  clearSiteForm();
+
+
+  document
+    .getElementById("ppmFrequency")
+    .value="Monthly";
 
 
   if(id){
 
     const site =
-      sites.find(s=>s.id===id);
+      sites.find(
+        s=>s.id===id
+      );
+
 
     if(site){
 
-      document.getElementById("siteName").value =
-        site.name || "";
+      document
+        .getElementById("siteName")
+        .value =
+          site.name || "";
 
-      document.getElementById("siteCode").value =
-        site.code || "";
+      document
+        .getElementById("siteCode")
+        .value =
+          site.code || "";
 
-      document.getElementById("clientName").value =
-        site.client || "";
+      document
+        .getElementById("clientName")
+        .value =
+          site.client || "";
 
-      document.getElementById("siteLocation").value =
-        site.location || "";
+      document
+        .getElementById("siteLocation")
+        .value =
+          site.location || "";
 
-      document.getElementById("contractStart").value =
-        site.contractStart || "";
+      document
+        .getElementById("dcdContractNo")
+        .value =
+          site.dcdContractNo || "";
 
-      document.getElementById("contractEnd").value =
-        site.contractEnd || "";
+      document
+        .getElementById("contractStart")
+        .value =
+          site.contractStart || "";
 
-      document.getElementById("contractValue").value =
-        site.contractValue || "";
+      document
+        .getElementById("contractEnd")
+        .value =
+          site.contractEnd || "";
 
-      document.getElementById("siteTechnician").value =
-        site.technicianId || "";
+      document
+        .getElementById("contractValue")
+        .value =
+          site.contractValue || "";
 
-      document.getElementById("ppmFrequency").value =
-        site.ppmFrequency || "Weekly";
+      document
+        .getElementById("siteTechnician")
+        .value =
+          site.technicianId || "";
 
-      document.getElementById("flsSystems").value =
-        site.systems || "";
+      document
+        .getElementById("ppmFrequency")
+        .value =
+          site.ppmFrequency || "Monthly";
 
-      document.getElementById("siteNotes").value =
-        site.notes || "";
+      document
+        .getElementById("flsSystems")
+        .value =
+          site.systems || "";
+
+      document
+        .getElementById("siteNotes")
+        .value =
+          site.notes || "";
 
     }
 
@@ -2647,16 +3782,25 @@ function openSiteModal(id=null){
 }
 
 
+/* ================= SAVE SITE ================= */
+
 function saveSite(){
 
   const name =
-    document.getElementById("siteName").value.trim();
+    document
+      .getElementById("siteName")
+      .value
+      .trim();
 
   const start =
-    document.getElementById("contractStart").value;
+    document
+      .getElementById("contractStart")
+      .value;
 
   const end =
-    document.getElementById("contractEnd").value;
+    document
+      .getElementById("contractEnd")
+      .value;
 
 
   if(!name || !start || !end){
@@ -2670,9 +3814,11 @@ function saveSite(){
   }
 
 
-  if(end < start){
+  if(end<start){
 
-    alert("Contract End cannot be before Contract Start.");
+    alert(
+      "Contract End cannot be before Contract Start."
+    );
 
     return;
 
@@ -2680,43 +3826,93 @@ function saveSite(){
 
 
   const id =
-    document.getElementById("editSiteId").value;
+    document
+      .getElementById("editSiteId")
+      .value;
+
+
+  const oldSite =
+    id
+      ? sites.find(
+          s=>s.id===id
+        )
+      : null;
 
 
   const data = {
 
-    id:id || uid("SITE"),
+    id:
+      id ||
+      uid("SITE"),
 
     name:name,
 
     code:
-      document.getElementById("siteCode").value.trim()
-      || "FLS-"+String(sites.length+1).padStart(3,"0"),
+      document
+        .getElementById("siteCode")
+        .value
+        .trim()
+      ||
+      "FLS-"+
+      String(
+        sites.length+1
+      ).padStart(3,"0"),
 
     client:
-      document.getElementById("clientName").value.trim(),
+      document
+        .getElementById("clientName")
+        .value
+        .trim(),
 
     location:
-      document.getElementById("siteLocation").value.trim(),
+      document
+        .getElementById("siteLocation")
+        .value
+        .trim(),
+
+    dcdContractNo:
+      document
+        .getElementById("dcdContractNo")
+        .value
+        .trim(),
 
     contractStart:start,
 
     contractEnd:end,
 
     contractValue:
-      Number(document.getElementById("contractValue").value || 0),
+      Number(
+        document
+          .getElementById("contractValue")
+          .value || 0
+      ),
 
     technicianId:
-      document.getElementById("siteTechnician").value,
+      document
+        .getElementById("siteTechnician")
+        .value,
 
     ppmFrequency:
-      document.getElementById("ppmFrequency").value,
+      document
+        .getElementById("ppmFrequency")
+        .value,
 
     systems:
-      document.getElementById("flsSystems").value.trim(),
+      document
+        .getElementById("flsSystems")
+        .value
+        .trim(),
 
     notes:
-      document.getElementById("siteNotes").value.trim(),
+      document
+        .getElementById("siteNotes")
+        .value
+        .trim(),
+
+    status:
+      oldSite?.status==="Cancelled"
+        ? "Active"
+        : oldSite?.status || "Active",
 
     updatedAt:
       new Date().toISOString()
@@ -2724,15 +3920,85 @@ function saveSite(){
   };
 
 
+  /*
+    Preserve contract history when editing.
+  */
+
+  if(oldSite){
+
+    data.contractHistory =
+      oldSite.contractHistory || [];
+
+  }else{
+
+    data.contractHistory = [];
+
+  }
+
+
   if(id){
 
     const index =
-      sites.findIndex(s=>s.id===id);
+      sites.findIndex(
+        s=>s.id===id
+      );
+
 
     if(index!==-1){
 
-      sites[index]={
-        ...sites[index],
+      /*
+        If contract dates or DCD number changed,
+        preserve the previous contract as history.
+      */
+
+      const contractChanged =
+        oldSite &&
+        (
+          oldSite.contractStart !== data.contractStart ||
+          oldSite.contractEnd !== data.contractEnd ||
+          oldSite.dcdContractNo !== data.dcdContractNo ||
+          Number(oldSite.contractValue||0) !== Number(data.contractValue||0)
+        );
+
+
+      if(contractChanged){
+
+        data.contractHistory.push({
+
+          historyId:
+            uid("HISTORY"),
+
+          dcdContractNo:
+            oldSite.dcdContractNo || "",
+
+          contractStart:
+            oldSite.contractStart || "",
+
+          contractEnd:
+            oldSite.contractEnd || "",
+
+          contractValue:
+            Number(oldSite.contractValue||0),
+
+          ppmFrequency:
+            oldSite.ppmFrequency || "",
+
+          status:
+            oldSite.status || "Active",
+
+          notes:
+            "Previous contract before update.",
+
+          archivedAt:
+            new Date().toISOString()
+
+        });
+
+      }
+
+
+      sites[index] = {
+        ...oldSite,
         ...data
       };
 
@@ -2745,13 +4011,29 @@ function saveSite(){
   }
 
 
-  setData(STORAGE_KEYS.sites,sites);
+  setData(
+    STORAGE_KEYS.sites,
+    sites
+  );
+
+
+  /*
+    Automatically create PPM schedule.
+  */
+
+  generateSchedulesForSite(
+    data.id,
+    false
+  );
+
 
   closeModal("siteModal");
 
   refreshAll();
 
-  alert("Site saved successfully.");
+  alert(
+    "Site saved successfully.\n\nAutomatic PPM schedule has been updated."
+  );
 
 }
 
@@ -2760,12 +4042,17 @@ function saveSite(){
 
 function getTechnicianName(id){
 
-  if(!id) return "Unassigned";
+  if(!id)
+    return "Unassigned";
 
   const t =
-    technicians.find(x=>x.id===id);
+    technicians.find(
+      x=>x.id===id
+    );
 
-  return t ? t.name : "Unassigned";
+  return t
+    ? t.name
+    : "Unassigned";
 
 }
 
@@ -2773,17 +4060,31 @@ function getTechnicianName(id){
 function renderSites(){
 
   const tbody =
-    document.getElementById("sitesTable");
+    document.getElementById(
+      "sitesTable"
+    );
 
-  if(!tbody) return;
+  if(!tbody)
+    return;
 
 
   const search =
-    (document.getElementById("siteSearch")?.value || "")
-      .toLowerCase();
+    (
+      document
+        .getElementById("siteSearch")
+        ?.value ||
+      ""
+    )
+    .toLowerCase();
+
 
   const filter =
-    document.getElementById("siteStatusFilter")?.value || "";
+    document
+      .getElementById(
+        "siteStatusFilter"
+      )
+      ?.value ||
+    "";
 
 
   let list =
@@ -2792,31 +4093,39 @@ function renderSites(){
       const status =
         siteStatus(site).text;
 
+
       const matchSearch =
         !search ||
         [
           site.name,
           site.code,
           site.client,
-          site.location
+          site.location,
+          site.dcdContractNo
         ]
         .join(" ")
         .toLowerCase()
         .includes(search);
 
-      const matchFilter =
-        !filter || status===filter;
 
-      return matchSearch && matchFilter;
+      const matchFilter =
+        !filter ||
+        status===filter;
+
+
+      return (
+        matchSearch &&
+        matchFilter
+      );
 
     });
 
 
   if(!list.length){
 
-    tbody.innerHTML = `
+    tbody.innerHTML=`
       <tr>
-        <td colspan="8">
+        <td colspan="9">
           <div class="empty">
             <div class="empty-icon">🏢</div>
             No sites found.
@@ -2836,53 +4145,140 @@ function renderSites(){
       const status =
         siteStatus(site);
 
+
+      const historyCount =
+        (site.contractHistory || [])
+          .length;
+
+
       return `
         <tr>
 
           <td>
+
             <div class="site-name">
               ${escapeHtml(site.name)}
             </div>
+
             <div class="site-code">
               ${escapeHtml(site.code)}
             </div>
+
           </td>
 
-          <td>${escapeHtml(site.client || "-")}</td>
-
-          <td>${escapeHtml(site.location || "-")}</td>
 
           <td>
+            ${escapeHtml(
+              site.client || "-"
+            )}
+          </td>
+
+
+          <td>
+            ${escapeHtml(
+              site.location || "-"
+            )}
+          </td>
+
+
+          <td>
+
+            <div class="dcd-number">
+              ${escapeHtml(
+                site.dcdContractNo || "Not entered"
+              )}
+            </div>
+
+          </td>
+
+
+          <td>
+
             ${formatDate(site.contractStart)}
             →
             ${formatDate(site.contractEnd)}
+
           </td>
 
-          <td>
-            <strong>${money(site.contractValue)}</strong>
-          </td>
 
           <td>
+
+            <strong>
+              ${money(
+                site.contractValue
+              )}
+            </strong>
+
+          </td>
+
+
+          <td>
+
             <span class="badge ${status.class}">
               ${status.text}
             </span>
+
           </td>
 
-          <td>
-            ${escapeHtml(getTechnicianName(site.technicianId))}
-          </td>
 
           <td>
 
-            <button class="btn btn-secondary"
-                    onclick="openSiteModal('${site.id}')">
-              Edit
-            </button>
+            ${escapeHtml(
+              getTechnicianName(
+                site.technicianId
+              )
+            )}
 
-            <button class="btn btn-danger"
-                    onclick="deleteSite('${site.id}')">
-              Delete
-            </button>
+          </td>
+
+
+          <td>
+
+            <div style="
+              display:flex;
+              gap:5px;
+              flex-wrap:wrap;
+            ">
+
+              <button class="btn btn-secondary"
+                      onclick="openSiteModal('${site.id}')">
+                Edit
+              </button>
+
+
+              <button class="btn btn-purple"
+                      onclick="openRenewModal('${site.id}')">
+                Renew
+              </button>
+
+
+              <button class="btn btn-secondary"
+                      onclick="openHistoryModal('${site.id}')">
+                History (${historyCount})
+              </button>
+
+
+              ${
+                site.status!=="Cancelled"
+                ?
+                `<button class="btn btn-danger"
+                         onclick="cancelAMC('${site.id}')">
+                   Cancel
+                 </button>`
+                :
+                `<button class="btn btn-success"
+                         onclick="reactivateAMC('${site.id}')">
+                   Reactivate
+                 </button>`
+              }
+
+
+              <button class="btn btn-danger"
+                      onclick="deleteSite('${site.id}')">
+                Delete
+              </button>
+
+            </div>
 
           </td>
 
@@ -2895,16 +4291,1047 @@ function renderSites(){
 }
 
 
+/* ================= DELETE SITE ================= */
+
 function deleteSite(id){
 
-  if(!confirm("Delete this site?")) return;
+  const site =
+    sites.find(
+      s=>s.id===id
+    );
+
+
+  if(!site)
+    return;
+
+
+  if(!confirm(
+    `Delete "${site.name}" and its local site record?\n\nThis will remove the site from this browser.`
+  ))
+    return;
+
 
   sites =
-    sites.filter(s=>s.id!==id);
+    sites.filter(
+      s=>s.id!==id
+    );
 
-  setData(STORAGE_KEYS.sites,sites);
+
+  maintenance =
+    maintenance.filter(
+      m=>m.siteId!==id
+    );
+
+
+  setData(
+    STORAGE_KEYS.sites,
+    sites
+  );
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
 
   refreshAll();
+
+}
+
+
+/* ================= AMC RENEWAL ================= */
+
+function openRenewModal(id){
+
+  const site =
+    sites.find(
+      s=>s.id===id
+    );
+
+
+  if(!site){
+
+    alert(
+      "Site not found."
+    );
+
+    return;
+
+  }
+
+
+  populateTechnicianSelects();
+
+
+  document
+    .getElementById("renewSiteId")
+    .value=id;
+
+
+  document
+    .getElementById("renewSiteInfo")
+    .innerHTML =
+      `
+      <strong>${escapeHtml(site.name)}</strong>
+      <br>
+      Current DCD Contract:
+      <strong>${escapeHtml(
+        site.dcdContractNo || "Not entered"
+      )}</strong>
+      <br>
+      Current Contract:
+      ${formatDate(site.contractStart)}
+      → ${formatDate(site.contractEnd)}
+      `;
+
+
+  /*
+    New renewal starts one day after
+    the current contract end.
+  */
+
+  const nextStart =
+    addDaysISO(
+      site.contractEnd,
+      1
+    );
+
+
+  document
+    .getElementById("renewStart")
+    .value =
+      nextStart;
+
+
+  /*
+    Default new contract = 1 year.
+  */
+
+  document
+    .getElementById("renewEnd")
+    .value =
+      addMonthsISO(
+        nextStart,
+        12
+      );
+
+
+  document
+    .getElementById("renewDcd")
+    .value =
+      site.dcdContractNo || "";
+
+
+  document
+    .getElementById("renewValue")
+    .value =
+      site.contractValue || "";
+
+
+  document
+    .getElementById("renewFrequency")
+    .value =
+      site.ppmFrequency || "Monthly";
+
+
+  document
+    .getElementById("renewTechnician")
+    .value =
+      site.technicianId || "";
+
+
+  document
+    .getElementById("renewNotes")
+    .value="";
+
+
+  openModal("renewModal");
+
+}
+
+
+function renewAMC(){
+
+  const id =
+    document
+      .getElementById("renewSiteId")
+      .value;
+
+
+  const site =
+    sites.find(
+      s=>s.id===id
+    );
+
+
+  if(!site){
+
+    alert(
+      "Site not found."
+    );
+
+    return;
+
+  }
+
+
+  const newStart =
+    document
+      .getElementById("renewStart")
+      .value;
+
+  const newEnd =
+    document
+      .getElementById("renewEnd")
+      .value;
+
+
+  if(!newStart || !newEnd){
+
+    alert(
+      "Please enter the new contract start and end dates."
+    );
+
+    return;
+
+  }
+
+
+  if(newEnd<newStart){
+
+    alert(
+      "New contract end cannot be before the start date."
+    );
+
+    return;
+
+  }
+
+
+  /*
+    Preserve old contract.
+  */
+
+  if(!site.contractHistory)
+    site.contractHistory=[];
+
+
+  site.contractHistory.push({
+
+    historyId:
+      uid("HISTORY"),
+
+    dcdContractNo:
+      site.dcdContractNo || "",
+
+    contractStart:
+      site.contractStart || "",
+
+    contractEnd:
+      site.contractEnd || "",
+
+    contractValue:
+      Number(
+        site.contractValue || 0
+      ),
+
+    ppmFrequency:
+      site.ppmFrequency || "",
+
+    status:
+      site.status || "Active",
+
+    notes:
+      document
+        .getElementById("renewNotes")
+        .value
+        .trim()
+      ||
+      "AMC renewed.",
+
+    archivedAt:
+      new Date().toISOString()
+
+  });
+
+
+  /*
+    Update current contract.
+  */
+
+  site.contractStart =
+    newStart;
+
+  site.contractEnd =
+    newEnd;
+
+  site.dcdContractNo =
+    document
+      .getElementById("renewDcd")
+      .value
+      .trim();
+
+  site.contractValue =
+    Number(
+      document
+        .getElementById("renewValue")
+        .value || 0
+    );
+
+  site.ppmFrequency =
+    document
+      .getElementById("renewFrequency")
+      .value;
+
+  site.technicianId =
+    document
+      .getElementById("renewTechnician")
+      .value;
+
+  site.status="Active";
+
+  site.notes =
+    document
+      .getElementById("renewNotes")
+      .value
+      .trim()
+      ||
+      site.notes ||
+      "";
+
+  site.updatedAt =
+    new Date().toISOString();
+
+
+  /*
+    Old automatically generated future PPM jobs
+    belonging to this site are removed if they
+    have not been completed.
+
+    Completed historical jobs remain.
+  */
+
+  maintenance =
+    maintenance.filter(item=>{
+
+      if(item.siteId!==site.id)
+        return true;
+
+      if(item.status==="Completed")
+        return true;
+
+      return (
+        item.date < newStart
+      );
+
+    });
+
+
+  setData(
+    STORAGE_KEYS.sites,
+    sites
+  );
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
+
+  generateSchedulesForSite(
+    site.id,
+    false
+  );
+
+
+  closeModal("renewModal");
+
+  refreshAll();
+
+
+  addNotification({
+
+    id:
+      "renew-"+site.id+"-"+Date.now(),
+
+    title:
+      "AMC Contract Renewed",
+
+    message:
+      `${site.name} AMC renewed. DCD Contract: ${site.dcdContractNo || "Not entered"}. New expiry: ${formatDate(site.contractEnd)}.`,
+
+    type:"success",
+
+    date:
+      new Date().toISOString(),
+
+    read:false
+
+  });
+
+
+  alert(
+    "AMC renewed successfully.\n\nPrevious contract has been preserved in AMC History.\n\nNew PPM schedule has been generated."
+  );
+
+}
+
+
+/* ================= AMC CANCEL ================= */
+
+function cancelAMC(id){
+
+  const site =
+    sites.find(
+      s=>s.id===id
+    );
+
+
+  if(!site)
+    return;
+
+
+  if(!confirm(
+    `Cancel AMC for "${site.name}"?\n\nThe contract history will be preserved.`
+  ))
+    return;
+
+
+  if(!site.contractHistory)
+    site.contractHistory=[];
+
+
+  site.contractHistory.push({
+
+    historyId:
+      uid("HISTORY"),
+
+    dcdContractNo:
+      site.dcdContractNo || "",
+
+    contractStart:
+      site.contractStart || "",
+
+    contractEnd:
+      site.contractEnd || "",
+
+    contractValue:
+      Number(
+        site.contractValue || 0
+      ),
+
+    ppmFrequency:
+      site.ppmFrequency || "",
+
+    status:"Cancelled",
+
+    notes:
+      "AMC cancelled by user.",
+
+    archivedAt:
+      new Date().toISOString()
+
+  });
+
+
+  site.status="Cancelled";
+
+  site.updatedAt =
+    new Date().toISOString();
+
+
+  /*
+    Remove future automatic maintenance.
+    Completed work remains.
+  */
+
+  maintenance =
+    maintenance.filter(item=>{
+
+      if(item.siteId!==id)
+        return true;
+
+      return (
+        item.status==="Completed"
+      );
+
+    });
+
+
+  setData(
+    STORAGE_KEYS.sites,
+    sites
+  );
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
+
+  addNotification({
+
+    id:
+      "cancel-"+id+"-"+Date.now(),
+
+    title:
+      "AMC Cancelled",
+
+    message:
+      `${site.name} AMC has been cancelled. DCD Contract: ${site.dcdContractNo || "Not entered"}.`,
+
+    type:"danger",
+
+    date:
+      new Date().toISOString(),
+
+    read:false
+
+  });
+
+
+  refreshAll();
+
+  alert(
+    "AMC cancelled successfully.\n\nContract history has been preserved."
+  );
+
+}
+
+
+/* ================= REACTIVATE ================= */
+
+function reactivateAMC(id){
+
+  const site =
+    sites.find(
+      s=>s.id===id
+    );
+
+
+  if(!site)
+    return;
+
+
+  if(!confirm(
+    `Reactivate AMC for "${site.name}"?`
+  ))
+    return;
+
+
+  site.status="Active";
+
+  site.updatedAt =
+    new Date().toISOString();
+
+
+  setData(
+    STORAGE_KEYS.sites,
+    sites
+  );
+
+
+  generateSchedulesForSite(
+    site.id,
+    false
+  );
+
+
+  refreshAll();
+
+
+  alert(
+    "AMC reactivated successfully."
+  );
+
+}
+
+
+/* ================= AMC HISTORY ================= */
+
+function openHistoryModal(id){
+
+  const site =
+    sites.find(
+      s=>s.id===id
+    );
+
+
+  if(!site)
+    return;
+
+
+  const history =
+    site.contractHistory || [];
+
+
+  const container =
+    document.getElementById(
+      "historyContent"
+    );
+
+
+  let html = `
+
+    <div class="info-box">
+
+      <strong>
+        ${escapeHtml(site.name)}
+      </strong>
+
+      <br>
+
+      Current DCD Contract:
+      <strong>
+        ${escapeHtml(
+          site.dcdContractNo ||
+          "Not entered"
+        )}
+      </strong>
+
+      <br>
+
+      Current Contract:
+      ${formatDate(site.contractStart)}
+      →
+      ${formatDate(site.contractEnd)}
+
+      <br>
+
+      Current Status:
+      <strong>
+        ${escapeHtml(
+          siteStatus(site).text
+        )}
+      </strong>
+
+    </div>
+
+  `;
+
+
+  if(!history.length){
+
+    html += `
+
+      <div class="empty"
+           style="padding:35px">
+
+        <div class="empty-icon">
+          📄
+        </div>
+
+        No previous AMC history.
+        <br>
+        This is the current/original contract.
+
+      </div>
+
+    `;
+
+  }else{
+
+    html += history
+      .slice()
+      .reverse()
+      .map((h,index)=>{
+
+        const status =
+          h.status==="Cancelled"
+            ? "badge-gray"
+            : h.status==="Expired"
+            ? "badge-red"
+            : "badge-blue";
+
+
+        return `
+
+          <div class="history-item">
+
+            <div class="history-title">
+
+              <strong>
+                Previous Contract #${history.length-index}
+              </strong>
+
+              <span class="badge ${status}">
+                ${escapeHtml(
+                  h.status || "Archived"
+                )}
+              </span>
+
+            </div>
+
+
+            <div class="history-meta">
+
+              <div>
+                <span>
+                  DCD CONTRACT
+                </span>
+
+                <strong>
+                  ${escapeHtml(
+                    h.dcdContractNo ||
+                    "Not entered"
+                  )}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>
+                  START
+                </span>
+
+                <strong>
+                  ${formatDate(
+                    h.contractStart
+                  )}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>
+                  END
+                </span>
+
+                <strong>
+                  ${formatDate(
+                    h.contractEnd
+                  )}
+                </strong>
+              </div>
+
+
+              <div>
+                <span>
+                  VALUE
+                </span>
+
+                <strong>
+                  ${money(
+                    h.contractValue
+                  )}
+                </strong>
+              </div>
+
+            </div>
+
+
+            <div style="
+              margin-top:10px;
+              color:#64748b;
+              font-size:11px;
+            ">
+
+              PPM:
+              <strong>
+                ${escapeHtml(
+                  h.ppmFrequency ||
+                  "-"
+                )}
+              </strong>
+
+              &nbsp; • &nbsp;
+
+              Archived:
+              ${formatDateTime(
+                h.archivedAt
+              )}
+
+            </div>
+
+
+            ${
+              h.notes
+              ?
+              `
+              <div style="
+                margin-top:8px;
+                font-size:11px;
+                color:#64748b;
+              ">
+                ${escapeHtml(
+                  h.notes
+                )}
+              </div>
+              `
+              :
+              ""
+            }
+
+          </div>
+
+        `;
+
+      })
+      .join("");
+
+  }
+
+
+  container.innerHTML =
+    html;
+
+
+  openModal(
+    "historyModal"
+  );
+
+}
+
+
+function formatDateTime(value){
+
+  if(!value)
+    return "-";
+
+  const d =
+    new Date(value);
+
+  return d.toLocaleString(
+    "en-GB",
+    {
+      day:"2-digit",
+      month:"short",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
+    }
+  );
+
+}
+
+
+/* ================= AUTOMATIC PPM ================= */
+
+/*
+  Automatic PPM rules:
+
+  Weekly:
+    Every 7 days
+
+  Monthly:
+    Same date every month
+
+  Quarterly:
+    Every 3 months
+
+  The system creates schedules from the
+  AMC contract start date until the AMC end date.
+
+  Existing maintenance with the same site/date/type
+  is never duplicated.
+*/
+
+function getNextPPMDate(
+  currentDate,
+  frequency
+){
+
+  if(frequency==="Weekly")
+    return addDaysISO(
+      currentDate,
+      7
+    );
+
+  if(frequency==="Monthly")
+    return addMonthsISO(
+      currentDate,
+      1
+    );
+
+  if(frequency==="Quarterly")
+    return addMonthsISO(
+      currentDate,
+      3
+    );
+
+  return addMonthsISO(
+    currentDate,
+    1
+  );
+
+}
+
+
+function generateSchedulesForSite(
+  siteId,
+  silent=true
+){
+
+  const site =
+    sites.find(
+      s=>s.id===siteId
+    );
+
+
+  if(!site)
+    return 0;
+
+
+  if(site.status==="Cancelled")
+    return 0;
+
+
+  if(!site.contractStart ||
+     !site.contractEnd)
+    return 0;
+
+
+  const frequency =
+    site.ppmFrequency ||
+    "Monthly";
+
+
+  const existingKeys =
+    new Set(
+      maintenance
+        .filter(
+          m=>m.siteId===site.id
+        )
+        .map(
+          m=>
+            `${m.siteId}|${m.date}|${m.type}`
+        )
+    );
+
+
+  let date =
+    site.contractStart;
+
+  let created=0;
+
+  /*
+    Safety limit prevents accidental infinite loops.
+  */
+
+  let guard=0;
+
+
+  while(
+    date<=site.contractEnd &&
+    guard<1000
+  ){
+
+    guard++;
+
+
+    const key =
+      `${site.id}|${date}|${frequency}`;
+
+
+    if(!existingKeys.has(key)){
+
+      maintenance.push({
+
+        id:
+          uid("AUTO_PPM"),
+
+        siteId:
+          site.id,
+
+        type:
+          frequency,
+
+        date:
+          date,
+
+        technicianId:
+          site.technicianId || "",
+
+        system:
+          site.systems ||
+          "",
+
+        status:
+          "Scheduled",
+
+        automatic:true,
+
+        contractDcdNo:
+          site.dcdContractNo ||
+          "",
+
+        notes:
+          "Automatically generated from AMC PPM schedule.",
+
+        createdAt:
+          new Date().toISOString()
+
+      });
+
+
+      existingKeys.add(key);
+
+      created++;
+
+    }
+
+
+    const next =
+      getNextPPMDate(
+        date,
+        frequency
+      );
+
+
+    /*
+      Safety in case an invalid date
+      calculation occurs.
+    */
+
+    if(next===date)
+      break;
+
+
+    date=next;
+
+  }
+
+
+  setData(
+    STORAGE_KEYS.maintenance,
+    maintenance
+  );
+
+
+  return created;
+
+}
+
+
+function generateAllSchedules(
+  showAlert=true
+){
+
+  let totalCreated=0;
+
+
+  sites.forEach(site=>{
+
+    totalCreated +=
+      generateSchedulesForSite(
+        site.id,
+        true
+      );
+
+  });
+
+
+  refreshAll();
+
+
+  if(showAlert){
+
+    alert(
+      totalCreated+
+      " new automatic PPM schedule(s) generated."
+    );
+
+  }
 
 }
 
@@ -2914,35 +5341,51 @@ function deleteSite(id){
 function openMaintenanceModal(){
 
   const siteSelect =
-    document.getElementById("maintenanceSite");
+    document.getElementById(
+      "maintenanceSite"
+    );
 
 
   siteSelect.innerHTML =
     '<option value="">Select Site</option>';
 
 
-  sites.forEach(site=>{
+  sites
+    .filter(
+      s=>s.status!=="Cancelled"
+    )
+    .forEach(site=>{
 
-    siteSelect.innerHTML +=
-      `<option value="${site.id}">
-        ${escapeHtml(site.name)}
-      </option>`;
+      siteSelect.innerHTML +=
+        `<option value="${escapeHtml(site.id)}">
+          ${escapeHtml(site.name)}
+        </option>`;
 
-  });
+    });
 
 
   populateTechnicianSelects();
 
 
-  document.getElementById("maintenanceDate").value =
-    todayISO();
+  document
+    .getElementById("maintenanceDate")
+    .value =
+      todayISO();
 
 
-  document.getElementById("maintenanceSystem").value="";
-  document.getElementById("maintenanceNotes").value="";
+  document
+    .getElementById("maintenanceSystem")
+    .value="";
 
 
-  openModal("maintenanceModal");
+  document
+    .getElementById("maintenanceNotes")
+    .value="";
+
+
+  openModal(
+    "maintenanceModal"
+  );
 
 }
 
@@ -2950,15 +5393,26 @@ function openMaintenanceModal(){
 function saveMaintenance(){
 
   const siteId =
-    document.getElementById("maintenanceSite").value;
+    document
+      .getElementById(
+        "maintenanceSite"
+      )
+      .value;
+
 
   const date =
-    document.getElementById("maintenanceDate").value;
+    document
+      .getElementById(
+        "maintenanceDate"
+      )
+      .value;
 
 
   if(!siteId || !date){
 
-    alert("Please select a site and date.");
+    alert(
+      "Please select a site and date."
+    );
 
     return;
 
@@ -2967,26 +5421,49 @@ function saveMaintenance(){
 
   const item = {
 
-    id:uid("PM"),
+    id:
+      uid("PM"),
 
-    siteId:siteId,
+    siteId:
+      siteId,
 
     type:
-      document.getElementById("maintenanceType").value,
+      document
+        .getElementById(
+          "maintenanceType"
+        )
+        .value,
 
-    date:date,
+    date:
+      date,
 
     technicianId:
-      document.getElementById("maintenanceTechnician").value,
+      document
+        .getElementById(
+          "maintenanceTechnician"
+        )
+        .value,
 
     system:
-      document.getElementById("maintenanceSystem").value.trim(),
+      document
+        .getElementById(
+          "maintenanceSystem"
+        )
+        .value
+        .trim(),
 
     notes:
-      document.getElementById("maintenanceNotes").value.trim(),
+      document
+        .getElementById(
+          "maintenanceNotes"
+        )
+        .value
+        .trim(),
 
     status:
       "Scheduled",
+
+    automatic:false,
 
     createdAt:
       new Date().toISOString()
@@ -2996,20 +5473,29 @@ function saveMaintenance(){
 
   maintenance.push(item);
 
+
   setData(
     STORAGE_KEYS.maintenance,
     maintenance
   );
 
 
-  closeModal("maintenanceModal");
+  closeModal(
+    "maintenanceModal"
+  );
+
 
   refreshAll();
 
-  alert("Maintenance scheduled successfully.");
+
+  alert(
+    "Maintenance scheduled successfully."
+  );
 
 }
 
+
+/* ================= MAINTENANCE STATUS ================= */
 
 function maintenanceStatus(item){
 
@@ -3024,7 +5510,9 @@ function maintenanceStatus(item){
 
 
   const days =
-    daysBetween(item.date);
+    daysBetween(
+      item.date
+    );
 
 
   if(days<0){
@@ -3036,6 +5524,7 @@ function maintenanceStatus(item){
 
   }
 
+
   if(days===0){
 
     return {
@@ -3045,6 +5534,7 @@ function maintenanceStatus(item){
 
   }
 
+
   return {
     text:"Upcoming",
     class:"badge-blue"
@@ -3053,21 +5543,36 @@ function maintenanceStatus(item){
 }
 
 
+/* ================= SCHEDULE TABLE ================= */
+
 function renderSchedule(){
 
   const tbody =
-    document.getElementById("scheduleTable");
+    document.getElementById(
+      "scheduleTable"
+    );
 
-  if(!tbody) return;
+  if(!tbody)
+    return;
 
 
   const filter =
-    document.getElementById("maintenanceFilter")?.value || "";
+    document
+      .getElementById(
+        "maintenanceFilter"
+      )
+      ?.value ||
+    "";
 
 
   let list =
     [...maintenance]
-    .sort((a,b)=>a.date.localeCompare(b.date));
+      .sort(
+        (a,b)=>
+          a.date.localeCompare(
+            b.date
+          )
+      );
 
 
   if(filter){
@@ -3076,12 +5581,22 @@ function renderSchedule(){
       list.filter(item=>{
 
         if(filter==="Completed")
-          return item.status==="Completed";
+          return (
+            item.status==="Completed"
+          );
+
 
         if(filter==="Overdue")
-          return maintenanceStatus(item).text==="Overdue";
+          return (
+            maintenanceStatus(
+              item
+            ).text==="Overdue"
+          );
 
-        return item.type===filter;
+
+        return (
+          item.type===filter
+        );
 
       });
 
@@ -3091,15 +5606,27 @@ function renderSchedule(){
   if(!list.length){
 
     tbody.innerHTML=`
+
       <tr>
+
         <td colspan="7">
+
           <div class="empty">
-            <div class="empty-icon">📅</div>
+
+            <div class="empty-icon">
+              📅
+            </div>
+
             No maintenance scheduled.
+
           </div>
+
         </td>
+
       </tr>
+
     `;
+
 
     updateScheduleStats();
 
@@ -3112,42 +5639,95 @@ function renderSchedule(){
     list.map(item=>{
 
       const site =
-        sites.find(s=>s.id===item.siteId);
+        sites.find(
+          s=>s.id===item.siteId
+        );
+
 
       const status =
         maintenanceStatus(item);
 
 
       return `
+
         <tr>
 
           <td>
+
             <strong>
-              ${escapeHtml(site?.name || "Unknown")}
+              ${escapeHtml(
+                site?.name ||
+                "Unknown"
+              )}
             </strong>
+
+            <div class="dcd-number">
+              ${escapeHtml(
+                site?.dcdContractNo ||
+                ""
+              )}
+            </div>
+
           </td>
 
+
           <td>
+
             <span class="badge badge-purple">
-              ${escapeHtml(item.type)}
+              ${escapeHtml(
+                item.type
+              )}
             </span>
+
+            ${
+              item.automatic
+              ?
+              `<div style="
+                color:#94a3b8;
+                font-size:9px;
+                margin-top:3px;
+              ">
+                Automatic PPM
+              </div>`
+              :
+              ""
+            }
+
           </td>
 
-          <td>${formatDate(item.date)}</td>
 
           <td>
-            ${escapeHtml(
-              getTechnicianName(item.technicianId)
+            ${formatDate(
+              item.date
             )}
           </td>
 
-          <td>${escapeHtml(item.system || "-")}</td>
 
           <td>
+            ${escapeHtml(
+              getTechnicianName(
+                item.technicianId
+              )
+            )}
+          </td>
+
+
+          <td>
+            ${escapeHtml(
+              item.system ||
+              "-"
+            )}
+          </td>
+
+
+          <td>
+
             <span class="badge ${status.class}">
               ${status.text}
             </span>
+
           </td>
+
 
           <td>
 
@@ -3159,14 +5739,18 @@ function renderSchedule(){
                  Complete
                </button>`
               :
-              `<span style="color:#16a34a;font-weight:700">
-                 ✓ Done
-               </span>`
+              `<span style="
+                color:#16a34a;
+                font-weight:700;
+              ">
+                ✓ Done
+              </span>`
             }
 
           </td>
 
         </tr>
+
       `;
 
     })
@@ -3178,22 +5762,31 @@ function renderSchedule(){
 }
 
 
+/* ================= COMPLETE MAINTENANCE ================= */
+
 function completeMaintenance(id){
 
   const item =
-    maintenance.find(x=>x.id===id);
+    maintenance.find(
+      x=>x.id===id
+    );
 
-  if(!item) return;
+
+  if(!item)
+    return;
+
 
   item.status="Completed";
 
   item.completedAt =
     new Date().toISOString();
 
+
   setData(
     STORAGE_KEYS.maintenance,
     maintenance
   );
+
 
   refreshAll();
 
@@ -3209,41 +5802,67 @@ function updateScheduleStats(){
 
 
   const todayCount =
-    maintenance.filter(x=>x.date===today).length;
+    maintenance.filter(
+      x=>x.date===today
+    ).length;
 
 
   const now =
     new Date();
 
+
   const day =
     now.getDay();
 
+
   const diff =
-    day===0 ? -6 : 1-day;
+    day===0
+      ? -6
+      : 1-day;
+
 
   const monday =
     new Date(now);
 
-  monday.setDate(now.getDate()+diff);
 
-  monday.setHours(0,0,0,0);
+  monday.setDate(
+    now.getDate()+diff
+  );
+
+
+  monday.setHours(
+    0,0,0,0
+  );
 
 
   const sunday =
     new Date(monday);
 
-  sunday.setDate(monday.getDate()+6);
 
-  sunday.setHours(23,59,59,999);
+  sunday.setDate(
+    monday.getDate()+6
+  );
+
+
+  sunday.setHours(
+    23,59,59,999
+  );
 
 
   const weekCount =
     maintenance.filter(x=>{
 
       const d =
-        new Date(x.date+"T00:00:00");
+        new Date(
+          x.date+
+          "T00:00:00"
+        );
 
-      return d>=monday && d<=sunday;
+
+      return (
+        d>=monday &&
+        d<=sunday
+      );
 
     }).length;
 
@@ -3256,21 +5875,42 @@ function updateScheduleStats(){
 
   const overdue =
     maintenance.filter(
-      x=>maintenanceStatus(x).text==="Overdue"
+      x=>
+        maintenanceStatus(x)
+          .text==="Overdue"
     ).length;
 
 
-  document.getElementById("scheduleToday").textContent =
-    todayCount;
+  document
+    .getElementById(
+      "scheduleToday"
+    )
+    .textContent =
+      todayCount;
 
-  document.getElementById("scheduleWeek").textContent =
-    weekCount;
 
-  document.getElementById("scheduleCompleted").textContent =
-    completed;
+  document
+    .getElementById(
+      "scheduleWeek"
+    )
+    .textContent =
+      weekCount;
 
-  document.getElementById("scheduleOverdue").textContent =
-    overdue;
+
+  document
+    .getElementById(
+      "scheduleCompleted"
+    )
+    .textContent =
+      completed;
+
+
+  document
+    .getElementById(
+      "scheduleOverdue"
+    )
+    .textContent =
+      overdue;
 
 }
 
@@ -3280,7 +5920,8 @@ function updateScheduleStats(){
 function changeMonth(amount){
 
   currentCalendarDate.setMonth(
-    currentCalendarDate.getMonth()+amount
+    currentCalendarDate.getMonth()+
+    amount
   );
 
   renderCalendar();
@@ -3301,40 +5942,65 @@ function goToday(){
 function renderCalendar(){
 
   const container =
-    document.getElementById("calendarDays");
-
-  if(!container) return;
-
-
-  const year =
-    currentCalendarDate.getFullYear();
-
-  const month =
-    currentCalendarDate.getMonth();
-
-
-  document.getElementById("calendarTitle").textContent =
-    currentCalendarDate.toLocaleDateString(
-      "en-US",
-      {
-        month:"long",
-        year:"numeric"
-      }
+    document.getElementById(
+      "calendarDays"
     );
 
 
+  if(!container)
+    return;
+
+
+  const year =
+    currentCalendarDate
+      .getFullYear();
+
+
+  const month =
+    currentCalendarDate
+      .getMonth();
+
+
+  document
+    .getElementById(
+      "calendarTitle"
+    )
+    .textContent =
+      currentCalendarDate
+        .toLocaleDateString(
+          "en-US",
+          {
+            month:"long",
+            year:"numeric"
+          }
+        );
+
+
   const first =
-    new Date(year,month,1);
+    new Date(
+      year,
+      month,
+      1
+    );
+
 
   let start =
     first.getDay();
 
+
   start =
-    start===0 ? 6 : start-1;
+    start===0
+      ? 6
+      : start-1;
 
 
   const last =
-    new Date(year,month+1,0);
+    new Date(
+      year,
+      month+1,
+      0
+    );
+
 
   const totalDays =
     last.getDate();
@@ -3343,23 +6009,38 @@ function renderCalendar(){
   let html="";
 
 
-  for(let i=0;i<start;i++){
+  for(
+    let i=0;
+    i<start;
+    i++
+  ){
 
     html+=`
+
       <div class="calendar-day"
            style="background:#f8fafc">
       </div>
+
     `;
 
   }
 
 
-  for(let day=1;day<=totalDays;day++){
+  for(
+    let day=1;
+    day<=totalDays;
+    day++
+  ){
 
     const iso =
-      year+"-"+
-      String(month+1).padStart(2,"0")+"-"+
-      String(day).padStart(2,"0");
+      year+
+      "-"+
+      String(
+        month+1
+      ).padStart(2,"0")+
+      "-"+
+      String(day)
+        .padStart(2,"0");
 
 
     const events =
@@ -3369,6 +6050,7 @@ function renderCalendar(){
 
 
     html+=`
+
       <div class="calendar-day">
 
         <div class="calendar-num">
@@ -3376,30 +6058,67 @@ function renderCalendar(){
         </div>
 
         ${
-          events.map(event=>{
+          events
+            .slice(0,4)
+            .map(event=>{
 
-            const site =
-              sites.find(s=>s.id===event.siteId);
+              const site =
+                sites.find(
+                  s=>s.id===event.siteId
+                );
 
-            return `
-              <div class="calendar-event"
-                   title="${escapeHtml(site?.name || "")}">
-                ${escapeHtml(
-                  site?.name || "Maintenance"
-                )}
-              </div>
-            `;
 
-          }).join("")
+              return `
+
+                <div class="calendar-event"
+                     title="${escapeHtml(
+                       site?.name ||
+                       ""
+                     )}">
+
+                  ${escapeHtml(
+                    site?.name ||
+                    "Maintenance"
+                  )}
+
+                  •
+                  ${escapeHtml(
+                    event.type
+                  )}
+
+                </div>
+
+              `;
+
+            })
+            .join("")
+        }
+
+        ${
+          events.length>4
+          ?
+          `
+          <div style="
+            font-size:8px;
+            color:#94a3b8;
+            margin-top:4px;
+          ">
+            +${events.length-4} more
+          </div>
+          `
+          :
+          ""
         }
 
       </div>
+
     `;
 
   }
 
 
-  container.innerHTML=html;
+  container.innerHTML =
+    html;
 
 }
 
@@ -3409,51 +6128,92 @@ function renderCalendar(){
 function renderContracts(){
 
   const tbody =
-    document.getElementById("contractsTable");
+    document.getElementById(
+      "contractsTable"
+    );
 
-  if(!tbody) return;
+
+  if(!tbody)
+    return;
+
+
+  const activeSites =
+    sites.filter(
+      s=>s.status!=="Cancelled"
+    );
 
 
   const total =
-    sites.reduce(
-      (sum,s)=>sum+Number(s.contractValue||0),
+    activeSites.reduce(
+      (sum,s)=>
+        sum+
+        Number(
+          s.contractValue||0
+        ),
       0
     );
 
 
   const active =
     sites.filter(
-      s=>siteStatus(s).text==="Active"
+      s=>
+        siteStatus(s).text==="Active"
     ).length;
 
 
   const expiring =
     sites.filter(
-      s=>siteStatus(s).text==="Expiring"
+      s=>
+        siteStatus(s).text==="Expiring"
     ).length;
 
 
-  document.getElementById("contractTotal").textContent =
-    money(total);
+  document
+    .getElementById(
+      "contractTotal"
+    )
+    .textContent =
+      money(total);
 
-  document.getElementById("contractActive").textContent =
-    active;
 
-  document.getElementById("contractExpiring").textContent =
-    expiring;
+  document
+    .getElementById(
+      "contractActive"
+    )
+    .textContent =
+      active;
+
+
+  document
+    .getElementById(
+      "contractExpiring"
+    )
+    .textContent =
+      expiring;
 
 
   if(!sites.length){
 
     tbody.innerHTML=`
+
       <tr>
+
         <td colspan="8">
+
           <div class="empty">
-            <div class="empty-icon">📄</div>
+
+            <div class="empty-icon">
+              📄
+            </div>
+
             No AMC contracts.
+
           </div>
+
         </td>
+
       </tr>
+
     `;
 
     return;
@@ -3465,58 +6225,145 @@ function renderContracts(){
     sites.map(site=>{
 
       const days =
-        daysBetween(site.contractEnd);
+        daysBetween(
+          site.contractEnd
+        );
+
 
       const status =
         siteStatus(site);
 
 
       return `
+
         <tr>
 
           <td>
-            <strong>${escapeHtml(site.code)}</strong>
+
+            <strong>
+              ${escapeHtml(
+                site.dcdContractNo ||
+                "Not entered"
+              )}
+            </strong>
+
+            <div class="site-code">
+              ${escapeHtml(
+                site.code
+              )}
+            </div>
+
           </td>
 
+
           <td>
-            ${escapeHtml(site.name)}
+            ${escapeHtml(
+              site.name
+            )}
           </td>
 
-          <td>${formatDate(site.contractStart)}</td>
-
-          <td>${formatDate(site.contractEnd)}</td>
 
           <td>
-            <strong>${money(site.contractValue)}</strong>
+            ${formatDate(
+              site.contractStart
+            )}
           </td>
 
+
           <td>
+            ${formatDate(
+              site.contractEnd
+            )}
+          </td>
+
+
+          <td>
+            <strong>
+              ${money(
+                site.contractValue
+              )}
+            </strong>
+          </td>
+
+
+          <td>
+
             ${
+              site.status==="Cancelled"
+              ?
+              "Cancelled"
+              :
               days<0
-              ? Math.abs(days)+" days expired"
-              : days+" days"
+              ?
+              Math.abs(days)+
+              " days expired"
+              :
+              days+
+              " days"
             }
+
           </td>
 
+
           <td>
+
             <span class="badge ${status.class}">
               ${status.text}
             </span>
+
           </td>
+
 
           <td>
 
-            <button class="btn btn-secondary"
-                    onclick="openSiteModal('${site.id}')">
-              Edit
-            </button>
+            <div style="
+              display:flex;
+              gap:5px;
+              flex-wrap:wrap;
+            ">
+
+              <button class="btn btn-secondary"
+                      onclick="openSiteModal('${site.id}')">
+                Edit
+              </button>
+
+
+              <button class="btn btn-purple"
+                      onclick="openRenewModal('${site.id}')">
+                Renew
+              </button>
+
+
+              <button class="btn btn-secondary"
+                      onclick="openHistoryModal('${site.id}')">
+                History
+              </button>
+
+
+              ${
+                site.status!=="Cancelled"
+                ?
+                `<button class="btn btn-danger"
+                         onclick="cancelAMC('${site.id}')">
+                   Cancel
+                 </button>`
+                :
+                `<button class="btn btn-success"
+                         onclick="reactivateAMC('${site.id}')">
+                   Reactivate
+                 </button>`
+              }
+
+            </div>
 
           </td>
 
         </tr>
+
       `;
 
-    }).join("");
+    })
+    .join("");
 
 }
 
@@ -3525,11 +6372,30 @@ function renderContracts(){
 
 function openTechnicianModal(){
 
-  document.getElementById("technicianName").value="";
-  document.getElementById("technicianId").value="";
-  document.getElementById("technicianPhone").value="";
+  document
+    .getElementById(
+      "technicianName"
+    )
+    .value="";
 
-  openModal("technicianModal");
+
+  document
+    .getElementById(
+      "technicianId"
+    )
+    .value="";
+
+
+  document
+    .getElementById(
+      "technicianPhone"
+    )
+    .value="";
+
+
+  openModal(
+    "technicianModal"
+  );
 
 }
 
@@ -3537,13 +6403,19 @@ function openTechnicianModal(){
 function saveTechnician(){
 
   const name =
-    document.getElementById("technicianName")
-      .value.trim();
+    document
+      .getElementById(
+        "technicianName"
+      )
+      .value
+      .trim();
 
 
   if(!name){
 
-    alert("Please enter technician name.");
+    alert(
+      "Please enter technician name."
+    );
 
     return;
 
@@ -3555,15 +6427,24 @@ function saveTechnician(){
     id:
       uid("TECH"),
 
-    name:name,
+    name:
+      name,
 
     employeeId:
-      document.getElementById("technicianId")
-        .value.trim(),
+      document
+        .getElementById(
+          "technicianId"
+        )
+        .value
+        .trim(),
 
     phone:
-      document.getElementById("technicianPhone")
-        .value.trim(),
+      document
+        .getElementById(
+          "technicianPhone"
+        )
+        .value
+        .trim(),
 
     createdAt:
       new Date().toISOString()
@@ -3577,7 +6458,10 @@ function saveTechnician(){
   );
 
 
-  closeModal("technicianModal");
+  closeModal(
+    "technicianModal"
+  );
+
 
   refreshAll();
 
@@ -3587,20 +6471,33 @@ function saveTechnician(){
 function renderTechnicians(){
 
   const container =
-    document.getElementById("technicianCards");
+    document.getElementById(
+      "technicianCards"
+    );
 
-  if(!container) return;
+
+  if(!container)
+    return;
 
 
   if(!technicians.length){
 
     container.innerHTML=`
+
       <div class="card">
+
         <div class="empty">
-          <div class="empty-icon">👷</div>
+
+          <div class="empty-icon">
+            👷
+          </div>
+
           No technicians added yet.
+
         </div>
+
       </div>
+
     `;
 
     return;
@@ -3609,158 +6506,259 @@ function renderTechnicians(){
 
 
   container.innerHTML =
-    technicians.map(t=>{
+    technicians
+      .map(t=>{
 
-      const assignedSites =
-        sites.filter(
-          s=>s.technicianId===t.id
-        ).length;
-
-
-      const jobs =
-        maintenance.filter(
-          m=>m.technicianId===t.id
-        ).length;
+        const assignedSites =
+          sites.filter(
+            s=>
+              s.technicianId===t.id
+          ).length;
 
 
-      const completed =
-        maintenance.filter(
-          m=>m.technicianId===t.id &&
-          m.status==="Completed"
-        ).length;
+        const jobs =
+          maintenance.filter(
+            m=>
+              m.technicianId===t.id
+          ).length;
 
 
-      return `
-        <div class="card">
+        const completed =
+          maintenance.filter(
+            m=>
+              m.technicianId===t.id &&
+              m.status==="Completed"
+          ).length;
 
-          <div class="card-body">
 
-            <div style="
-              display:flex;
-              align-items:center;
-              gap:12px;
-              margin-bottom:18px;
-            ">
+        return `
 
-              <div class="avatar">
-                ${escapeHtml(
-                  t.name
-                    .split(" ")
-                    .map(x=>x[0])
-                    .join("")
-                    .substring(0,2)
-                    .toUpperCase()
-                )}
-              </div>
+          <div class="card">
 
-              <div>
-                <strong>${escapeHtml(t.name)}</strong>
+            <div class="card-body">
 
-                <div style="
-                  font-size:10px;
-                  color:#94a3b8;
-                  margin-top:3px;
-                ">
-                  ${escapeHtml(t.employeeId || "Technician")}
+              <div style="
+                display:flex;
+                align-items:center;
+                gap:12px;
+                margin-bottom:18px;
+              ">
+
+                <div class="avatar">
+
+                  ${escapeHtml(
+                    t.name
+                      .split(" ")
+                      .map(
+                        x=>x[0]
+                      )
+                      .join("")
+                      .substring(
+                        0,
+                        2
+                      )
+                      .toUpperCase()
+                  )}
+
+                </div>
+
+
+                <div>
+
+                  <strong>
+                    ${escapeHtml(
+                      t.name
+                    )}
+                  </strong>
+
+                  <div style="
+                    font-size:10px;
+                    color:#94a3b8;
+                    margin-top:3px;
+                  ">
+
+                    ${escapeHtml(
+                      t.employeeId ||
+                      "Technician"
+                    )}
+
+                  </div>
+
                 </div>
 
               </div>
 
-            </div>
+
+              <div style="
+                display:grid;
+                grid-template-columns:repeat(3,1fr);
+                gap:8px;
+              ">
+
+                <div>
+
+                  <div class="report-label">
+                    Sites
+                  </div>
+
+                  <strong>
+                    ${assignedSites}
+                  </strong>
+
+                </div>
 
 
-            <div style="
-              display:grid;
-              grid-template-columns:repeat(3,1fr);
-              gap:8px;
-            ">
+                <div>
 
-              <div>
-                <div class="report-label">Sites</div>
-                <strong>${assignedSites}</strong>
+                  <div class="report-label">
+                    Jobs
+                  </div>
+
+                  <strong>
+                    ${jobs}
+                  </strong>
+
+                </div>
+
+
+                <div>
+
+                  <div class="report-label">
+                    Done
+                  </div>
+
+                  <strong>
+                    ${completed}
+                  </strong>
+
+                </div>
+
               </div>
 
-              <div>
-                <div class="report-label">Jobs</div>
-                <strong>${jobs}</strong>
+
+              <div style="
+                margin-top:15px;
+                padding-top:12px;
+                border-top:1px solid #edf1f5;
+                font-size:11px;
+                color:#64748b;
+              ">
+
+                📞
+                ${escapeHtml(
+                  t.phone ||
+                  "No phone"
+                )}
+
               </div>
 
-              <div>
-                <div class="report-label">Done</div>
-                <strong>${completed}</strong>
-              </div>
-
-            </div>
-
-
-            <div style="
-              margin-top:15px;
-              padding-top:12px;
-              border-top:1px solid #edf1f5;
-              font-size:11px;
-              color:#64748b;
-            ">
-              📞 ${escapeHtml(t.phone || "No phone")}
             </div>
 
           </div>
 
-        </div>
-      `;
+        `;
 
-    }).join("");
+      })
+      .join("");
 
 }
 
 
 /* ================= NOTIFICATIONS ================= */
 
+function addNotification(notification){
+
+  notifications.push(
+    notification
+  );
+
+
+  setData(
+    STORAGE_KEYS.notifications,
+    notifications
+  );
+
+}
+
+
 function buildNotifications(){
 
-  const list=[];
+  /*
+    Preserve manually generated
+    notifications.
+
+    Dynamic notifications use stable IDs
+    so they are updated rather than duplicated.
+  */
+
+  const dynamic=[];
 
 
   sites.forEach(site=>{
 
+    if(site.status==="Cancelled")
+      return;
+
+
     const days =
-      daysBetween(site.contractEnd);
+      daysBetween(
+        site.contractEnd
+      );
 
 
     if(days<0){
 
-      list.push({
+      dynamic.push({
 
-        id:"expiry-"+site.id,
+        id:
+          "expiry-"+site.id,
 
-        title:"AMC Contract Expired",
+        title:
+          "AMC Contract Expired",
 
         message:
-          `${site.name} contract expired ${Math.abs(days)} days ago.`,
+          `${site.name} — DCD ${site.dcdContractNo || "Not entered"} — contract expired ${Math.abs(days)} day(s) ago.`,
 
         type:"danger",
 
-        date:new Date().toISOString(),
+        date:
+          new Date().toISOString(),
 
-        read:false
+        read:
+          notifications.find(
+            n=>
+              n.id===
+              "expiry-"+site.id
+          )?.read ||
+          false
 
       });
 
     }else if(days<=30){
 
-      list.push({
+      dynamic.push({
 
-        id:"expiry-"+site.id,
+        id:
+          "expiry-"+site.id,
 
-        title:"AMC Contract Expiring",
+        title:
+          "AMC Contract Expiring",
 
         message:
-          `${site.name} contract expires in ${days} days.`,
+          `${site.name} — DCD ${site.dcdContractNo || "Not entered"} — contract expires in ${days} day(s).`,
 
         type:"warning",
 
-        date:new Date().toISOString(),
+        date:
+          new Date().toISOString(),
 
-        read:false
+        read:
+          notifications.find(
+            n=>
+              n.id===
+              "expiry-"+site.id
+          )?.read ||
+          false
 
       });
 
@@ -3772,7 +6770,9 @@ function buildNotifications(){
   maintenance.forEach(item=>{
 
     const status =
-      maintenanceStatus(item);
+      maintenanceStatus(
+        item
+      );
 
 
     if(
@@ -3781,29 +6781,39 @@ function buildNotifications(){
     ){
 
       const site =
-        sites.find(s=>s.id===item.siteId);
+        sites.find(
+          s=>s.id===item.siteId
+        );
 
 
-      list.push({
+      dynamic.push({
 
-        id:"maintenance-"+item.id,
+        id:
+          "maintenance-"+item.id,
 
         title:
           status.text==="Overdue"
-          ? "Maintenance Overdue"
-          : "Maintenance Due Today",
+            ? "Maintenance Overdue"
+            : "Maintenance Due Today",
 
         message:
-          `${site?.name || "Site"} — ${item.type}`,
+          `${site?.name || "Site"} — ${item.type} — ${formatDate(item.date)}.`,
 
         type:
           status.text==="Overdue"
-          ? "danger"
-          : "warning",
+            ? "danger"
+            : "warning",
 
-        date:new Date().toISOString(),
+        date:
+          new Date().toISOString(),
 
-        read:false
+        read:
+          notifications.find(
+            n=>
+              n.id===
+              "maintenance-"+item.id
+          )?.read ||
+          false
 
       });
 
@@ -3812,11 +6822,23 @@ function buildNotifications(){
   });
 
 
+  const manual =
+    notifications.filter(
+      n=>
+        !(
+          n.id?.startsWith(
+            "expiry-"
+          ) ||
+          n.id?.startsWith(
+            "maintenance-"
+          )
+        )
+    );
+
+
   notifications =
-    list.concat(
-      notifications.filter(n=>
-        !list.some(x=>x.id===n.id)
-      )
+    dynamic.concat(
+      manual
     );
 
 
@@ -3828,24 +6850,72 @@ function buildNotifications(){
 }
 
 
+function notificationBadgeClass(
+  type
+){
+
+  if(type==="danger")
+    return "badge-red";
+
+  if(type==="success")
+    return "badge-green";
+
+  return "badge-orange";
+
+}
+
+
 function renderNotifications(){
 
   buildNotifications();
 
 
   const container =
-    document.getElementById("notificationList");
+    document.getElementById(
+      "notificationList"
+    );
 
-  if(!container) return;
+
+  if(!container)
+    return;
+
+
+  const unread =
+    notifications.filter(
+      n=>!n.read
+    ).length;
+
+
+  const dot =
+    document.getElementById(
+      "notificationDot"
+    );
+
+
+  if(dot){
+
+    dot.style.display =
+      unread
+        ? "block"
+        : "none";
+
+  }
 
 
   if(!notifications.length){
 
     container.innerHTML=`
+
       <div class="empty">
-        <div class="empty-icon">🔔</div>
+
+        <div class="empty-icon">
+          🔔
+        </div>
+
         No notifications.
+
       </div>
+
     `;
 
     return;
@@ -3853,16 +6923,29 @@ function renderNotifications(){
   }
 
 
+  const sorted =
+    notifications
+      .slice()
+      .sort(
+        (a,b)=>
+          new Date(b.date) -
+          new Date(a.date)
+      );
+
+
   container.innerHTML =
-    notifications.map(n=>{
+    sorted.map(n=>{
 
       const bg =
         n.type==="danger"
-        ? "#fee2e2"
-        : "#fef3c7";
+          ? "#fee2e2"
+          : n.type==="success"
+          ? "#dcfce7"
+          : "#fef3c7";
 
 
       return `
+
         <div style="
           padding:17px 19px;
           border-bottom:1px solid #edf1f5;
@@ -3881,29 +6964,90 @@ function renderNotifications(){
             align-items:center;
             justify-content:center;
           ">
-            ${n.type==="danger" ? "🔴" : "🟠"}
+
+            ${
+              n.type==="danger"
+                ? "🔴"
+                : n.type==="success"
+                ? "🟢"
+                : "🟠"
+            }
+
           </div>
+
 
           <div style="flex:1">
 
-            <strong style="font-size:13px">
-              ${escapeHtml(n.title)}
-            </strong>
+            <div style="
+              display:flex;
+              gap:8px;
+              align-items:center;
+              flex-wrap:wrap;
+            ">
+
+              <strong style="
+                font-size:13px
+              ">
+
+                ${escapeHtml(
+                  n.title
+                )}
+
+              </strong>
+
+
+              <span class="badge ${
+                notificationBadgeClass(
+                  n.type
+                )
+              }">
+
+                ${
+                  n.type==="danger"
+                    ? "Attention"
+                    : n.type==="success"
+                    ? "Success"
+                    : "Reminder"
+                }
+
+              </span>
+
+            </div>
+
 
             <div style="
               color:#64748b;
               font-size:11px;
               margin-top:4px;
             ">
-              ${escapeHtml(n.message)}
+
+              ${escapeHtml(
+                n.message
+              )}
+
+            </div>
+
+
+            <div style="
+              color:#94a3b8;
+              font-size:9px;
+              margin-top:6px;
+            ">
+
+              ${formatDateTime(
+                n.date
+              )}
+
             </div>
 
           </div>
 
         </div>
+
       `;
 
-    }).join("");
+    })
+    .join("");
 
 }
 
@@ -3911,15 +7055,19 @@ function renderNotifications(){
 function markAllRead(){
 
   notifications =
-    notifications.map(n=>({
-      ...n,
-      read:true
-    }));
+    notifications.map(
+      n=>({
+        ...n,
+        read:true
+      })
+    );
+
 
   setData(
     STORAGE_KEYS.notifications,
     notifications
   );
+
 
   renderNotifications();
 
@@ -3939,7 +7087,8 @@ function renderDashboard(){
 
   const active =
     sites.filter(
-      s=>siteStatus(s).text==="Active"
+      s=>
+        siteStatus(s).text==="Active"
     ).length;
 
 
@@ -3947,7 +7096,10 @@ function renderDashboard(){
     maintenance.filter(x=>{
 
       const s =
-        maintenanceStatus(x).text;
+        maintenanceStatus(
+          x
+        ).text;
+
 
       return (
         s==="Due Today" ||
@@ -3959,57 +7111,114 @@ function renderDashboard(){
 
 
   const totalValue =
-    sites.reduce(
-      (sum,s)=>sum+Number(s.contractValue||0),
-      0
-    );
+    sites
+      .filter(
+        s=>s.status!=="Cancelled"
+      )
+      .reduce(
+        (sum,s)=>
+          sum+
+          Number(
+            s.contractValue||0
+          ),
+        0
+      );
 
 
-  document.getElementById("statSites").textContent =
-    totalSites;
+  document
+    .getElementById(
+      "statSites"
+    )
+    .textContent =
+      totalSites;
 
-  document.getElementById("statActive").textContent =
-    active;
 
-  document.getElementById("statDue").textContent =
-    due;
+  document
+    .getElementById(
+      "statActive"
+    )
+    .textContent =
+      active;
 
-  document.getElementById("statValue").textContent =
-    money(totalValue);
+
+  document
+    .getElementById(
+      "statDue"
+    )
+    .textContent =
+      due;
+
+
+  document
+    .getElementById(
+      "statValue"
+    )
+    .textContent =
+      money(totalValue);
 
 
   const totalJobs =
-    maintenance.length || 1;
+    maintenance.length ||
+    1;
 
 
   const completed =
     maintenance.filter(
-      x=>x.status==="Completed"
+      x=>
+        x.status==="Completed"
     ).length;
 
 
   const upcoming =
     maintenance.filter(
-      x=>maintenanceStatus(x).text==="Upcoming"
+      x=>
+        maintenanceStatus(x)
+          .text==="Upcoming"
     ).length;
 
 
   const dueToday =
     maintenance.filter(
-      x=>maintenanceStatus(x).text==="Due Today"
+      x=>
+        maintenanceStatus(x)
+          .text==="Due Today"
     ).length;
 
 
   const overdue =
     maintenance.filter(
-      x=>maintenanceStatus(x).text==="Overdue"
+      x=>
+        maintenanceStatus(x)
+          .text==="Overdue"
     ).length;
 
 
-  setBar("completed",completed,totalJobs);
-  setBar("upcoming",upcoming,totalJobs);
-  setBar("due",dueToday,totalJobs);
-  setBar("overdue",overdue,totalJobs);
+  setBar(
+    "completed",
+    completed,
+    totalJobs
+  );
+
+
+  setBar(
+    "upcoming",
+    upcoming,
+    totalJobs
+  );
+
+
+  setBar(
+    "due",
+    dueToday,
+    totalJobs
+  );
+
+
+  setBar(
+    "overdue",
+    overdue,
+    totalJobs
+  );
 
 
   renderExpiryAlerts();
@@ -4019,57 +7228,94 @@ function renderDashboard(){
 }
 
 
-function setBar(name,count,total){
+/* ================= BAR ================= */
+
+function setBar(
+  name,
+  count,
+  total
+){
 
   const percent =
-    Math.round((count/total)*100);
+    Math.round(
+      (count/total)*100
+    );
 
 
-  document.getElementById(
-    name+"Bar"
-  ).style.width =
-    percent+"%";
+  document
+    .getElementById(
+      name+"Bar"
+    )
+    .style.width =
+      percent+"%";
 
 
-  document.getElementById(
-    name+"Percent"
-  ).textContent =
-    percent+"%";
+  document
+    .getElementById(
+      name+"Percent"
+    )
+    .textContent =
+      percent+"%";
 
 }
 
 
+/* ================= EXPIRY ALERTS ================= */
+
 function renderExpiryAlerts(){
 
   const container =
-    document.getElementById("expiryAlerts");
+    document.getElementById(
+      "expiryAlerts"
+    );
 
 
   const expiring =
     sites
       .filter(s=>{
 
+        if(
+          s.status==="Cancelled"
+        )
+          return false;
+
+
         const days =
-          daysBetween(s.contractEnd);
+          daysBetween(
+            s.contractEnd
+          );
+
 
         return days<=60;
 
       })
       .sort(
         (a,b)=>
-          daysBetween(a.contractEnd) -
-          daysBetween(b.contractEnd)
+          daysBetween(
+            a.contractEnd
+          )-
+          daysBetween(
+            b.contractEnd
+          )
       )
-      .slice(0,5);
+      .slice(0,6);
 
 
   if(!expiring.length){
 
     container.innerHTML=`
-      <div class="empty" style="padding:25px">
-        <div class="empty-icon">✅</div>
+
+      <div class="empty"
+           style="padding:25px">
+
+        <div class="empty-icon">
+          ✅
+        </div>
+
         No immediate expiry alerts.
+
       </div>
+
     `;
 
     return;
@@ -4081,60 +7327,121 @@ function renderExpiryAlerts(){
     expiring.map(site=>{
 
       const days =
-        daysBetween(site.contractEnd);
+        daysBetween(
+          site.contractEnd
+        );
+
 
       return `
+
         <div style="
           display:flex;
           justify-content:space-between;
           align-items:center;
+          gap:10px;
           padding:11px 0;
           border-bottom:1px solid #edf1f5;
         ">
 
           <div>
+
             <strong style="font-size:12px">
-              ${escapeHtml(site.name)}
+
+              ${escapeHtml(
+                site.name
+              )}
+
             </strong>
+
 
             <div style="
               color:#94a3b8;
               font-size:10px;
               margin-top:3px;
             ">
-              Ends ${formatDate(site.contractEnd)}
+
+              DCD:
+              ${escapeHtml(
+                site.dcdContractNo ||
+                "Not entered"
+              )}
+
+            </div>
+
+
+            <div style="
+              color:#94a3b8;
+              font-size:10px;
+              margin-top:2px;
+            ">
+
+              Ends
+              ${formatDate(
+                site.contractEnd
+              )}
+
             </div>
 
           </div>
 
-          <span class="badge ${
-            days<0
-            ? "badge-red"
-            : days<=30
-            ? "badge-orange"
-            : "badge-blue"
-          }">
+
+          <div style="
+            display:flex;
+            flex-direction:column;
+            gap:5px;
+            align-items:flex-end;
+          ">
+
+            <span class="badge ${
+              days<0
+                ? "badge-red"
+                : days<=30
+                ? "badge-orange"
+                : "badge-blue"
+            }">
+
+              ${
+                days<0
+                  ? "Expired"
+                  : days+" days"
+              }
+
+            </span>
+
 
             ${
-              days<0
-              ? "Expired"
-              : days+" days"
+              days<=30
+              ?
+              `
+              <button class="btn btn-purple"
+                      onclick="openRenewModal('${site.id}')">
+                Renew
+              </button>
+              `
+              :
+              ""
             }
 
-          </span>
+          </div>
 
         </div>
+
       `;
 
-    }).join("");
+    })
+    .join("");
 
 }
 
 
+/* ================= TODAY TABLE ================= */
+
 function renderTodayTable(){
 
   const tbody =
-    document.getElementById("todayTable");
+    document.getElementById(
+      "todayTable"
+    );
 
 
   const today =
@@ -4143,21 +7450,37 @@ function renderTodayTable(){
 
   const list =
     maintenance
-      .filter(x=>x.date===today)
-      .slice(0,10);
+      .filter(
+        x=>x.date===today
+      )
+      .slice(
+        0,
+        10
+      );
 
 
   if(!list.length){
 
     tbody.innerHTML=`
+
       <tr>
+
         <td colspan="5">
+
           <div class="empty">
-            <div class="empty-icon">🎉</div>
+
+            <div class="empty-icon">
+              🎉
+            </div>
+
             No maintenance scheduled today.
+
           </div>
+
         </td>
+
       </tr>
+
     `;
 
     return;
@@ -4169,41 +7492,70 @@ function renderTodayTable(){
     list.map(item=>{
 
       const site =
-        sites.find(s=>s.id===item.siteId);
+        sites.find(
+          s=>s.id===item.siteId
+        );
+
 
       const status =
-        maintenanceStatus(item);
+        maintenanceStatus(
+          item
+        );
 
 
       return `
+
         <tr>
 
           <td>
+
             <strong>
-              ${escapeHtml(site?.name || "-")}
+              ${escapeHtml(
+                site?.name ||
+                "-"
+              )}
             </strong>
+
           </td>
 
-          <td>${escapeHtml(item.type)}</td>
 
           <td>
             ${escapeHtml(
-              getTechnicianName(item.technicianId)
+              item.type
             )}
           </td>
 
-          <td>${formatDate(item.date)}</td>
 
           <td>
+            ${escapeHtml(
+              getTechnicianName(
+                item.technicianId
+              )
+            )}
+          </td>
+
+
+          <td>
+            ${formatDate(
+              item.date
+            )}
+          </td>
+
+
+          <td>
+
             <span class="badge ${status.class}">
               ${status.text}
             </span>
+
           </td>
 
         </tr>
+
       `;
 
-    }).join("");
+    })
+    .join("");
 
 }
 
@@ -4213,10 +7565,18 @@ function renderTodayTable(){
 function renderReports(){
 
   const totalValue =
-    sites.reduce(
-      (sum,s)=>sum+Number(s.contractValue||0),
-      0
-    );
+    sites
+      .filter(
+        s=>s.status!=="Cancelled"
+      )
+      .reduce(
+        (sum,s)=>
+          sum+
+          Number(
+            s.contractValue||0
+          ),
+        0
+      );
 
 
   const total =
@@ -4225,83 +7585,146 @@ function renderReports(){
 
   const completed =
     maintenance.filter(
-      x=>x.status==="Completed"
+      x=>
+        x.status==="Completed"
     ).length;
 
 
   const upcoming =
     maintenance.filter(
-      x=>maintenanceStatus(x).text==="Upcoming"
+      x=>
+        maintenanceStatus(x)
+          .text==="Upcoming"
     ).length;
 
 
   const overdue =
     maintenance.filter(
-      x=>maintenanceStatus(x).text==="Overdue"
+      x=>
+        maintenanceStatus(x)
+          .text==="Overdue"
     ).length;
 
 
   const completionRate =
     total
-      ? Math.round(completed/total*100)
-      : 0;
+      ?
+      Math.round(
+        completed/
+        total*
+        100
+      )
+      :
+      0;
 
 
-  document.getElementById("reportSites").textContent =
-    sites.length;
+  document
+    .getElementById(
+      "reportSites"
+    )
+    .textContent =
+      sites.length;
 
-  document.getElementById("reportValue").textContent =
-    money(totalValue);
 
-  document.getElementById("reportCompletion").textContent =
-    completionRate+"%";
+  document
+    .getElementById(
+      "reportValue"
+    )
+    .textContent =
+      money(totalValue);
+
+
+  document
+    .getElementById(
+      "reportCompletion"
+    )
+    .textContent =
+      completionRate+"%";
 
 
   setReportBar(
     "rCompleted",
     completed,
-    Math.max(total,1)
+    Math.max(
+      total,
+      1
+    )
   );
+
 
   setReportBar(
     "rUpcoming",
     upcoming,
-    Math.max(total,1)
+    Math.max(
+      total,
+      1
+    )
   );
+
 
   setReportBar(
     "rOverdue",
     overdue,
-    Math.max(total,1)
+    Math.max(
+      total,
+      1
+    )
   );
 
 
-  document.getElementById("rCompletedText").textContent =
-    completed;
+  document
+    .getElementById(
+      "rCompletedText"
+    )
+    .textContent =
+      completed;
 
-  document.getElementById("rUpcomingText").textContent =
-    upcoming;
 
-  document.getElementById("rOverdueText").textContent =
-    overdue;
+  document
+    .getElementById(
+      "rUpcomingText"
+    )
+    .textContent =
+      upcoming;
+
+
+  document
+    .getElementById(
+      "rOverdueText"
+    )
+    .textContent =
+      overdue;
 
 
   const portfolio =
-    document.getElementById("portfolioReport");
+    document.getElementById(
+      "portfolioReport"
+    );
 
 
   portfolio.innerHTML =
     sites
+      .filter(
+        s=>s.status!=="Cancelled"
+      )
       .slice()
       .sort(
         (a,b)=>
-          Number(b.contractValue||0) -
-          Number(a.contractValue||0)
+          Number(
+            b.contractValue||0
+          )-
+          Number(
+            a.contractValue||0
+          )
       )
-      .slice(0,8)
+      .slice(
+        0,
+        8
+      )
       .map(site=>{
 
         return `
+
           <div style="
             padding:9px 0;
             border-bottom:1px solid #edf1f5;
@@ -4311,25 +7734,63 @@ function renderReports(){
           ">
 
             <span style="font-size:11px">
-              ${escapeHtml(site.name)}
+
+              ${escapeHtml(
+                site.name
+              )}
+
+              <div style="
+                font-size:9px;
+                color:#94a3b8;
+                margin-top:2px;
+              ">
+
+                DCD:
+                ${escapeHtml(
+                  site.dcdContractNo ||
+                  "Not entered"
+                )}
+
+              </div>
+
             </span>
 
+
             <strong style="font-size:11px">
-              ${money(site.contractValue)}
+
+              ${money(
+                site.contractValue
+              )}
+
             </strong>
 
           </div>
+
         `;
 
-      }).join("");
+      })
+      .join("");
 
 }
 
 
-function setReportBar(id,count,total){
+function setReportBar(
+  id,
+  count,
+  total
+){
 
-  document.getElementById(id).style.width =
-    Math.min(100,Math.round(count/total*100))+"%";
+  document
+    .getElementById(id)
+    .style.width =
+      Math.min(
+        100,
+        Math.round(
+          count/
+          total*
+          100
+        )
+      )+"%";
 
 }
 
@@ -4341,10 +7802,18 @@ function saveAdminSettings(){
   const settings = {
 
     companyName:
-      document.getElementById("companyName").value,
+      document
+        .getElementById(
+          "companyName"
+        )
+        .value,
 
     systemName:
-      document.getElementById("systemName").value
+      document
+        .getElementById(
+          "systemName"
+        )
+        .value
 
   };
 
@@ -4355,7 +7824,9 @@ function saveAdminSettings(){
   );
 
 
-  alert("Settings saved.");
+  alert(
+    "Settings saved."
+  );
 
 }
 
@@ -4369,43 +7840,77 @@ function exportData(){
     exportedAt:
       new Date().toISOString(),
 
-    sites:sites,
+    application:
+      "FireCare",
 
-    maintenance:maintenance,
+    version:
+      "2.0",
 
-    technicians:technicians,
+    sites:
+      sites,
 
-    notifications:notifications
+    maintenance:
+      maintenance,
+
+    technicians:
+      technicians,
+
+    notifications:
+      notifications
 
   };
 
 
   const blob =
     new Blob(
-      [JSON.stringify(data,null,2)],
+      [
+        JSON.stringify(
+          data,
+          null,
+          2
+        )
+      ],
       {
-        type:"application/json"
+        type:
+          "application/json"
       }
     );
 
 
   const url =
-    URL.createObjectURL(blob);
+    URL.createObjectURL(
+      blob
+    );
 
 
   const a =
-    document.createElement("a");
+    document.createElement(
+      "a"
+    );
+
 
   a.href=url;
+
 
   a.download =
     "FireCare_Backup_"+
     todayISO()+
     ".json";
 
+
+  document.body.appendChild(a);
+
   a.click();
 
-  URL.revokeObjectURL(url);
+  a.remove();
+
+
+  setTimeout(
+    ()=>{
+      URL.revokeObjectURL(url);
+    },
+    100
+  );
 
 }
 
@@ -4454,8 +7959,15 @@ function loadDemoData(){
 
   demoTechnicians.forEach(t=>{
 
-    if(!technicians.some(x=>x.id===t.id))
+    if(
+      !technicians.some(
+        x=>x.id===t.id
+      )
+    ){
+
       technicians.push(t);
+
+    }
 
   });
 
@@ -4464,104 +7976,165 @@ function loadDemoData(){
     new Date();
 
 
-  function addDays(n){
+  function addDemoDays(n){
 
     const d =
       new Date(today);
+
 
     d.setDate(
       d.getDate()+n
     );
 
-    return d.toISOString().slice(0,10);
+
+    return d
+      .toISOString()
+      .slice(
+        0,
+        10
+      );
 
   }
 
 
-  for(let i=1;i<=10;i++){
+  for(
+    let i=1;
+    i<=10;
+    i++
+  ){
+
+    const frequency =
+      i%3===0
+        ? "Quarterly"
+        : i%2===0
+        ? "Monthly"
+        : "Weekly";
+
+
+    const endDays =
+      i===1
+        ? 15
+        : i===2
+        ? 25
+        : 300+i;
+
 
     sites.push({
 
-      id:"SITE_DEMO_"+i,
+      id:
+        "SITE_DEMO_"+i,
 
-      name:"Maintenance Site "+i,
+      name:
+        "Maintenance Site "+i,
 
-      code:"FLS-"+String(i).padStart(3,"0"),
+      code:
+        "FLS-"+
+        String(i)
+          .padStart(
+            3,
+            "0"
+          ),
 
-      client:"Client "+i,
+      client:
+        "Client "+i,
 
       location:
         i%2
-        ? "Dubai"
-        : "Abu Dhabi",
+          ? "Dubai"
+          : "Abu Dhabi",
+
+      dcdContractNo:
+        "DCD-2026-"+
+        String(i)
+          .padStart(
+            3,
+            "0"
+          ),
 
       contractStart:
-        addDays(-120),
+        addDemoDays(-120),
 
       contractEnd:
-        addDays(
-          i===1
-          ? 15
-          : i===2
-          ? 25
-          : 300+i
+        addDemoDays(
+          endDays
         ),
 
       contractValue:
-        25000+(i*5000),
+        25000+
+        (i*5000),
 
       technicianId:
         demoTechnicians[
-          (i-1)%demoTechnicians.length
+          (i-1)%
+          demoTechnicians.length
         ].id,
 
       ppmFrequency:
-        i%2
-        ? "Weekly"
-        : "Quarterly",
+        frequency,
 
       systems:
         "Fire Alarm, Emergency Lighting, FM200, Vesda",
 
-      notes:"Demo AMC site"
+      notes:
+        "Demo AMC site",
+
+      status:
+        "Active",
+
+      contractHistory:[],
+
+      createdAt:
+        new Date().toISOString()
 
     });
 
   }
 
 
+  /*
+    Generate automatic PPM schedules
+    for demo sites.
+  */
+
   sites
     .slice(-10)
-    .forEach((site,index)=>{
+    .forEach(
+      site=>{
+        generateSchedulesForSite(
+          site.id,
+          true
+        );
+      }
+    );
 
-      maintenance.push({
 
-        id:"PM_DEMO_"+index,
+  /*
+    Mark a few demo jobs completed
+    so the dashboard looks realistic.
+  */
 
-        siteId:site.id,
+  const demoJobs =
+    maintenance
+      .filter(
+        m=>
+          m.id.startsWith(
+            "AUTO_PPM"
+          )
+      )
+      .slice(
+        0,
+        4
+      );
 
-        type:
-          site.ppmFrequency,
 
-        date:
-          addDays(index-4),
+  demoJobs.forEach(
+    job=>{
+      job.status="Completed";
 
-        technicianId:
-          site.technicianId,
-
-        system:
-          "Fire Alarm System",
-
-        status:
-          index<4
-          ? "Completed"
-          : "Scheduled",
-
-        notes:"Demo PPM"
-
-      });
-
-    });
+      job.completedAt =
+        new Date().toISOString();
+    }
+  );
 
 
   setData(
@@ -4582,7 +8155,10 @@ function loadDemoData(){
 
   refreshAll();
 
-  alert("Demo data loaded.");
+
+  alert(
+    "Demo data loaded successfully."
+  );
 
 }
 
@@ -4602,35 +8178,33 @@ function clearAllData(){
   }
 
 
-  Object.values(STORAGE_KEYS)
-    .forEach(key=>{
-      localStorage.removeItem(key);
-    });
+  Object.values(
+    STORAGE_KEYS
+  )
+  .forEach(
+    key=>{
+      localStorage.removeItem(
+        key
+      );
+    }
+  );
 
 
   sites=[];
+
   maintenance=[];
+
   technicians=[];
+
   notifications=[];
 
 
   refreshAll();
 
-  alert("Local FireCare data cleared.");
 
-}
-
-
-/* ================= ESCAPE ================= */
-
-function escapeHtml(value){
-
-  return String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+  alert(
+    "Local FireCare data cleared."
+  );
 
 }
 
@@ -4640,16 +8214,64 @@ function escapeHtml(value){
 function refreshAll(){
 
   sites =
-    getData(STORAGE_KEYS.sites);
+    getData(
+      STORAGE_KEYS.sites
+    );
+
 
   maintenance =
-    getData(STORAGE_KEYS.maintenance);
+    getData(
+      STORAGE_KEYS.maintenance
+    );
+
 
   technicians =
-    getData(STORAGE_KEYS.technicians);
+    getData(
+      STORAGE_KEYS.technicians
+    );
+
 
   notifications =
-    getData(STORAGE_KEYS.notifications);
+    getData(
+      STORAGE_KEYS.notifications
+    );
+
+
+  /*
+    Automatic schedule check.
+
+    This makes sure that if the user opens
+    the app later, schedules missing from
+    the current AMC period are generated.
+  */
+
+  let generated=0;
+
+
+  sites.forEach(site=>{
+
+    generated +=
+      generateSchedulesForSite(
+        site.id,
+        true
+      );
+
+  });
+
+
+  /*
+    Reload because automatic generation
+    may have changed localStorage.
+  */
+
+  if(generated>0){
+
+    maintenance =
+      getData(
+        STORAGE_KEYS.maintenance
+      );
+
+  }
 
 
   renderDashboard();
@@ -4680,8 +8302,9 @@ document.addEventListener(
   ()=>{
 
     /*
-      Demo login is intentionally simple in this version.
-      Firebase Authentication will replace this later.
+      Current version uses localStorage.
+      Firebase Authentication / Firestore
+      can be connected later.
     */
 
     refreshAll();
