@@ -39,7 +39,7 @@ label{display:block;font-weight:700;font-size:12px;margin-bottom:6px}
 .page-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
 .page-title{font-size:25px;font-weight:850}.page-sub{font-size:12px;color:var(--muted);margin-top:5px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .stat,.card{background:white;border:1px solid var(--border);border-radius:14px;box-shadow:0 5px 20px #0f172a08}
 .stat{padding:17px}.stat-label{font-size:12px;color:var(--muted);font-weight:700}
 .stat-value{font-size:29px;font-weight:900;margin:10px 0 5px}.stat-note{font-size:11px;color:var(--muted)}
@@ -82,8 +82,7 @@ tbody tr:hover{background:#fbfdff}
 </style>
 </head>
 <body>
-
-<section id="loginScreen">
+  <section id="loginScreen">
   <div class="login-box">
     <div class="logo">🔥 Fire<span>Care</span></div>
     <div class="muted">FLS AMC Maintenance Management</div>
@@ -104,7 +103,6 @@ tbody tr:hover{background:#fbfdff}
     <p class="small" style="margin-top:14px">This version stores data in this browser. It does not provide shared cloud sync or secure account authentication.</p>
   </div>
 </section>
-
 <div id="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand">🔥 Fire<span>Care</span><small>FLS AMC MANAGEMENT</small></div>
@@ -120,176 +118,142 @@ tbody tr:hover{background:#fbfdff}
     <button class="nav-item" data-page="reports" onclick="showPage('reports',this)">📊 Reports</button>
     <div class="nav-heading">Administration</div>
     <button class="nav-item" data-page="settings" onclick="showPage('settings',this)">⚙️ Settings & Data</button>
-          <button class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="nav-icon">⚙️</span> Administration</button>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="user-avatar">A</div>
-      <div class="user-info"><strong>Administrator</strong><span>Fire Safety Manager</span></div>
-      <button class="logout-btn" onclick="logout()">↪</button>
-    </div>
   </aside>
-
-  <main class="main-content">
+  <main class="main">
     <header class="topbar">
-      <div class="topbar-left">
-        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-        <div class="breadcrumb">FireCare <span>/</span> <strong id="pageTitle">Dashboard</strong></div>
+      <div class="top-actions">
+        <button class="btn btn-secondary" onclick="toggleSidebar()">☰</button>
+        <strong id="topTitle">Dashboard</strong>
       </div>
-      <div class="topbar-right">
-        <span class="today-date" id="todayDate"></span>
-        <button class="notification-btn" onclick="navigate('notifications')">🔔<span class="notification-dot" id="notificationDot"></span></button>
+      <div class="top-actions">
+        <span class="user-label" id="currentUserLabel">Staff User</span>
+        <button class="btn btn-secondary" onclick="logout()">Sign out</button>
       </div>
     </header>
-
-    <div class="page-container">
-
-      <!-- DASHBOARD -->
-      <section class="page active" id="page-dashboard">
-        <div class="page-heading">
-          <div><h1>Dashboard</h1><p>Overview of your fire safety maintenance operations.</p></div>
-          <button class="btn-primary" onclick="openMaintenanceModal()">+ Add PPM</button>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon blue">🏢</div><div class="stat-info"><span>Total Sites</span><h2 id="statSites">0</h2></div></div>
-          <div class="stat-card"><div class="stat-icon green">📄</div><div class="stat-info"><span>Active AMC</span><h2 id="statAMC">0</h2></div></div>
-          <div class="stat-card"><div class="stat-icon orange">⚠️</div><div class="stat-info"><span>Expiring Soon</span><h2 id="statExpiring">0</h2></div></div>
-          <div class="stat-card"><div class="stat-icon purple">💰</div><div class="stat-info"><span>Total AMC Value</span><h2 id="statValue">AED 0</h2></div></div>
-        </div>
-
-        <div class="dashboard-grid">
-          <div class="panel">
-            <div class="panel-header"><div><h3>Contract Alerts</h3><p>AMC and DCD contract status</p></div><button class="btn-text" onclick="navigate('amc')">View →</button></div>
-            <div id="contractAlerts" class="panel-body"><div class="empty-state">No contract alerts.</div></div>
-          </div>
-          <div class="panel">
-            <div class="panel-header"><div><h3>Recent Maintenance</h3><p>Latest PPM activities</p></div><button class="btn-text" onclick="openMaintenanceModal()">+ Add PPM</button></div>
-            <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Site</th><th>Type</th><th>Technician</th><th>Status</th></tr></thead><tbody id="recentMaintenance"></tbody></table></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SITES -->
-      <section class="page" id="page-sites">
-        <div class="page-heading"><div><h1>Sites</h1><p>Manage all registered fire safety maintenance sites.</p></div><button class="btn-primary" onclick="openSiteModal()">+ Add Site</button></div>
-        <div class="toolbar"><input type="text" id="siteSearch" placeholder="🔍 Search sites..." oninput="renderSites()"><select id="siteFilter" onchange="renderSites()"><option value="">All Sites</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
-        <div class="panel"><div class="table-wrapper"><table><thead><tr><th>Site Name</th><th>Client</th><th>Location</th><th>PPM Frequency</th><th>AMC Status</th><th>Actions</th></tr></thead><tbody id="sitesTable"></tbody></table></div></div>
-      </section>
-
-      <!-- MAINTENANCE SCHEDULE -->
-      <section class="page" id="page-schedule">
-        <div class="page-heading"><div><h1>Maintenance Schedule</h1><p>Schedule and track planned preventive maintenance visits.</p></div><button class="btn-primary" onclick="openMaintenanceModal()">+ Schedule PPM</button></div>
-        <div class="toolbar"><input type="text" id="scheduleSearch" placeholder="🔍 Search site..." oninput="renderSchedule()"><select id="scheduleFilter" onchange="renderSchedule()"><option value="">All Statuses</option><option value="Scheduled">Scheduled</option><option value="Completed">Completed</option><option value="Overdue">Overdue</option></select></div>
-        <div class="panel"><div class="table-wrapper"><table><thead><tr><th>PPM Date</th><th>Site</th><th>PPM Type</th><th>Technician</th><th>System</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></div>
-      </section>
-
-      <!-- PPM CALENDAR -->
-      <section class="page" id="page-calendar">
-        <div class="page-heading"><div><h1>PPM Calendar</h1><p>View scheduled maintenance visits by month.</p></div><button class="btn-primary" onclick="openMaintenanceModal()">+ Schedule PPM</button></div>
-        <div class="panel"><div class="calendar-toolbar"><button class="btn-secondary" onclick="changeMonth(-1)">← Previous</button><h3 id="calendarMonth"></h3><button class="btn-secondary" onclick="changeMonth(1)">Next →</button></div><div id="calendarGrid" class="calendar-grid"></div></div>
-      </section>
-
-      <!-- AMC CONTRACTS -->
-      <section class="page" id="page-amc">
-        <div class="page-heading"><div><h1>AMC Contracts</h1><p>Monitor annual maintenance contracts and expiry dates.</p></div></div>
-        <div class="toolbar"><input type="text" id="amcSearch" placeholder="🔍 Search contracts..." oninput="renderAMC()"><select id="amcFilter" onchange="renderAMC()"><option value="">All Statuses</option><option value="Active">Active</option><option value="Expiring Soon">Expiring Soon</option><option value="Expired">Expired</option><option value="No Contract">No Contract</option></select></div>
-        <div class="panel"><div class="table-wrapper"><table><thead><tr><th>Site</th><th>Client</th><th>Contract No.</th><th>Start Date</th><th>End Date</th><th>Value (AED)</th><th>Status</th><th>Actions</th></tr></thead><tbody id="amcTable"></tbody></table></div></div>
-      </section>
-
-      <!-- DCD CONTRACTS -->
-      <section class="page" id="page-dcd">
-        <div class="page-heading"><div><h1>DCD Contracts</h1><p>Dubai Civil Defence certification and contract tracking.</p></div></div>
-        <div class="toolbar"><input type="text" id="dcdSearch" placeholder="🔍 Search DCD contracts..." oninput="renderDCD()"></div>
-        <div class="panel"><div class="table-wrapper"><table><thead><tr><th>Site</th><th>Client</th><th>DCD Contract No.</th><th>Start Date</th><th>End Date</th><th>Actions</th></tr></thead><tbody id="dcdTable"></tbody></table></div></div>
-      </section>
-
-      <!-- TECHNICIANS -->
-      <section class="page" id="page-technicians">
-        <div class="page-heading"><div><h1>Technicians</h1><p>Manage your fire safety maintenance team.</p></div><button class="btn-primary" onclick="openTechnicianModal()">+ Add Technician</button></div>
-        <div class="toolbar"><input type="text" id="techSearch" placeholder="🔍 Search technicians..." oninput="renderTechnicians()"></div>
-        <div class="panel"><div class="table-wrapper"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Specialization</th><th>Status</th><th>Actions</th></tr></thead><tbody id="techniciansTable"></tbody></table></div></div>
-      </section>
-
-      <!-- NOTIFICATIONS -->
-      <section class="page" id="page-notifications">
-        <div class="page-heading"><div><h1>Notifications</h1><p>Contract expiry alerts and maintenance reminders.</p></div><button class="btn-secondary" onclick="markAllRead()">✓ Mark All Read</button></div>
-        <div class="panel"><div id="notificationsList" class="panel-body"><div class="empty-state">No notifications.</div></div></div>
-      </section>
-
-      <!-- REPORTS -->
-      <section class="page" id="page-reports">
-        <div class="page-heading"><div><h1>Reports</h1><p>Maintenance and contract overview.</p></div><button class="btn-primary" onclick="exportReport()">⬇ Export CSV</button></div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-icon blue">🏢</div><div class="stat-info"><span>Total Sites</span><h2 id="reportSites">0</h2></div></div>
-          <div class="stat-card"><div class="stat-icon green">📄</div><div class="stat-info"><span>Active AMC</span><h2 id="reportAMC">0</h2></div></div>
-          <div class="stat-card"><div class="stat-icon orange">⚠️</div><div class="stat-info"><span>Expiring Contracts</span><h2 id="reportExpiring">0</h2></div></div>
-          <div class="stat-card"><div class="stat-icon purple">💰</div><div class="stat-info"><span>Total AMC Value</span><h2 id="reportValue">AED 0</h2></div></div>
-        </div>
-        <div class="panel"><div class="panel-header"><div><h3>Contract Overview</h3><p>AMC and DCD contract status by site</p></div></div><div class="table-wrapper"><table><thead><tr><th>Site</th><th>Client</th><th>AMC Status</th><th>DCD Status</th><th>AMC Value (AED)</th></tr></thead><tbody id="reportTable"></tbody></table></div></div>
-      </section>
-
-      <!-- ADMINISTRATION -->
-      <section class="page" id="page-settings">
-        <div class="page-heading"><div><h1>Administration</h1><p>Configure your application preferences.</p></div></div>
-        <div class="panel settings-panel">
-          <div class="panel-header"><div><h3>Company Settings</h3><p>Company details displayed in reports.</p></div></div>
-          <div class="settings-form">
-            <div class="form-group"><label>Company Name</label><input id="settingCompany" type="text" placeholder="Your Company Name"></div>
-            <div class="form-group"><label>Currency</label><select id="settingCurrency"><option value="AED">AED – UAE Dirham</option><option value="USD">USD – US Dollar</option><option value="SAR">SAR – Saudi Riyal</option></select></div>
-            <div class="form-group"><label>Contract Expiry Alert (days)</label><input id="settingAlertDays" type="number" min="1" max="365" value="30"></div>
-            <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
-          </div>
-        </div>
-      </section>
-
-    </div>
+    <section class="page" id="page-dashboard">
+      <div class="page-header"><div><div class="page-title">Dashboard</div><div class="page-sub">FLS AMC and preventive maintenance overview</div></div><div class="actions"><button class="btn btn-primary" onclick="openSiteModal()">+ Add Site</button><button class="btn btn-secondary" onclick="openMaintenanceModal()">+ Schedule PPM</button></div></div>
+      <div class="stats" id="dashboardStats"></div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>Contract Alerts</h3><button class="btn btn-secondary" onclick="showPage('notifications')">View</button></div><div class="card-body" id="dashboardAlerts"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Recent Maintenance</h3><button class="btn btn-primary" onclick="openMaintenanceModal()">+ Add PPM</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Site</th><th>Type</th><th>Technician</th><th>Status</th></tr></thead><tbody id="recentMaintenanceTable"></tbody></table></div></div>
+      <div class="card"><div class="card-head"><h3>AMC Contract Summary</h3><button class="btn btn-secondary" onclick="showPage('contracts')">View Contracts</button></div><div class="card-body" id="contractSummary"></div></div>
+    </section>
+    <section class="page hidden" id="page-sites">
+      <div class="page-header"><div><div class="page-title">Maintenance Sites</div><div class="page-sub">Manage site details, AMC dates and DCD contract information</div></div><button class="btn btn-primary" onclick="openSiteModal()">+ Add Site</button></div>
+      <div class="filters"><input id="siteSearch" class="form-control search" placeholder="Search site, code, client or location" oninput="renderSites()"><select id="siteFilter" class="form-control" onchange="renderSites()"><option value="">All AMC statuses</option><option>Active</option><option>Expiring</option><option>Expired</option></select></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client / Location</th><th>AMC Period</th><th>Value (AED)</th><th>PPM Frequency</th><th>AMC Status</th><th>Actions</th></tr></thead><tbody id="sitesTable"></tbody></table></div></div>
+    </section>
+    <section class="page hidden" id="page-schedule">
+      <div class="page-header"><div><div class="page-title">Maintenance Schedule</div><div class="page-sub">Create, edit, complete or delete planned maintenance visits</div></div><button class="btn btn-primary" onclick="openMaintenanceModal()">+ Schedule PPM</button></div>
+      <div class="filters"><input id="ppmSearch" class="form-control search" placeholder="Search site or system" oninput="renderSchedule()"><select id="ppmStatusFilter" class="form-control" onchange="renderSchedule()"><option value="">All statuses</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select><select id="ppmMonthFilter" class="form-control" onchange="renderSchedule()"><option value="">All months</option></select></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Site</th><th>Type</th><th>System / Scope</th><th>Technician</th><th>Status</th><th>Actions</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></div>
+    </section>
+    <section class="page hidden" id="page-calendar">
+      <div class="page-header"><div><div class="page-title">PPM Calendar</div><div class="page-sub">Select any date to add or edit a maintenance entry</div></div><button class="btn btn-primary" onclick="openMaintenanceModal()">+ Add PPM</button></div>
+      <div class="card"><div class="card-body">
+        <div class="calendar-tools"><button class="btn btn-secondary" onclick="changeMonth(-1)">← Previous</button><strong id="calendarTitle"></strong><div class="actions"><button class="btn btn-secondary" onclick="goToday()">Today</button><button class="btn btn-secondary" onclick="changeMonth(1)">Next →</button></div></div>
+        <div class="calendar" id="calendarGrid"></div>
+        <p class="small" style="margin-top:12px">Click a date to schedule PPM. Click an event to edit its details.</p>
+      </div></div>
+    </section>
+    <section class="page hidden" id="page-contracts">
+      <div class="page-header"><div><div class="page-title">AMC Contracts</div><div class="page-sub">Annual maintenance contract register</div></div><button class="btn btn-primary" onclick="showPage('sites')">Manage Site Contracts</button></div>
+      <div class="stats" id="amcStats"></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client</th><th>Start</th><th>End</th><th>Contract Value (AED)</th><th>Status</th><th>Action</th></tr></thead><tbody id="contractsTable"></tbody></table></div></div>
+    </section>
+    <section class="page hidden" id="page-dcd">
+      <div class="page-header"><div><div class="page-title">DCD Contract Register</div><div class="page-sub">Dubai Civil Defence contract numbers and validity periods</div></div><button class="btn btn-primary" onclick="showPage('sites')">Edit Site / DCD Details</button></div>
+      <div class="filters"><input id="dcdSearch" class="form-control search" placeholder="Search DCD number, site or client" oninput="renderDCD()"></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client</th><th>DCD Contract No.</th><th>Valid From</th><th>Valid To</th><th>Action</th></tr></thead><tbody id="dcdTable"></tbody></table></div></div>
+    </section>
+    <section class="page hidden" id="page-technicians">
+      <div class="page-header"><div><div class="page-title">Technicians</div><div class="page-sub">Manage technician records and site assignments</div></div><button class="btn btn-primary" onclick="openTechnicianModal()">+ Add Technician</button></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Employee ID</th><th>Phone</th><th>Assigned Sites</th><th>Scheduled PPM</th><th>Actions</th></tr></thead><tbody id="techniciansTable"></tbody></table></div></div>
+    </section>
+    <section class="page hidden" id="page-notifications">
+      <div class="page-header"><div><div class="page-title">Notifications</div><div class="page-sub">AMC and PPM reminders generated from saved records</div></div><button class="btn btn-secondary" onclick="refreshAll()">Refresh</button></div>
+      <div id="notificationsList"></div>
+    </section>
+    <section class="page hidden" id="page-reports">
+      <div class="page-header"><div><div class="page-title">Reports</div><div class="page-sub">AMC coverage and preventive maintenance summary</div></div><div class="actions"><button class="btn btn-secondary" onclick="exportReportCSV()">Export CSV</button><button class="btn btn-primary" onclick="window.print()">Print Report</button></div></div>
+      <div class="stats" id="reportStats"></div>
+      <div class="card"><div class="card-head"><h3>AMC Value by Site</h3></div><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client</th><th>AMC Value (AED)</th><th>Contract End</th><th>Status</th></tr></thead><tbody id="reportSites"></tbody></table></div></div>
+    </section>
+    <section class="page hidden" id="page-settings">
+      <div class="page-header"><div><div class="page-title">Settings & Data</div><div class="page-sub">Export, import or clear this browser's FireCare data</div></div></div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>Data Backup</h3></div><div class="card-body">
+          <p class="muted" style="margin-bottom:14px">Export a backup before replacing browsers or clearing local data.</p>
+          <div class="actions"><button class="btn btn-primary" onclick="exportData()">Export Backup</button><button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Import Backup</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
+        </div></div>
+        <div class="card"><div class="card-head"><h3>Important Information</h3></div><div class="card-body">
+          <p style="margin-bottom:10px">Application: FireCare</p><p style="margin-bottom:10px">Purpose: FLS AMC and PPM management</p><p style="margin-bottom:10px">Storage: Local browser storage</p><p class="muted">This is not cloud-synced. Separate users or devices will not automatically share data.</p>
+        </div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Danger Zone</h3></div><div class="card-body"><button class="btn btn-danger" onclick="clearAllData()">Delete All Local FireCare Data</button></div></div>
+    </section>
   </main>
 </div>
-
 <!-- SITE MODAL -->
-<div class="modal-overlay" id="siteModal">
-  <div class="modal">
-    <div class="modal-header"><h2 id="siteModalTitle">Add New Site</h2><button class="modal-close" onclick="closeModal('siteModal')">×</button></div>
-    <div class="modal-body">
-      <input type="hidden" id="siteId">
-      <div class="form-row"><div class="form-group"><label>Site Name *</label><input id="siteName" required></div><div class="form-group"><label>Client Name</label><input id="siteClient"></div></div>
-      <div class="form-row"><div class="form-group"><label>Location</label><input id="siteLocation"></div><div class="form-group"><label>PPM Frequency</label><select id="siteFrequency"><option value="Quarterly">Quarterly</option><option value="Semi Annual">Semi Annual</option></select></div></div>
-      <div class="form-row"><div class="form-group"><label>AMC Contract No.</label><input id="siteAMCNo"></div><div class="form-group"><label>AMC Value (AED)</label><input id="siteAMCValue" type="number" min="0"></div></div>
-      <div class="form-row"><div class="form-group"><label>AMC Start Date</label><input id="siteAMCFrom" type="date"></div><div class="form-group"><label>AMC End Date</label><input id="siteAMCTo" type="date"></div></div>
-      <div class="form-row"><div class="form-group"><label>DCD Contract No.</label><input id="siteDCDNo"></div><div class="form-group"><label>DCD Start Date</label><input id="siteDCDFrom" type="date"></div></div>
-      <div class="form-row"><div class="form-group"><label>DCD End Date</label><input id="siteDCDTo" type="date"></div><div class="form-group"><label>Site Status</label><select id="siteStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div></div>
+<div class="modal-backdrop hidden" id="siteModal">
+<div class="modal">
+  <div class="modal-head"><h3 id="siteModalTitle">Add Site</h3><button class="close" onclick="closeModal('siteModal')">×</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="editSiteId">
+    <div class="form-grid">
+      <div class="form-group"><label>Site Name *</label><input id="siteName" class="form-control" required></div>
+      <div class="form-group"><label>Site Code</label><input id="siteCode" class="form-control" placeholder="FLS-001"></div>
+      <div class="form-group"><label>Client</label><input id="clientName" class="form-control"></div>
+      <div class="form-group"><label>Location</label><input id="siteLocation" class="form-control" placeholder="Dubai"></div>
+      <div class="form-group"><label>AMC Start *</label><input id="contractStart" type="date" class="form-control"></div>
+      <div class="form-group"><label>AMC End *</label><input id="contractEnd" type="date" class="form-control"></div>
+      <div class="form-group"><label>AMC Value (AED)</label><input id="contractValue" type="number" min="0" class="form-control"></div>
+      <div class="form-group"><label>Technician</label><select id="siteTechnician" class="form-control"></select></div>
+      <div class="form-group"><label>DCD Contract No.</label><input id="dcdContractNo" class="form-control"></div>
+      <div class="form-group"><label>DCD Valid From</label><input id="dcdContractFrom" type="date" class="form-control"></div>
+      <div class="form-group"><label>DCD Valid To</label><input id="dcdContractTo" type="date" class="form-control"></div>
+      <div class="form-group"><label>PPM Frequency</label><select id="ppmFrequency" class="form-control"><option>Quarterly</option><option>Semi Annual</option></select></div>
+      <div class="form-group full"><label>FLS Systems</label><input id="flsSystems" class="form-control" placeholder="Fire Alarm, Fire Fighting, Emergency Lighting, FM200..."></div>
+      <div class="form-group full"><label>Notes</label><textarea id="siteNotes" class="form-control" rows="3"></textarea></div>
     </div>
-    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('siteModal')">Cancel</button><button class="btn-primary" onclick="saveSite()">Save Site</button></div>
   </div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('siteModal')">Cancel</button><button class="btn btn-primary" onclick="saveSite()">Save Site</button></div>
+</div>
 </div>
 
-<!-- MAINTENANCE MODAL -->
-<div class="modal-overlay" id="maintenanceModal">
-  <div class="modal">
-    <div class="modal-header"><h2 id="maintenanceModalTitle">Schedule PPM</h2><button class="modal-close" onclick="closeModal('maintenanceModal')">×</button></div>
-    <div class="modal-body">
-      <input type="hidden" id="maintenanceId">
-      <div class="form-row"><div class="form-group"><label>Site *</label><select id="maintenanceSite" required></select></div><div class="form-group"><label>PPM Type</label><select id="maintenanceType"><option value="PPM 1">PPM 1</option><option value="PPM 2">PPM 2</option><option value="PPM 3">PPM 3</option><option value="PPM 4">PPM 4</option></select></div></div>
-      <div class="form-row"><div class="form-group"><label>PPM Date *</label><input id="maintenanceDate" type="date" required></div><div class="form-group"><label>Technician</label><select id="maintenanceTechnician"></select></div></div>
-      <div class="form-row"><div class="form-group"><label>System</label><select id="maintenanceSystem"><option>Fire Alarm</option><option>Fire Fighting</option><option>Fire Alarm & Fire Fighting</option><option>Emergency Lighting</option><option>All Fire Systems</option></select></div><div class="form-group"><label>Status</label><select id="maintenanceStatus"><option>Scheduled</option><option>Completed</option><option>Overdue</option></select></div></div>
-      <div class="form-group"><label>Notes</label><textarea id="maintenanceNotes" rows="3" placeholder="Enter maintenance details..."></textarea></div>
+<!-- PPM MODAL -->
+<div class="modal-backdrop hidden" id="maintenanceModal">
+<div class="modal">
+  <div class="modal-head"><h3 id="ppmModalTitle">Schedule PPM</h3><button class="close" onclick="closeModal('maintenanceModal')">×</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="editMaintenanceId">
+    <div class="form-grid">
+      <div class="form-group"><label>Site *</label><select id="maintenanceSite" class="form-control"></select></div>
+      <div class="form-group"><label>PPM Type</label><select id="maintenanceType" class="form-control"><option>PPM 1</option><option>PPM 2</option><option>PPM 3</option><option>PPM 4</option></select></div>
+      <div class="form-group"><label>Date *</label><input id="maintenanceDate" type="date" class="form-control"></div>
+      <div class="form-group"><label>Technician</label><select id="maintenanceTechnician" class="form-control"></select></div>
+      <div class="form-group full"><label>System / Scope</label><input id="maintenanceSystem" class="form-control" placeholder="Fire Alarm System"></div>
+      <div class="form-group"><label>Status</label><select id="maintenanceStatus" class="form-control"><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></div>
+      <div class="form-group"><label>Notes</label><input id="maintenanceNotes" class="form-control"></div>
     </div>
-    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('maintenanceModal')">Cancel</button><button class="btn-primary" onclick="saveMaintenance()">Save PPM</button></div>
   </div>
+  <div class="modal-foot"><button id="deletePpmBtn" class="btn btn-danger hidden" onclick="deleteMaintenance()">Delete</button><button class="btn btn-secondary" onclick="closeModal('maintenanceModal')">Cancel</button><button class="btn btn-primary" onclick="saveMaintenance()">Save PPM</button></div>
+</div>
 </div>
 
 <!-- TECHNICIAN MODAL -->
-<div class="modal-overlay" id="technicianModal">
-  <div class="modal">
-    <div class="modal-header"><h2 id="technicianModalTitle">Add Technician</h2><button class="modal-close" onclick="closeModal('technicianModal')">×</button></div>
-    <div class="modal-body">
-      <input type="hidden" id="technicianId">
-      <div class="form-row"><div class="form-group"><label>Name *</label><input id="technicianName" required></div><div class="form-group"><label>Phone</label><input id="technicianPhone"></div></div>
-      <div class="form-row"><div class="form-group"><label>Email</label><input id="technicianEmail" type="email"></div><div class="form-group"><label>Specialization</label><select id="technicianSpecialization"><option>Fire Alarm</option><option>Fire Fighting</option><option>Emergency Lighting</option><option>All Systems</option></select></div></div>
-      <div class="form-group"><label>Status</label><select id="technicianStatus"><option>Active</option><option>Inactive</option></select></div>
-    </div>
-    <div class="modal-footer"><button class="btn-secondary" onclick="closeModal('technicianModal')">Cancel</button><button class="btn-primary" onclick="saveTechnician()">Save Technician</button></div>
+<div class="modal-backdrop hidden" id="technicianModal">
+<div class="modal" style="max-width:500px">
+  <div class="modal-head"><h3 id="techModalTitle">Add Technician</h3><button class="close" onclick="closeModal('technicianModal')">×</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="editTechnicianId">
+    <div class="form-group"><label>Technician Name *</label><input id="technicianName" class="form-control"></div>
+    <div class="form-group"><label>Employee ID</label><input id="technicianEmployeeId" class="form-control"></div>
+    <div class="form-group"><label>Phone</label><input id="technicianPhone" class="form-control"></div>
   </div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('technicianModal')">Cancel</button><button class="btn btn-primary" onclick="saveTechnician()">Save Technician</button></div>
+</div>
 </div>
 <script>
 "use strict";
@@ -327,12 +291,12 @@ function persist() {
   }
 }
 
-function uid(p) {
-  return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function uid(prefix) {
+  return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
-function esc(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -341,8 +305,8 @@ function esc(v) {
   }[c]));
 }
 
-function money(v) {
-  return Number(v || 0).toLocaleString("en-AE", {
+function money(value) {
+  return Number(value || 0).toLocaleString("en-AE", {
     maximumFractionDigits: 2,
     minimumFractionDigits: 0
   });
@@ -355,45 +319,41 @@ function today() {
     String(d.getDate()).padStart(2, "0");
 }
 
-function dateText(v) {
-  if (!v) return "—";
-  const p = String(v).split("-");
-  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v;
+function dateText(value) {
+  if (!value) return "—";
+  const p = String(value).split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : value;
 }
 
-function daysUntil(v) {
-  if (!v) return Infinity;
-  const a = new Date(v + "T00:00:00");
+function daysUntil(value) {
+  if (!value) return Infinity;
+  const a = new Date(value + "T00:00:00");
   const b = new Date(today() + "T00:00:00");
   return Math.ceil((a - b) / 86400000);
 }
 
-function contractStatus(s) {
-  if (!s.contractEnd) return "Not Registered";
-  const n = daysUntil(s.contractEnd);
-  if (n < 0) return "Expired";
-  if (n <= 30) return "Expiring";
+function contractStatus(site) {
+  if (!site.contractEnd) return "Not Registered";
+  const days = daysUntil(site.contractEnd);
+  if (days < 0) return "Expired";
+  if (days <= 30) return "Expiring";
   return "Active";
 }
 
-function dcdStatus(s) {
-  if (!s.dcdContractNo || !s.dcdContractTo) return "Not Registered";
-  const n = daysUntil(s.dcdContractTo);
-  if (n < 0) return "Expired";
-  if (n <= 30) return "Expiring";
+function dcdStatus(site) {
+  if (!site.dcdContractNo || !site.dcdContractTo) return "Not Registered";
+  const days = daysUntil(site.dcdContractTo);
+  if (days < 0) return "Expired";
+  if (days <= 30) return "Expiring";
   return "Active";
 }
 
 function badge(status) {
-  const cls = (status === "Active" || status === "Completed")
-    ? "good"
-    : (status === "Expiring" || status === "Scheduled")
-    ? "warning"
-    : (status === "Expired" || status === "Cancelled")
-    ? "bad"
-    : status === "Not Registered"
-    ? "purple"
-    : "info";
+  const cls =
+    (status === "Active" || status === "Completed") ? "good" :
+    (status === "Expiring" || status === "Scheduled") ? "warning" :
+    (status === "Expired" || status === "Cancelled") ? "bad" :
+    status === "Not Registered" ? "purple" : "info";
 
   return `<span class="badge ${cls}">${esc(status)}</span>`;
 }
@@ -419,9 +379,7 @@ function toggleSidebar() {
 }
 
 function login() {
-  currentUser.name =
-    document.getElementById("loginName").value.trim() || "Staff User";
-
+  currentUser.name = document.getElementById("loginName").value.trim() || "Staff User";
   currentUser.role = document.getElementById("loginRole").value;
 
   document.getElementById("currentUserLabel").textContent =
@@ -439,12 +397,12 @@ function logout() {
 }
 
 function showPage(name) {
-  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".page").forEach(page => page.classList.add("hidden"));
 
   document.getElementById("page-" + name)?.classList.remove("hidden");
 
-  document.querySelectorAll(".nav-item").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === name);
+  document.querySelectorAll(".nav-item").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === name);
   });
 
   const titles = {
@@ -467,16 +425,16 @@ function showPage(name) {
 }
 
 function fillSelect(id, items, selected, firstLabel) {
-  const el = document.getElementById(id);
-  if (!el) return;
+  const element = document.getElementById(id);
+  if (!element) return;
 
-  el.innerHTML =
+  element.innerHTML =
     `<option value="">${esc(firstLabel || "Select")}</option>` +
-    items.map(x =>
-      `<option value="${esc(x.id)}">${esc(x.name)}</option>`
+    items.map(item =>
+      `<option value="${esc(item.id)}">${esc(item.name)}</option>`
     ).join("");
 
-  el.value = selected || "";
+  element.value = selected || "";
 }
 
 function refreshAll() {
@@ -501,13 +459,13 @@ function refreshAll() {
 }
 
 /* DASHBOARD */
+
 function renderDashboard() {
   const activeSites = sites.filter(s => contractStatus(s) === "Active");
   const expiring = sites.filter(s => contractStatus(s) === "Expiring").length;
 
   const activeValue = activeSites.reduce(
-    (sum, s) => sum + Number(s.contractValue || 0),
-    0
+    (sum, site) => sum + Number(site.contractValue || 0), 0
   );
 
   const stats = [
@@ -517,39 +475,32 @@ function renderDashboard() {
     ["Total AMC Value", money(activeValue) + " AED", "Active AMC contracts only"]
   ];
 
-  document.getElementById("dashboardStats").innerHTML =
-    stats.map(x => `
-      <div class="stat">
-        <div class="stat-label">${x[0]}</div>
-        <div class="stat-value" style="${x[0] === "Total AMC Value" ? "font-size:22px" : ""}">
-          ${x[1]}
-        </div>
-        <div class="stat-note">${x[2]}</div>
-      </div>
-    `).join("");
-
-  /* Upcoming PPM dashboard section removed */
+  document.getElementById("dashboardStats").innerHTML = stats.map(item =>
+    `<div class="stat">
+      <div class="stat-label">${item[0]}</div>
+      <div class="stat-value" style="${item[0] === "Total AMC Value" ? "font-size:22px" : ""}">${item[1]}</div>
+      <div class="stat-note">${item[2]}</div>
+    </div>`
+  ).join("");
 
   const recent = maintenance.slice()
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .slice(0, 7);
 
   document.getElementById("recentMaintenanceTable").innerHTML =
-    recent.length
-      ? recent.map(m => `
-          <tr>
-            <td>${dateText(m.date)}</td>
-            <td>${esc(siteName(m.siteId))}</td>
-            <td>${esc(m.type || "PPM")}</td>
-            <td>${esc(techName(m.technicianId))}</td>
-            <td>${badge(m.status)}</td>
-          </tr>
-        `).join("")
-      : `<tr><td colspan="5" class="empty">No maintenance records yet.</td></tr>`;
+    recent.length ? recent.map(m =>
+      `<tr>
+        <td>${dateText(m.date)}</td>
+        <td>${esc(siteName(m.siteId))}</td>
+        <td>${esc(m.type || "PPM")}</td>
+        <td>${esc(techName(m.technicianId))}</td>
+        <td>${badge(m.status)}</td>
+      </tr>`
+    ).join("") :
+    `<tr><td colspan="5" class="empty">No maintenance records yet.</td></tr>`;
 
   const expAMC = sites.filter(s =>
-    contractStatus(s) === "Expiring" ||
-    contractStatus(s) === "Expired"
+    contractStatus(s) === "Expiring" || contractStatus(s) === "Expired"
   );
 
   const expDCD = sites.filter(s =>
@@ -580,15 +531,14 @@ function renderDashboard() {
   ].slice(0, 6);
 
   document.getElementById("dashboardAlerts").innerHTML =
-    alerts.length
-      ? alerts.map(a => `
-          <div class="notice">
-            <strong>${esc(a.name)} — ${esc(a.type)}</strong>
-            ${badge(a.status)}
-            <p>Due / expiry: ${dateText(a.date)}</p>
-          </div>
-        `).join("")
-      : `<div class="empty">No contract alerts.</div>`;
+    alerts.length ? alerts.map(a =>
+      `<div class="notice">
+        <strong>${esc(a.name)} — ${esc(a.type)}</strong>
+        ${badge(a.status)}
+        <p>Due / expiry: ${dateText(a.date)}</p>
+      </div>`
+    ).join("") :
+    `<div class="empty">No contract alerts.</div>`;
 
   const expired = sites.filter(s => contractStatus(s) === "Expired").length;
 
@@ -597,45 +547,44 @@ function renderDashboard() {
     ["Expiring within 30 days", expiring],
     ["Expired AMC", expired],
     ["Active AMC Value", money(activeValue) + " AED"]
-  ].map(x => `
-      <div class="report-line">
-        <span>${x[0]}</span>
-        <strong>${x[1]}</strong>
-      </div>
-  `).join("");
+  ].map(item =>
+    `<div class="report-line">
+      <span>${item[0]}</span>
+      <strong>${item[1]}</strong>
+    </div>`
+  ).join("");
 }
 
 /* SITES */
+
 function openSiteModal(id) {
-  document.getElementById("siteModalTitle").textContent =
-    id ? "Edit Site" : "Add Site";
+  document.getElementById("siteModalTitle").textContent = id ? "Edit Site" : "Add Site";
 
-  const s = sites.find(x => x.id === id) || {};
-
-  document.getElementById("editSiteId").value = s.id || "";
+  const site = sites.find(s => s.id === id) || {};
+  document.getElementById("editSiteId").value = site.id || "";
 
   const fields = {
-    siteName: s.name,
-    siteCode: s.code,
-    clientName: s.client,
-    siteLocation: s.location,
-    contractStart: s.contractStart,
-    contractEnd: s.contractEnd,
-    contractValue: s.contractValue,
-    dcdContractNo: s.dcdContractNo,
-    dcdContractFrom: s.dcdContractFrom,
-    dcdContractTo: s.dcdContractTo,
-    ppmFrequency: s.ppmFrequency,
-    flsSystems: s.systems,
-    siteNotes: s.notes
+    siteName: site.name,
+    siteCode: site.code,
+    clientName: site.client,
+    siteLocation: site.location,
+    contractStart: site.contractStart,
+    contractEnd: site.contractEnd,
+    contractValue: site.contractValue,
+    dcdContractNo: site.dcdContractNo,
+    dcdContractFrom: site.dcdContractFrom,
+    dcdContractTo: site.dcdContractTo,
+    ppmFrequency: site.ppmFrequency,
+    flsSystems: site.systems,
+    siteNotes: site.notes
   };
 
-  Object.entries(fields).forEach(([k, v]) => {
-    const e = document.getElementById(k);
-    if (e) e.value = v ?? "";
+  Object.entries(fields).forEach(([key, value]) => {
+    const element = document.getElementById(key);
+    if (element) element.value = value ?? "";
   });
 
-  fillSelect("siteTechnician", technicians, s.technicianId || "", "Unassigned");
+  fillSelect("siteTechnician", technicians, site.technicianId || "", "Unassigned");
   openModal("siteModal");
 }
 
@@ -654,17 +603,17 @@ function saveSite() {
     return;
   }
 
-  const df = document.getElementById("dcdContractFrom").value;
-  const dt = document.getElementById("dcdContractTo").value;
+  const dcdFrom = document.getElementById("dcdContractFrom").value;
+  const dcdTo = document.getElementById("dcdContractTo").value;
 
-  if (df && dt && dt < df) {
+  if (dcdFrom && dcdTo && dcdTo < dcdFrom) {
     alert("DCD Contract To cannot be before From.");
     return;
   }
 
   const id = document.getElementById("editSiteId").value;
 
-  const s = {
+  const site = {
     id: id || uid("SITE"),
     name,
     code: document.getElementById("siteCode").value.trim() ||
@@ -673,23 +622,20 @@ function saveSite() {
     location: document.getElementById("siteLocation").value.trim(),
     contractStart: start,
     contractEnd: end,
-    contractValue: Math.max(
-      0,
-      Number(document.getElementById("contractValue").value || 0)
-    ),
+    contractValue: Math.max(0, Number(document.getElementById("contractValue").value || 0)),
     technicianId: document.getElementById("siteTechnician").value,
     ppmFrequency: document.getElementById("ppmFrequency").value,
     systems: document.getElementById("flsSystems").value.trim(),
     notes: document.getElementById("siteNotes").value.trim(),
     dcdContractNo: document.getElementById("dcdContractNo").value.trim(),
-    dcdContractFrom: df,
-    dcdContractTo: dt
+    dcdContractFrom: dcdFrom,
+    dcdContractTo: dcdTo
   };
 
-  const i = sites.findIndex(x => x.id === id);
+  const index = sites.findIndex(s => s.id === id);
 
-  if (i >= 0) sites[i] = s;
-  else sites.push(s);
+  if (index >= 0) sites[index] = site;
+  else sites.push(site);
 
   persist();
   closeModal("siteModal");
@@ -707,38 +653,36 @@ function deleteSite(id) {
 }
 
 function renderSites() {
-  const q = (document.getElementById("siteSearch")?.value || "").toLowerCase();
-  const f = document.getElementById("siteFilter")?.value || "";
+  const query = (document.getElementById("siteSearch")?.value || "").toLowerCase();
+  const filter = document.getElementById("siteFilter")?.value || "";
 
   const list = sites.filter(s =>
-    (!q || [s.name, s.code, s.client, s.location].join(" ").toLowerCase().includes(q)) &&
-    (!f || contractStatus(s) === f)
+    (!query || [s.name, s.code, s.client, s.location].join(" ").toLowerCase().includes(query)) &&
+    (!filter || contractStatus(s) === filter)
   );
 
-  const el = document.getElementById("sitesTable");
-  if (!el) return;
+  const element = document.getElementById("sitesTable");
+  if (!element) return;
 
-  el.innerHTML = list.length
-    ? list.map(s => `
-        <tr>
-          <td><strong>${esc(s.name)}</strong><div class="small">${esc(s.code)}</div></td>
-          <td>${esc(s.client || "—")}<div class="small">${esc(s.location || "")}</div></td>
-          <td>${dateText(s.contractStart)}<div class="small">to ${dateText(s.contractEnd)}</div></td>
-          <td>${money(s.contractValue)}</td>
-          <td>${esc(s.ppmFrequency || "—")}</td>
-          <td>${badge(contractStatus(s))}</td>
-          <td>
-            <div class="row-actions">
-              <button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button>
-              <button class="btn-mini" onclick="deleteSite('${s.id}')">Delete</button>
-            </div>
-          </td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="7" class="empty">No sites added yet.</td></tr>`;
+  element.innerHTML = list.length ? list.map(s =>
+    `<tr>
+      <td><strong>${esc(s.name)}</strong><div class="small">${esc(s.code)}</div></td>
+      <td>${esc(s.client || "—")}<div class="small">${esc(s.location || "")}</div></td>
+      <td>${dateText(s.contractStart)}<div class="small">to ${dateText(s.contractEnd)}</div></td>
+      <td>${money(s.contractValue)}</td>
+      <td>${esc(s.ppmFrequency || "—")}</td>
+      <td>${badge(contractStatus(s))}</td>
+      <td><div class="row-actions">
+        <button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button>
+        <button class="btn-mini" onclick="deleteSite('${s.id}')">Delete</button>
+      </div></td>
+    </tr>`
+  ).join("") :
+  `<tr><td colspan="7" class="empty">No sites added yet.</td></tr>`;
 }
 
-/* MAINTENANCE / PPM SCHEDULING */
+/* MAINTENANCE / PPM */
+
 function openMaintenanceModal(id, date) {
   if (!sites.length) {
     alert("Add a site first.");
@@ -748,16 +692,10 @@ function openMaintenanceModal(id, date) {
   const m = maintenance.find(x => x.id === id) || {};
 
   document.getElementById("editMaintenanceId").value = m.id || "";
-  document.getElementById("ppmModalTitle").textContent =
-    id ? "Edit PPM" : "Schedule PPM";
-
-  document.getElementById("maintenanceDate").value =
-    m.date || date || today();
-
+  document.getElementById("ppmModalTitle").textContent = id ? "Edit PPM" : "Schedule PPM";
+  document.getElementById("maintenanceDate").value = m.date || date || today();
   document.getElementById("maintenanceType").value = m.type || "PPM 1";
-  document.getElementById("maintenanceSystem").value =
-    m.system || "Fire Alarm System";
-
+  document.getElementById("maintenanceSystem").value = m.system || "Fire Alarm System";
   document.getElementById("maintenanceNotes").value = m.notes || "";
   document.getElementById("maintenanceStatus").value = m.status || "Scheduled";
 
@@ -791,9 +729,9 @@ function saveMaintenance() {
     status: document.getElementById("maintenanceStatus").value
   };
 
-  const i = maintenance.findIndex(x => x.id === id);
+  const index = maintenance.findIndex(x => x.id === id);
 
-  if (i >= 0) maintenance[i] = m;
+  if (index >= 0) maintenance[index] = m;
   else maintenance.push(m);
 
   persist();
@@ -814,51 +752,47 @@ function deleteMaintenance() {
 }
 
 function renderSchedule() {
-  const q = (document.getElementById("ppmSearch")?.value || "").toLowerCase();
-  const f = document.getElementById("ppmStatusFilter")?.value || "";
-  const mf = document.getElementById("ppmMonthFilter");
-  const old = mf?.value || "";
+  const query = (document.getElementById("ppmSearch")?.value || "").toLowerCase();
+  const filter = document.getElementById("ppmStatusFilter")?.value || "";
+  const monthFilter = document.getElementById("ppmMonthFilter");
+  const oldMonth = monthFilter?.value || "";
 
-  if (mf) {
-    const months = [
-      ...new Set(maintenance.map(m => m.date?.slice(0, 7)).filter(Boolean))
-    ].sort();
+  if (monthFilter) {
+    const months = [...new Set(
+      maintenance.map(m => m.date?.slice(0, 7)).filter(Boolean)
+    )].sort();
 
-    mf.innerHTML = '<option value="">All months</option>' +
-      months.map(x => `<option value="${x}">${x}</option>`).join("");
+    monthFilter.innerHTML =
+      '<option value="">All months</option>' +
+      months.map(m => `<option value="${m}">${m}</option>`).join("");
 
-    mf.value = old;
+    monthFilter.value = oldMonth;
   }
 
   const list = maintenance.filter(m =>
-    (!q || (siteName(m.siteId) + " " + (m.system || "")).toLowerCase().includes(q)) &&
-    (!f || m.status === f) &&
-    (!mf?.value || m.date?.startsWith(mf.value))
+    (!query || (siteName(m.siteId) + " " + (m.system || "")).toLowerCase().includes(query)) &&
+    (!filter || m.status === filter) &&
+    (!monthFilter?.value || m.date?.startsWith(monthFilter.value))
   ).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
 
-  const el = document.getElementById("scheduleTable");
-  if (!el) return;
+  const element = document.getElementById("scheduleTable");
+  if (!element) return;
 
-  el.innerHTML = list.length
-    ? list.map(m => `
-        <tr>
-          <td>${dateText(m.date)}</td>
-          <td>${esc(siteName(m.siteId))}</td>
-          <td>${esc(m.type || "—")}</td>
-          <td>${esc(m.system || "—")}</td>
-          <td>${esc(techName(m.technicianId))}</td>
-          <td>${badge(m.status)}</td>
-          <td>
-            <div class="row-actions">
-              <button class="btn-mini" onclick="openMaintenanceModal('${m.id}')">Edit</button>
-              ${m.status === "Scheduled"
-                ? `<button class="btn-mini" onclick="completePpm('${m.id}')">Complete</button>`
-                : ""}
-            </div>
-          </td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="7" class="empty">No PPM entries match.</td></tr>`;
+  element.innerHTML = list.length ? list.map(m =>
+    `<tr>
+      <td>${dateText(m.date)}</td>
+      <td>${esc(siteName(m.siteId))}</td>
+      <td>${esc(m.type || "—")}</td>
+      <td>${esc(m.system || "—")}</td>
+      <td>${esc(techName(m.technicianId))}</td>
+      <td>${badge(m.status)}</td>
+      <td><div class="row-actions">
+        <button class="btn-mini" onclick="openMaintenanceModal('${m.id}')">Edit</button>
+        ${m.status === "Scheduled" ? `<button class="btn-mini" onclick="completePpm('${m.id}')">Complete</button>` : ""}
+      </div></td>
+    </tr>`
+  ).join("") :
+  `<tr><td colspan="7" class="empty">No PPM entries match.</td></tr>`;
 }
 
 function completePpm(id) {
@@ -872,29 +806,29 @@ function completePpm(id) {
 }
 
 /* PPM CALENDAR */
+
 function renderCalendar() {
   const title = document.getElementById("calendarTitle");
   const grid = document.getElementById("calendarGrid");
 
   if (!title || !grid) return;
 
-  const y = currentCalendarDate.getFullYear();
-  const mo = currentCalendarDate.getMonth();
+  const year = currentCalendarDate.getFullYear();
+  const month = currentCalendarDate.getMonth();
 
   title.textContent = currentCalendarDate.toLocaleDateString("en-GB", {
     month: "long",
     year: "numeric"
   });
 
-  const heads = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-    .map(d => `<div class="cal-head">${d}</div>`)
-    .join("");
+  const headings = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    .map(day => `<div class="cal-head">${day}</div>`).join("");
 
-  const first = new Date(y, mo, 1);
+  const first = new Date(year, month, 1);
   const offset = (first.getDay() + 6) % 7;
-  const start = new Date(y, mo, 1 - offset);
+  const start = new Date(year, month, 1 - offset);
 
-  let out = heads;
+  let output = headings;
 
   for (let i = 0; i < 42; i++) {
     const d = new Date(start);
@@ -906,31 +840,24 @@ function renderCalendar() {
 
     const events = maintenance.filter(m => m.date === key);
 
-    out += `
-      <div class="cal-day ${d.getMonth() !== mo ? "outside" : ""}"
-        onclick="openMaintenanceModal('', '${key}')">
+    output += `
+      <div class="cal-day ${d.getMonth() !== month ? "outside" : ""}"
+           onclick="openMaintenanceModal('', '${key}')">
         <div class="cal-number">${d.getDate()}</div>
-
-        ${events.slice(0, 3).map(m => `
-          <div class="cal-event ${m.status === "Completed" ? "completed" : ""}"
-            onclick="event.stopPropagation();openMaintenanceModal('${m.id}')"
-            title="${esc(m.system)}">
-            ${esc(siteName(m.siteId))}
-          </div>
-        `).join("")}
-
-        ${events.length > 3
-          ? `<div class="small">+${events.length - 3} more</div>`
-          : ""}
-      </div>
-    `;
+        ${events.slice(0, 3).map(m =>
+          `<div class="cal-event ${m.status === "Completed" ? "completed" : ""}"
+                onclick="event.stopPropagation();openMaintenanceModal('${m.id}')"
+                title="${esc(m.system)}">${esc(siteName(m.siteId))}</div>`
+        ).join("")}
+        ${events.length > 3 ? `<div class="small">+${events.length - 3} more</div>` : ""}
+      </div>`;
   }
 
-  grid.innerHTML = out;
+  grid.innerHTML = output;
 }
 
-function changeMonth(n) {
-  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + n);
+function changeMonth(amount) {
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + amount);
   renderCalendar();
 }
 
@@ -940,6 +867,7 @@ function goToday() {
 }
 
 /* AMC CONTRACTS */
+
 function renderContracts() {
   const list = sites.slice().sort((a, b) =>
     (a.contractEnd || "").localeCompare(b.contractEnd || "")
@@ -948,8 +876,7 @@ function renderContracts() {
   const active = list.filter(s => contractStatus(s) === "Active");
 
   const value = active.reduce(
-    (n, s) => n + Number(s.contractValue || 0),
-    0
+    (sum, s) => sum + Number(s.contractValue || 0), 0
   );
 
   document.getElementById("amcStats").innerHTML = [
@@ -957,51 +884,53 @@ function renderContracts() {
     ["Expiring", list.filter(s => contractStatus(s) === "Expiring").length],
     ["Expired", list.filter(s => contractStatus(s) === "Expired").length],
     ["Total Active AMC Value", money(value) + " AED"]
-  ].map(x => `
-      <div class="stat">
-        <div class="stat-label">${x[0]}</div>
-        <div class="stat-value" style="font-size:23px">${x[1]}</div>
-      </div>
-  `).join("");
+  ].map(item =>
+    `<div class="stat">
+      <div class="stat-label">${item[0]}</div>
+      <div class="stat-value" style="font-size:23px">${item[1]}</div>
+    </div>`
+  ).join("");
 
-  document.getElementById("contractsTable").innerHTML = list.length
-    ? list.map(s => `
-        <tr>
-          <td>${esc(s.name)}</td>
-          <td>${esc(s.client || "—")}</td>
-          <td>${dateText(s.contractStart)}</td>
-          <td>${dateText(s.contractEnd)}</td>
-          <td>${money(s.contractValue)}</td>
-          <td>${badge(contractStatus(s))}</td>
-          <td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="7" class="empty">No contracts registered.</td></tr>`;
+  document.getElementById("contractsTable").innerHTML = list.length ?
+    list.map(s =>
+      `<tr>
+        <td>${esc(s.name)}</td>
+        <td>${esc(s.client || "—")}</td>
+        <td>${dateText(s.contractStart)}</td>
+        <td>${dateText(s.contractEnd)}</td>
+        <td>${money(s.contractValue)}</td>
+        <td>${badge(contractStatus(s))}</td>
+        <td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td>
+      </tr>`
+    ).join("") :
+    `<tr><td colspan="7" class="empty">No contracts registered.</td></tr>`;
 }
 
-/* DCD CONTRACTS — Status column and status filter removed */
+/* DCD CONTRACTS */
+
 function renderDCD() {
-  const q = (document.getElementById("dcdSearch")?.value || "").toLowerCase();
+  const query = (document.getElementById("dcdSearch")?.value || "").toLowerCase();
 
   const list = sites.filter(s =>
-    !q || [s.name, s.client, s.dcdContractNo].join(" ").toLowerCase().includes(q)
+    !query || [s.name, s.client, s.dcdContractNo].join(" ").toLowerCase().includes(query)
   );
 
-  document.getElementById("dcdTable").innerHTML = list.length
-    ? list.map(s => `
-        <tr>
-          <td>${esc(s.name)}</td>
-          <td>${esc(s.client || "—")}</td>
-          <td>${esc(s.dcdContractNo || "—")}</td>
-          <td>${dateText(s.dcdContractFrom)}</td>
-          <td>${dateText(s.dcdContractTo)}</td>
-          <td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="6" class="empty">No DCD contract records match.</td></tr>`;
+  document.getElementById("dcdTable").innerHTML = list.length ?
+    list.map(s =>
+      `<tr>
+        <td>${esc(s.name)}</td>
+        <td>${esc(s.client || "—")}</td>
+        <td>${esc(s.dcdContractNo || "—")}</td>
+        <td>${dateText(s.dcdContractFrom)}</td>
+        <td>${dateText(s.dcdContractTo)}</td>
+        <td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td>
+      </tr>`
+    ).join("") :
+    `<tr><td colspan="6" class="empty">No DCD contract records match.</td></tr>`;
 }
 
 /* TECHNICIANS */
+
 function openTechnicianModal(id) {
   const t = technicians.find(x => x.id === id) || {};
 
@@ -1009,9 +938,7 @@ function openTechnicianModal(id) {
   document.getElementById("technicianName").value = t.name || "";
   document.getElementById("technicianEmployeeId").value = t.employeeId || "";
   document.getElementById("technicianPhone").value = t.phone || "";
-
-  document.getElementById("techModalTitle").textContent =
-    id ? "Edit Technician" : "Add Technician";
+  document.getElementById("techModalTitle").textContent = id ? "Edit Technician" : "Add Technician";
 
   openModal("technicianModal");
 }
@@ -1026,17 +953,17 @@ function saveTechnician() {
 
   const id = document.getElementById("editTechnicianId").value;
 
-  const t = {
+  const technician = {
     id: id || uid("TECH"),
     name,
     employeeId: document.getElementById("technicianEmployeeId").value.trim(),
     phone: document.getElementById("technicianPhone").value.trim()
   };
 
-  const i = technicians.findIndex(x => x.id === id);
+  const index = technicians.findIndex(t => t.id === id);
 
-  if (i >= 0) technicians[i] = t;
-  else technicians.push(t);
+  if (index >= 0) technicians[index] = technician;
+  else technicians.push(technician);
 
   persist();
   closeModal("technicianModal");
@@ -1061,115 +988,107 @@ function deleteTechnician(id) {
 }
 
 function renderTechnicians() {
-  const el = document.getElementById("techniciansTable");
-  if (!el) return;
+  const element = document.getElementById("techniciansTable");
+  if (!element) return;
 
-  el.innerHTML = technicians.length
-    ? technicians.map(t => {
-        const assigned = sites.filter(s => s.technicianId === t.id).length;
-        const ppm = maintenance.filter(m =>
-          m.technicianId === t.id && m.status === "Scheduled"
-        ).length;
+  element.innerHTML = technicians.length ? technicians.map(t => {
+    const assigned = sites.filter(s => s.technicianId === t.id).length;
+    const ppm = maintenance.filter(m =>
+      m.technicianId === t.id && m.status === "Scheduled"
+    ).length;
 
-        return `
-          <tr>
-            <td><strong>${esc(t.name)}</strong></td>
-            <td>${esc(t.employeeId || "—")}</td>
-            <td>${esc(t.phone || "—")}</td>
-            <td>${assigned}</td>
-            <td>${ppm}</td>
-            <td>
-              <div class="row-actions">
-                <button class="btn-mini" onclick="openTechnicianModal('${t.id}')">Edit</button>
-                <button class="btn-mini" onclick="deleteTechnician('${t.id}')">Delete</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("")
-    : `<tr><td colspan="6" class="empty">No technicians added.</td></tr>`;
+    return `<tr>
+      <td><strong>${esc(t.name)}</strong></td>
+      <td>${esc(t.employeeId || "—")}</td>
+      <td>${esc(t.phone || "—")}</td>
+      <td>${assigned}</td>
+      <td>${ppm}</td>
+      <td><div class="row-actions">
+        <button class="btn-mini" onclick="openTechnicianModal('${t.id}')">Edit</button>
+        <button class="btn-mini" onclick="deleteTechnician('${t.id}')">Delete</button>
+      </div></td>
+    </tr>`;
+  }).join("") :
+  `<tr><td colspan="6" class="empty">No technicians added.</td></tr>`;
 }
 
 /* NOTIFICATIONS */
+
 function renderNotifications() {
   const items = [];
 
   sites.forEach(s => {
-    const st = contractStatus(s);
+    const amc = contractStatus(s);
 
-    if (st !== "Active") {
+    if (amc === "Expiring" || amc === "Expired") {
       items.push({
-        title: s.name + " — AMC " + st,
+        title: s.name + " — AMC " + amc,
         detail: "Contract end: " + dateText(s.contractEnd),
-        status: st
+        status: amc
       });
     }
 
-    const ds = dcdStatus(s);
+    const dcd = dcdStatus(s);
 
-    if (ds === "Expiring" || ds === "Expired") {
+    if (dcd === "Expiring" || dcd === "Expired") {
       items.push({
-        title: s.name + " — DCD " + ds,
+        title: s.name + " — DCD " + dcd,
         detail: "DCD contract end: " + dateText(s.dcdContractTo),
-        status: ds
+        status: dcd
       });
     }
   });
 
   maintenance
     .filter(m => m.status === "Scheduled" && m.date < today())
-    .forEach(m => {
-      items.push({
-        title: siteName(m.siteId) + " — PPM overdue",
-        detail: "Scheduled date: " + dateText(m.date),
-        status: "Expired"
-      });
-    });
+    .forEach(m => items.push({
+      title: siteName(m.siteId) + " — PPM overdue",
+      detail: "Scheduled date: " + dateText(m.date),
+      status: "Expired"
+    }));
 
-  document.getElementById("notificationsList").innerHTML =
-    items.length
-      ? items.map(x => `
-          <div class="notice">
-            <strong>${esc(x.title)}</strong>
-            ${badge(x.status)}
-            <p>${esc(x.detail)}</p>
-          </div>
-        `).join("")
-      : `<div class="card"><div class="empty">No current alerts.</div></div>`;
+  document.getElementById("notificationsList").innerHTML = items.length ?
+    items.map(item =>
+      `<div class="notice">
+        <strong>${esc(item.title)}</strong> ${badge(item.status)}
+        <p>${esc(item.detail)}</p>
+      </div>`
+    ).join("") :
+    `<div class="card"><div class="empty">No current alerts.</div></div>`;
 }
 
-/* REPORTS — Completed PPM and Scheduled PPM metrics removed */
+/* REPORTS */
+
 function renderReports() {
   const value = sites
     .filter(s => contractStatus(s) === "Active")
-    .reduce((n, s) => n + Number(s.contractValue || 0), 0);
+    .reduce((sum, s) => sum + Number(s.contractValue || 0), 0);
 
   document.getElementById("reportStats").innerHTML = [
     ["Total Sites", sites.length],
     ["Active AMC Value", money(value) + " AED"]
-  ].map(x => `
-      <div class="stat">
-        <div class="stat-label">${x[0]}</div>
-        <div class="stat-value" style="font-size:22px">${x[1]}</div>
-      </div>
-  `).join("");
+  ].map(item =>
+    `<div class="stat">
+      <div class="stat-label">${item[0]}</div>
+      <div class="stat-value" style="font-size:22px">${item[1]}</div>
+    </div>`
+  ).join("");
 
-  /* PPM Summary by Status removed */
-
-  document.getElementById("reportSites").innerHTML = sites.length
-    ? sites.map(s => `
-        <tr>
-          <td>${esc(s.name)}</td>
-          <td>${esc(s.client || "—")}</td>
-          <td>${money(s.contractValue)}</td>
-          <td>${dateText(s.contractEnd)}</td>
-          <td>${badge(contractStatus(s))}</td>
-        </tr>
-      `).join("")
-    : `<tr><td colspan="5" class="empty">No sites registered.</td></tr>`;
+  document.getElementById("reportSites").innerHTML = sites.length ?
+    sites.map(s =>
+      `<tr>
+        <td>${esc(s.name)}</td>
+        <td>${esc(s.client || "—")}</td>
+        <td>${money(s.contractValue)}</td>
+        <td>${dateText(s.contractEnd)}</td>
+        <td>${badge(contractStatus(s))}</td>
+      </tr>`
+    ).join("") :
+    `<tr><td colspan="5" class="empty">No sites registered.</td></tr>`;
 }
 
-/* DATA EXPORT / IMPORT */
+/* BACKUP AND RESTORE */
+
 function downloadFile(name, content, type) {
   const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
@@ -1207,29 +1126,29 @@ function importData(event) {
 
   reader.onload = () => {
     try {
-      const d = JSON.parse(reader.result);
+      const data = JSON.parse(reader.result);
 
       if (
-        !Array.isArray(d.sites) ||
-        !Array.isArray(d.maintenance) ||
-        !Array.isArray(d.technicians)
+        !Array.isArray(data.sites) ||
+        !Array.isArray(data.maintenance) ||
+        !Array.isArray(data.technicians)
       ) {
-        throw Error("Invalid backup");
+        throw new Error("Invalid backup");
       }
 
       if (!confirm("Importing will replace current local FireCare data. Continue?")) {
         return;
       }
 
-      sites = d.sites;
-      maintenance = d.maintenance;
-      technicians = d.technicians;
-      notifications = d.notifications || [];
+      sites = data.sites;
+      maintenance = data.maintenance;
+      technicians = data.technicians;
+      notifications = data.notifications || [];
 
       persist();
       refreshAll();
 
-      alert("Backup imported.");
+      alert("Backup imported successfully.");
     } catch (e) {
       alert("Could not import this backup. Please select a valid FireCare JSON backup.");
     } finally {
@@ -1267,8 +1186,8 @@ function exportReportCSV() {
     s.ppmFrequency
   ]));
 
-  const csv = rows.map(r =>
-    r.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",")
+  const csv = rows.map(row =>
+    row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")
   ).join("\r\n");
 
   downloadFile(
@@ -1283,7 +1202,7 @@ function clearAllData() {
     return;
   }
 
-  Object.values(KEYS).forEach(k => localStorage.removeItem(k));
+  Object.values(KEYS).forEach(key => localStorage.removeItem(key));
 
   sites = [];
   maintenance = [];
