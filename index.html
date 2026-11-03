@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<title>FireCare | FLS AMC Management</title>
+<title>TRIKON | FLS AMC Management</title>
 <style>
 :root{--navy:#07111f;--blue:#1976d2;--bg:#f4f7fb;--white:#fff;--text:#172033;--muted:#718096;--border:#e4e9f0;--green:#16a34a;--orange:#f59e0b;--red:#dc2626;--purple:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -82,9 +82,9 @@ tbody tr:hover{background:#fbfdff}
 </style>
 </head>
 <body>
-  <section id="loginScreen">
+<section id="loginScreen">
   <div class="login-box">
-    <div class="logo">🔥 Fire<span>Care</span></div>
+    <div class="logo">TRI<span>KON</span></div>
     <div class="muted">FLS AMC Maintenance Management</div>
     <h2>Sign in</h2>
     <p class="muted">Choose your role to continue.</p>
@@ -99,19 +99,20 @@ tbody tr:hover{background:#fbfdff}
       <label>Your name</label>
       <input id="loginName" class="form-control" placeholder="Enter your name" value="Staff User">
     </div>
-    <button class="btn btn-primary login-btn" onclick="login()">Open FireCare</button>
+    <button class="btn btn-primary login-btn" onclick="login()">Open TRIKON</button>
     <p class="small" style="margin-top:14px">This version stores data in this browser. It does not provide shared cloud sync or secure account authentication.</p>
   </div>
 </section>
 <div id="app">
   <aside class="sidebar" id="sidebar">
-    <div class="brand">🔥 Fire<span>Care</span><small>FLS AMC MANAGEMENT</small></div>
+    <div class="brand">TRI<span>KON</span><small>FLS AMC MANAGEMENT</small></div>
     <div class="nav-heading">Workspace</div>
     <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)">▦ Dashboard</button>
     <button class="nav-item" data-page="sites" onclick="showPage('sites',this)">🏢 Sites</button>
     <button class="nav-item" data-page="schedule" onclick="showPage('schedule',this)">🗓️ Maintenance Schedule</button>
     <button class="nav-item" data-page="calendar" onclick="showPage('calendar',this)">▦ PPM Calendar</button>
     <button class="nav-item" data-page="contracts" onclick="showPage('contracts',this)">📄 AMC Contracts</button>
+    <button class="nav-item" data-page="finance" onclick="showPage('finance',this)">💰 Financial Management</button>
     <button class="nav-item" data-page="dcd" onclick="showPage('dcd',this)">🛡️ DCD Contracts</button>
     <button class="nav-item" data-page="technicians" onclick="showPage('technicians',this)">👷 Technicians</button>
     <button class="nav-item" data-page="notifications" onclick="showPage('notifications',this)">🔔 Notifications</button>
@@ -135,6 +136,12 @@ tbody tr:hover{background:#fbfdff}
       <div class="stats" id="dashboardStats"></div>
       <div class="grid2">
         <div class="card"><div class="card-head"><h3>Contract Alerts</h3><button class="btn btn-secondary" onclick="showPage('notifications')">View</button></div><div class="card-body" id="dashboardAlerts"></div></div>
+      </div>
+      <div class="card" id="financialSummaryCard">
+        <div class="card-head"><div><h3>Financial Summary</h3><div class="small">AMC contract value and invoice tracking</div></div><button class="btn btn-secondary" onclick="showPage('contracts')">View AMC Contracts</button></div>
+        <div class="card-body"><div class="stats" id="financialStats" style="margin-bottom:16px"></div>
+          <div class="table-wrap"><table><thead><tr><th>Site Name</th><th>Total Value (AED)</th><th>To Invoice (AED)</th><th>Invoiced</th><th>Total Invoiced (AED)</th><th>Action</th></tr></thead><tbody id="financialTable"></tbody></table></div>
+        </div>
       </div>
       <div class="card"><div class="card-head"><h3>Recent Maintenance</h3><button class="btn btn-primary" onclick="openMaintenanceModal()">+ Add PPM</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Site</th><th>Type</th><th>Technician</th><th>Status</th></tr></thead><tbody id="recentMaintenanceTable"></tbody></table></div></div>
       <div class="card"><div class="card-head"><h3>AMC Contract Summary</h3><button class="btn btn-secondary" onclick="showPage('contracts')">View Contracts</button></div><div class="card-body" id="contractSummary"></div></div>
@@ -162,6 +169,11 @@ tbody tr:hover{background:#fbfdff}
       <div class="stats" id="amcStats"></div>
       <div class="card"><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client</th><th>Start</th><th>End</th><th>Contract Value (AED)</th><th>Status</th><th>Action</th></tr></thead><tbody id="contractsTable"></tbody></table></div></div>
     </section>
+    <section class="page hidden" id="page-finance">
+      <div class="page-header"><div><div class="page-title">Financial Management</div><div class="page-sub">Automatic AMC contract value and invoice tracking by site</div></div><button class="btn btn-secondary" onclick="showPage('contracts')">View AMC Contracts</button></div>
+      <div class="stats" id="financialPageStats" style="margin-bottom:18px"></div>
+      <div class="card"><div class="card-head"><div><h3>Site-wise Invoice Register</h3><div class="small">Record invoices to automatically update invoiced and outstanding values</div></div></div><div class="table-wrap"><table><thead><tr><th>Site Name</th><th>Total Value (AED)</th><th>To Invoice (AED)</th><th>Invoiced</th><th>Total Invoiced (AED)</th><th>Action</th></tr></thead><tbody id="financialPageTable"></tbody></table></div></div>
+    </section>
     <section class="page hidden" id="page-dcd">
       <div class="page-header"><div><div class="page-title">DCD Contract Register</div><div class="page-sub">Dubai Civil Defence contract numbers and validity periods</div></div><button class="btn btn-primary" onclick="showPage('sites')">Edit Site / DCD Details</button></div>
       <div class="filters"><input id="dcdSearch" class="form-control search" placeholder="Search DCD number, site or client" oninput="renderDCD()"></div>
@@ -181,17 +193,17 @@ tbody tr:hover{background:#fbfdff}
       <div class="card"><div class="card-head"><h3>AMC Value by Site</h3></div><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client</th><th>AMC Value (AED)</th><th>Contract End</th><th>Status</th></tr></thead><tbody id="reportSites"></tbody></table></div></div>
     </section>
     <section class="page hidden" id="page-settings">
-      <div class="page-header"><div><div class="page-title">Settings & Data</div><div class="page-sub">Export, import or clear this browser's FireCare data</div></div></div>
+      <div class="page-header"><div><div class="page-title">Settings & Data</div><div class="page-sub">Export, import or clear this browser's TRIKON data</div></div></div>
       <div class="grid2">
         <div class="card"><div class="card-head"><h3>Data Backup</h3></div><div class="card-body">
           <p class="muted" style="margin-bottom:14px">Export a backup before replacing browsers or clearing local data.</p>
           <div class="actions"><button class="btn btn-primary" onclick="exportData()">Export Backup</button><button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">Import Backup</button><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)"></div>
         </div></div>
         <div class="card"><div class="card-head"><h3>Important Information</h3></div><div class="card-body">
-          <p style="margin-bottom:10px">Application: FireCare</p><p style="margin-bottom:10px">Purpose: FLS AMC and PPM management</p><p style="margin-bottom:10px">Storage: Local browser storage</p><p class="muted">This is not cloud-synced. Separate users or devices will not automatically share data.</p>
+          <p style="margin-bottom:10px">Application: TRIKON</p><p style="margin-bottom:10px">Purpose: FLS AMC, PPM and invoice management</p><p style="margin-bottom:10px">Storage: Local browser storage</p><p class="muted">This is not cloud-synced. Separate users or devices will not automatically share data.</p>
         </div></div>
       </div>
-      <div class="card"><div class="card-head"><h3>Danger Zone</h3></div><div class="card-body"><button class="btn btn-danger" onclick="clearAllData()">Delete All Local FireCare Data</button></div></div>
+      <div class="card"><div class="card-head"><h3>Danger Zone</h3></div><div class="card-body"><button class="btn btn-danger" onclick="clearAllData()">Delete All Local TRIKON Data</button></div></div>
     </section>
   </main>
 </div>
@@ -221,7 +233,6 @@ tbody tr:hover{background:#fbfdff}
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('siteModal')">Cancel</button><button class="btn btn-primary" onclick="saveSite()">Save Site</button></div>
 </div>
 </div>
-
 <!-- PPM MODAL -->
 <div class="modal-backdrop hidden" id="maintenanceModal">
 <div class="modal">
@@ -231,17 +242,34 @@ tbody tr:hover{background:#fbfdff}
     <div class="form-grid">
       <div class="form-group"><label>Site *</label><select id="maintenanceSite" class="form-control"></select></div>
       <div class="form-group"><label>PPM Type</label><select id="maintenanceType" class="form-control"><option>PPM 1</option><option>PPM 2</option><option>PPM 3</option><option>PPM 4</option></select></div>
-      <div class="form-group"><label>Date *</label><input id="maintenanceDate" type="date" class="form-control"></div>
+      <div class="form-group"><label>Date *</label><input id="maintenanceDate" type="date" class="form-control"><div class="small" style="margin-top:6px">This is the first visit date. The app will automatically schedule the next PPM visits based on the site's frequency (every 3 months for Quarterly) up to the AMC end date.</div></div>
       <div class="form-group"><label>Technician</label><select id="maintenanceTechnician" class="form-control"></select></div>
       <div class="form-group full"><label>System / Scope</label><input id="maintenanceSystem" class="form-control" placeholder="Fire Alarm System"></div>
       <div class="form-group"><label>Status</label><select id="maintenanceStatus" class="form-control"><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></div>
       <div class="form-group"><label>Notes</label><input id="maintenanceNotes" class="form-control"></div>
+      <div class="form-group full"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="carryForwardCheck" style="width:auto"> Carry forward this PPM to the next month (and shift later visits in this series)</label></div>
     </div>
   </div>
   <div class="modal-foot"><button id="deletePpmBtn" class="btn btn-danger hidden" onclick="deleteMaintenance()">Delete</button><button class="btn btn-secondary" onclick="closeModal('maintenanceModal')">Cancel</button><button class="btn btn-primary" onclick="saveMaintenance()">Save PPM</button></div>
 </div>
 </div>
-
+<!-- INVOICE MODAL -->
+<div class="modal-backdrop hidden" id="invoiceModal">
+<div class="modal" style="max-width:620px">
+  <div class="modal-head"><h3 id="invoiceModalTitle">Add Invoice</h3><button class="close" onclick="closeModal('invoiceModal')">×</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="invoiceSiteId"><input type="hidden" id="editInvoiceId">
+    <div class="notice"><strong id="invoiceSiteLabel">Site</strong><p>Invoice totals and outstanding balance will be calculated automatically from the saved invoice records.</p></div>
+    <div class="form-grid">
+      <div class="form-group"><label>Invoice Number *</label><input id="invoiceNumber" class="form-control" placeholder="INV-001"></div>
+      <div class="form-group"><label>Invoice Date *</label><input id="invoiceDate" type="date" class="form-control"></div>
+      <div class="form-group full"><label>Invoice Amount (AED) *</label><input id="invoiceAmount" type="number" min="0.01" step="0.01" class="form-control" placeholder="0.00"></div>
+    </div>
+    <div style="margin-top:18px"><h4 style="margin-bottom:8px">Invoice History</h4><div class="table-wrap"><table style="min-width:460px"><thead><tr><th>Invoice No.</th><th>Date</th><th>Amount (AED)</th><th>Action</th></tr></thead><tbody id="siteInvoiceHistory"></tbody></table></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('invoiceModal')">Close</button><button class="btn btn-primary" onclick="saveInvoice()">Save Invoice</button></div>
+</div>
+</div>
 <!-- TECHNICIAN MODAL -->
 <div class="modal-backdrop hidden" id="technicianModal">
 <div class="modal" style="max-width:500px">
@@ -255,970 +283,169 @@ tbody tr:hover{background:#fbfdff}
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('technicianModal')">Cancel</button><button class="btn btn-primary" onclick="saveTechnician()">Save Technician</button></div>
 </div>
 </div>
-<script>
+  <script>
 "use strict";
-
-const KEYS = {
-  sites: "firecare_sites",
-  maintenance: "firecare_maintenance",
-  technicians: "firecare_technicians",
-  notifications: "firecare_notifications"
-};
-
-let sites = [];
-let maintenance = [];
-let technicians = [];
-let notifications = [];
-let currentUser = { name: "Staff User", role: "Staff" };
-let currentCalendarDate = new Date();
-
-function read(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch (e) {
-    return [];
+const KEYS={sites:"firecare_sites",maintenance:"firecare_maintenance",technicians:"firecare_technicians",notifications:"firecare_notifications",invoices:"firecare_invoices"};
+let sites=[],maintenance=[],technicians=[],notifications=[],invoices=[],currentUser={name:"Staff User",role:"Staff"},currentCalendarDate=new Date();
+function read(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function persist(){try{localStorage.setItem(KEYS.sites,JSON.stringify(sites));localStorage.setItem(KEYS.maintenance,JSON.stringify(maintenance));localStorage.setItem(KEYS.technicians,JSON.stringify(technicians));localStorage.setItem(KEYS.notifications,JSON.stringify(notifications));localStorage.setItem(KEYS.invoices,JSON.stringify(invoices))}catch(e){alert("Could not save data in this browser. Please check browser storage settings.")}}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(v){return Number(v||0).toLocaleString("en-AE",{maximumFractionDigits:2,minimumFractionDigits:0})}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dateText(v){if(!v)return "—";const p=String(v).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:v}
+function daysUntil(v){if(!v)return Infinity;const a=new Date(v+"T00:00:00"),b=new Date(today()+"T00:00:00");return Math.ceil((a-b)/86400000)}
+function contractStatus(s){if(!s.contractEnd)return "Not Registered";const n=daysUntil(s.contractEnd);if(n<0)return "Expired";if(n<=30)return "Expiring";return "Active"}
+function dcdStatus(s){if(!s.dcdContractNo||!s.dcdContractTo)return "Not Registered";const n=daysUntil(s.dcdContractTo);if(n<0)return "Expired";if(n<=30)return "Expiring";return "Active"}
+function badge(status){const cls=(status==="Active"||status==="Completed")?"good":(status==="Expiring"||status==="Scheduled")?"warning":(status==="Expired"||status==="Cancelled")?"bad":status==="Not Registered"?"purple":"info";return `<span class="badge ${cls}">${esc(status)}</span>`}
+function siteName(id){return sites.find(s=>s.id===id)?.name||"Deleted / unknown site"}
+function techName(id){return technicians.find(t=>t.id===id)?.name||"Unassigned"}
+function closeModal(id){document.getElementById(id)?.classList.add("hidden")}
+function openModal(id){document.getElementById(id)?.classList.remove("hidden")}
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
+function login(){currentUser.name=document.getElementById("loginName").value.trim()||"Staff User";currentUser.role=document.getElementById("loginRole").value;document.getElementById("currentUserLabel").textContent=currentUser.name+" · "+currentUser.role;document.getElementById("loginScreen").style.display="none";document.getElementById("app").style.display="block";refreshAll()}
+function logout(){document.getElementById("app").style.display="none";document.getElementById("loginScreen").style.display="flex"}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById("page-"+name)?.classList.remove("hidden");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const titles={dashboard:"Dashboard",sites:"Sites",schedule:"Maintenance Schedule",calendar:"PPM Calendar",contracts:"AMC Contracts",finance:"Financial Management",dcd:"DCD Contracts",technicians:"Technicians",notifications:"Notifications",reports:"Reports",settings:"Settings & Data"};document.getElementById("topTitle").textContent=titles[name]||name;document.getElementById("sidebar").classList.remove("open");if(name==="calendar")renderCalendar();if(name==="finance")renderFinancialSummary()}
+function fillSelect(id,items,selected,firstLabel){const el=document.getElementById(id);if(!el)return;el.innerHTML=`<option value="">${esc(firstLabel||"Select")}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");el.value=selected||""}
+function refreshAll(){sites=read(KEYS.sites);maintenance=read(KEYS.maintenance);technicians=read(KEYS.technicians);notifications=read(KEYS.notifications);invoices=read(KEYS.invoices);fillSelect("siteTechnician",technicians,"","Unassigned");fillSelect("maintenanceTechnician",technicians,"","Unassigned");fillSelect("maintenanceSite",sites,"","Select site");renderDashboard();renderFinancialSummary();renderSites();renderSchedule();renderCalendar();renderContracts();renderDCD();renderTechnicians();renderNotifications();renderReports()}
+function renderDashboard(){
+ const activeSites=sites.filter(s=>contractStatus(s)==="Active"),expiring=sites.filter(s=>contractStatus(s)==="Expiring").length;
+ const activeValue=activeSites.reduce((sum,s)=>sum+Number(s.contractValue||0),0);
+ const stats=[["Total Sites",sites.length,"Registered maintenance sites"],["Active AMC",activeSites.length,"Currently active contracts"],["Expiring Soon",expiring,"AMC contracts ending within 30 days"],["Total AMC Value",money(activeValue)+" AED","Active AMC contracts only"]];
+ document.getElementById("dashboardStats").innerHTML=stats.map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="${x[0]==="Total AMC Value"?"font-size:22px":""}">${x[1]}</div><div class="stat-note">${x[2]}</div></div>`).join("");
+ const recent=maintenance.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,7);
+ document.getElementById("recentMaintenanceTable").innerHTML=recent.length?recent.map(m=>`<tr><td>${dateText(m.date)}</td><td>${esc(siteName(m.siteId))}</td><td>${esc(m.type||"PPM")}</td><td>${esc(techName(m.technicianId))}</td><td>${badge(m.status)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No maintenance records yet.</td></tr>`;
+ const expAMC=sites.filter(s=>contractStatus(s)==="Expiring"||contractStatus(s)==="Expired");const expDCD=sites.filter(s=>["Expiring","Expired"].includes(dcdStatus(s)));
+ const alerts=[...expAMC.map(s=>({name:s.name,type:"AMC",status:contractStatus(s),date:s.contractEnd})),...expDCD.map(s=>({name:s.name,type:"DCD",status:dcdStatus(s),date:s.dcdContractTo})),...maintenance.filter(m=>m.status==="Scheduled"&&m.date<today()).map(m=>({name:siteName(m.siteId),type:"PPM overdue",status:"Expired",date:m.date}))].slice(0,6);
+ document.getElementById("dashboardAlerts").innerHTML=alerts.length?alerts.map(a=>`<div class="notice"><strong>${esc(a.name)} — ${esc(a.type)}</strong> ${badge(a.status)}<p>Due / expiry: ${dateText(a.date)}</p></div>`).join(""):`<div class="empty">No contract alerts.</div>`;
+ const expired=sites.filter(s=>contractStatus(s)==="Expired").length;
+ document.getElementById("contractSummary").innerHTML=[["Active AMC",activeSites.length],["Expiring within 30 days",expiring],["Expired AMC",expired],["Active AMC Value",money(activeValue)+" AED"]].map(x=>`<div class="report-line"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
+}
+function siteInvoices(siteId){return invoices.filter(i=>i.siteId===siteId)}
+function siteInvoiceTotal(siteId){return siteInvoices(siteId).reduce((sum,i)=>sum+Number(i.amount||0),0)}
+function siteToInvoice(site){return Math.max(0,Number(site.contractValue||0)-siteInvoiceTotal(site.id))}
+function renderFinancialSummary(){
+ const totalValue=sites.reduce((sum,s)=>sum+Number(s.contractValue||0),0);
+ const totalInvoiced=invoices.reduce((sum,i)=>sum+Number(i.amount||0),0);
+ const invoiceCount=invoices.length;
+ const toInvoice=sites.reduce((sum,s)=>sum+siteToInvoice(s),0);
+ const stats=[["Total Value",money(totalValue)+" AED"],["To Invoice",money(toInvoice)+" AED"],["Invoiced",invoiceCount+" invoice"+(invoiceCount===1?"":"s")],["Total Invoiced",money(totalInvoiced)+" AED"]];
+ document.getElementById("financialStats").innerHTML=stats.map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="font-size:22px">${x[1]}</div></div>`).join("");
+ const pageStats=document.getElementById("financialPageStats");if(pageStats)pageStats.innerHTML=stats.map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="font-size:22px">${x[1]}</div></div>`).join("");
+ const el=document.getElementById("financialTable");
+ el.innerHTML=sites.length?sites.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(site=>{const list=siteInvoices(site.id),raised=list.reduce((n,i)=>n+Number(i.amount||0),0),remaining=siteToInvoice(site);return `<tr><td><strong>${esc(site.name)}</strong><div class="small">${esc(site.code||"")}</div></td><td>${money(site.contractValue)}</td><td>${money(remaining)}</td><td>${list.length}</td><td>${money(raised)}</td><td><button class="btn-mini" onclick="openInvoiceModal('${site.id}')">Manage Invoices</button></td></tr>`}).join(""):`<tr><td colspan="6" class="empty">No AMC site values available yet.</td></tr>`;
+ const pageTable=document.getElementById("financialPageTable");if(pageTable)pageTable.innerHTML=el.innerHTML;
+}
+function openInvoiceModal(siteId){const site=sites.find(s=>s.id===siteId);if(!site)return;document.getElementById("invoiceSiteId").value=siteId;document.getElementById("editInvoiceId").value="";document.getElementById("invoiceModalTitle").textContent="Add Invoice — "+site.name;document.getElementById("invoiceSiteLabel").textContent=site.name+" | Contract Value: AED "+money(site.contractValue);document.getElementById("invoiceNumber").value="";document.getElementById("invoiceDate").value=today();document.getElementById("invoiceAmount").value="";renderSiteInvoiceHistory(siteId);openModal("invoiceModal")}
+function renderSiteInvoiceHistory(siteId){const list=siteInvoices(siteId).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));const el=document.getElementById("siteInvoiceHistory");el.innerHTML=list.length?list.map(i=>`<tr><td>${esc(i.number)}</td><td>${dateText(i.date)}</td><td>${money(i.amount)}</td><td><button class="btn-mini" onclick="deleteInvoice('${i.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="4" class="empty">No invoices recorded for this site.</td></tr>`}
+function saveInvoice(){const siteId=document.getElementById("invoiceSiteId").value,number=document.getElementById("invoiceNumber").value.trim(),date=document.getElementById("invoiceDate").value,amount=Number(document.getElementById("invoiceAmount").value);if(!siteId||!number||!date||!Number.isFinite(amount)||amount<=0){alert("Enter invoice number, date and a valid amount.");return}const duplicate=invoices.some(i=>i.siteId===siteId&&i.number.toLowerCase()===number.toLowerCase()&&i.id!==document.getElementById("editInvoiceId").value);if(duplicate){alert("This invoice number is already recorded for this site.");return}invoices.push({id:uid("INV"),siteId,number,date,amount});persist();document.getElementById("invoiceNumber").value="";document.getElementById("invoiceDate").value=today();document.getElementById("invoiceAmount").value="";renderSiteInvoiceHistory(siteId);refreshAll()}
+function deleteInvoice(id){if(!confirm("Delete this invoice record? Financial totals will be recalculated."))return;const siteId=invoices.find(i=>i.id===id)?.siteId;invoices=invoices.filter(i=>i.id!==id);persist();if(siteId)renderSiteInvoiceHistory(siteId);refreshAll()}
+function openSiteModal(id){document.getElementById("siteModalTitle").textContent=id?"Edit Site":"Add Site";const s=sites.find(x=>x.id===id)||{};document.getElementById("editSiteId").value=s.id||"";const fields={siteName:s.name,siteCode:s.code,clientName:s.client,siteLocation:s.location,contractStart:s.contractStart,contractEnd:s.contractEnd,contractValue:s.contractValue,dcdContractNo:s.dcdContractNo,dcdContractFrom:s.dcdContractFrom,dcdContractTo:s.dcdContractTo,ppmFrequency:s.ppmFrequency,flsSystems:s.systems,siteNotes:s.notes};Object.entries(fields).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v??""});fillSelect("siteTechnician",technicians,s.technicianId||"","Unassigned");openModal("siteModal")}
+function saveSite(){const name=document.getElementById("siteName").value.trim(),start=document.getElementById("contractStart").value,end=document.getElementById("contractEnd").value;if(!name||!start||!end){alert("Enter Site Name, AMC Start and AMC End.");return}if(end<start){alert("AMC End cannot be before AMC Start.");return}const df=document.getElementById("dcdContractFrom").value,dt=document.getElementById("dcdContractTo").value;if(df&&dt&&dt<df){alert("DCD Contract To cannot be before From.");return}const id=document.getElementById("editSiteId").value;const s={id:id||uid("SITE"),name,code:document.getElementById("siteCode").value.trim()||"FLS-"+String(sites.length+1).padStart(3,"0"),client:document.getElementById("clientName").value.trim(),location:document.getElementById("siteLocation").value.trim(),contractStart:start,contractEnd:end,contractValue:Math.max(0,Number(document.getElementById("contractValue").value||0)),technicianId:document.getElementById("siteTechnician").value,ppmFrequency:document.getElementById("ppmFrequency").value,systems:document.getElementById("flsSystems").value.trim(),notes:document.getElementById("siteNotes").value.trim(),dcdContractNo:document.getElementById("dcdContractNo").value.trim(),dcdContractFrom:df,dcdContractTo:dt};const i=sites.findIndex(x=>x.id===id);if(i>=0)sites[i]=s;else sites.push(s);persist();closeModal("siteModal");refreshAll()}
+function deleteSite(id){if(!confirm("Delete this site? Its PPM records will also be deleted."))return;sites=sites.filter(s=>s.id!==id);maintenance=maintenance.filter(m=>m.siteId!==id);invoices=invoices.filter(i=>i.siteId!==id);persist();refreshAll()}
+function renderSites(){const q=(document.getElementById("siteSearch")?.value||"").toLowerCase(),f=document.getElementById("siteFilter")?.value||"";const list=sites.filter(s=>(!q||[s.name,s.code,s.client,s.location].join(" ").toLowerCase().includes(q))&&(!f||contractStatus(s)===f));const el=document.getElementById("sitesTable");if(!el)return;el.innerHTML=list.length?list.map(s=>`<tr><td><strong>${esc(s.name)}</strong><div class="small">${esc(s.code)}</div></td><td>${esc(s.client||"—")}<div class="small">${esc(s.location||"")}</div></td><td>${dateText(s.contractStart)}<div class="small">to ${dateText(s.contractEnd)}</div></td><td>${money(s.contractValue)}</td><td>${esc(s.ppmFrequency||"—")}</td><td>${badge(contractStatus(s))}</td><td><div class="row-actions"><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button><button class="btn-mini" onclick="deleteSite('${s.id}')">Delete</button></div></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No sites added yet.</td></tr>`}
+function openMaintenanceModal(id,date){
+ if(!sites.length){alert("Add a site first.");return}
+ const m=maintenance.find(x=>x.id===id)||{};
+ document.getElementById("editMaintenanceId").value=m.id||"";
+ document.getElementById("ppmModalTitle").textContent=id?"Edit PPM":"Schedule PPM";
+ document.getElementById("maintenanceDate").value=m.date||date||today();
+ document.getElementById("maintenanceType").value=m.type||"PPM 1";
+ document.getElementById("maintenanceSystem").value=m.system||"Fire Alarm System";
+ document.getElementById("maintenanceNotes").value=m.notes||"";
+ document.getElementById("maintenanceStatus").value=m.status||"Scheduled";
+ document.getElementById("carryForwardCheck").checked=false;
+ fillSelect("maintenanceSite",sites,m.siteId||"","Select site");
+ fillSelect("maintenanceTechnician",technicians,m.technicianId||"","Unassigned");
+ document.getElementById("deletePpmBtn").classList.toggle("hidden",!id);
+ openModal("maintenanceModal")
+}
+function addMonthsToDate(dateStr,months){
+ const d=new Date(dateStr+"T12:00:00");
+ const originalDay=d.getDate();
+ d.setDate(1);d.setMonth(d.getMonth()+months);
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(originalDay,last));
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")
+}
+function ppmIntervalMonths(site){return site&&site.ppmFrequency==="Semi Annual"?6:3}
+function ppmSequenceType(index){return "PPM "+((index%4)+1)}
+function createQuarterlySeries(firstEntry){
+ const site=sites.find(s=>s.id===firstEntry.siteId);
+ const interval=ppmIntervalMonths(site);
+ const seriesId=firstEntry.seriesId||uid("SERIES");
+ firstEntry.seriesId=seriesId;firstEntry.seriesIndex=0;
+ const contractEnd=site&&site.contractEnd?site.contractEnd:"";
+ let nextDate=firstEntry.date,idx=1,limit=0;
+ // Generate the remaining planned visits up to AMC expiry, or up to 12 months if no end date.
+ while(limit++<48){
+   nextDate=addMonthsToDate(nextDate,interval);
+   if(contractEnd&&nextDate>contractEnd)break;
+   if(!contractEnd&&nextDate>addMonthsToDate(firstEntry.date,12))break;
+   const exists=maintenance.some(m=>m.seriesId===seriesId&&m.date===nextDate);
+   if(!exists){
+     maintenance.push({...firstEntry,id:uid("PPM"),date:nextDate,type:ppmSequenceType(idx),status:"Scheduled",seriesId,seriesIndex:idx,notes:firstEntry.notes||""});
+   }
+   idx++;
+ }
+}
+function saveMaintenance(){
+ const siteId=document.getElementById("maintenanceSite").value;
+ let date=document.getElementById("maintenanceDate").value;
+ if(!siteId||!date){alert("Select a site and PPM date.");return}
+ const id=document.getElementById("editMaintenanceId").value;
+ const carry=document.getElementById("carryForwardCheck").checked;
+ const site=sites.find(s=>s.id===siteId);
+ const previous=maintenance.find(x=>x.id===id);
+ const m={id:id||uid("PPM"),siteId,date,type:document.getElementById("maintenanceType").value,technicianId:document.getElementById("maintenanceTechnician").value,system:document.getElementById("maintenanceSystem").value.trim(),notes:document.getElementById("maintenanceNotes").value.trim(),status:document.getElementById("maintenanceStatus").value};
+ if(previous){
+   m.seriesId=previous.seriesId;m.seriesIndex=previous.seriesIndex;
+   if(carry&&previous.status==="Scheduled"){
+     const shifted=addMonthsToDate(previous.date,1);const oldDate=previous.date;
+     m.date=shifted;
+     if(previous.seriesId){maintenance.forEach(x=>{if(x.seriesId===previous.seriesId&&x.id!==previous.id&&x.status==="Scheduled"&&x.date>oldDate)x.date=addMonthsToDate(x.date,1)})}
+   }
+   const i=maintenance.findIndex(x=>x.id===id);if(i>=0)maintenance[i]=m;
+ }else{
+   maintenance.push(m);
+   if(site){createQuarterlySeries(m)}
+ }
+ persist();closeModal("maintenanceModal");refreshAll()
+}
+function carryForwardPpm(id){
+ const m=maintenance.find(x=>x.id===id);if(!m||m.status!=="Scheduled")return;
+ if(!confirm("Carry this PPM forward by one month? Later scheduled visits in the same series will also shift."))return;
+ const oldDate=m.date;m.date=addMonthsToDate(m.date,1);
+ if(m.seriesId)maintenance.forEach(x=>{if(x.seriesId===m.seriesId&&x.id!==m.id&&x.status==="Scheduled"&&x.date>oldDate)x.date=addMonthsToDate(x.date,1)});
+ persist();refreshAll()
+}
+function deleteMaintenance(){const id=document.getElementById("editMaintenanceId").value;if(!id||!confirm("Delete this PPM entry?"))return;maintenance=maintenance.filter(m=>m.id!==id);persist();closeModal("maintenanceModal");refreshAll()}
+function renderSchedule(){const q=(document.getElementById("ppmSearch")?.value||"").toLowerCase(),f=document.getElementById("ppmStatusFilter")?.value||"",mf=document.getElementById("ppmMonthFilter"),old=mf?.value||"";if(mf){const months=[...new Set(maintenance.map(m=>m.date?.slice(0,7)).filter(Boolean))].sort();mf.innerHTML='<option value="">All months</option>'+months.map(x=>`<option value="${x}">${x}</option>`).join("");mf.value=old}const list=maintenance.filter(m=>(!q||(siteName(m.siteId)+" "+(m.system||"")).toLowerCase().includes(q))&&(!f||m.status===f)&&(!mf?.value||m.date?.startsWith(mf.value))).sort((a,b)=>(a.date||"").localeCompare(b.date||""));const el=document.getElementById("scheduleTable");if(!el)return;el.innerHTML=list.length?list.map(m=>`<tr><td>${dateText(m.date)}</td><td>${esc(siteName(m.siteId))}</td><td>${esc(m.type||"—")}</td><td>${esc(m.system||"—")}</td><td>${esc(techName(m.technicianId))}</td><td>${badge(m.status)}</td><td><div class="row-actions"><button class="btn-mini" onclick="openMaintenanceModal('${m.id}')">Edit</button>${m.status==="Scheduled"?`<button class="btn-mini" onclick="completePpm('${m.id}')">Complete</button><button class="btn-mini" onclick="carryForwardPpm('${m.id}')">Carry Forward +1 Month</button>`:""}</div></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No PPM entries match.</td></tr>`}
+    function completePpm(id){const m=maintenance.find(x=>x.id===id);if(m){m.status="Completed";persist();refreshAll()}}
+function renderCalendar(){const title=document.getElementById("calendarTitle"),grid=document.getElementById("calendarGrid");if(!title||!grid)return;const y=currentCalendarDate.getFullYear(),mo=currentCalendarDate.getMonth();title.textContent=currentCalendarDate.toLocaleDateString("en-GB",{month:"long",year:"numeric"});const heads=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="cal-head">${d}</div>`).join("");const first=new Date(y,mo,1),offset=(first.getDay()+6)%7,start=new Date(y,mo,1-offset);let out=heads;for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),events=maintenance.filter(m=>m.date===key);out+=`<div class="cal-day ${d.getMonth()!==mo?"outside":""}" onclick="openMaintenanceModal('', '${key}')"><div class="cal-number">${d.getDate()}</div>${events.slice(0,3).map(m=>`<div class="cal-event ${m.status==="Completed"?"completed":""}" onclick="event.stopPropagation();openMaintenanceModal('${m.id}')" title="${esc(m.system)}">${esc(siteName(m.siteId))}</div>`).join("")}${events.length>3?`<div class="small">+${events.length-3} more</div>`:""}</div>`}grid.innerHTML=out}
+function changeMonth(n){currentCalendarDate.setMonth(currentCalendarDate.getMonth()+n);renderCalendar()}
+function goToday(){currentCalendarDate=new Date();renderCalendar()}
+function renderContracts(){const list=sites.slice().sort((a,b)=>(a.contractEnd||"").localeCompare(b.contractEnd||"")),active=list.filter(s=>contractStatus(s)==="Active"),value=active.reduce((n,s)=>n+Number(s.contractValue||0),0);document.getElementById("amcStats").innerHTML=[["Active",active.length],["Expiring",list.filter(s=>contractStatus(s)==="Expiring").length],["Expired",list.filter(s=>contractStatus(s)==="Expired").length],["Total Active AMC Value",money(value)+" AED"]].map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="font-size:23px">${x[1]}</div></div>`).join("");document.getElementById("contractsTable").innerHTML=list.length?list.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.client||"—")}</td><td>${dateText(s.contractStart)}</td><td>${dateText(s.contractEnd)}</td><td>${money(s.contractValue)}</td><td>${badge(contractStatus(s))}</td><td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No contracts registered.</td></tr>`}
+function renderDCD(){const q=(document.getElementById("dcdSearch")?.value||"").toLowerCase(),list=sites.filter(s=>!q||[s.name,s.client,s.dcdContractNo].join(" ").toLowerCase().includes(q));document.getElementById("dcdTable").innerHTML=list.length?list.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.client||"—")}</td><td>${esc(s.dcdContractNo||"—")}</td><td>${dateText(s.dcdContractFrom)}</td><td>${dateText(s.dcdContractTo)}</td><td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No DCD contract records match.</td></tr>`}
+function openTechnicianModal(id){const t=technicians.find(x=>x.id===id)||{};document.getElementById("editTechnicianId").value=t.id||"";document.getElementById("technicianName").value=t.name||"";document.getElementById("technicianEmployeeId").value=t.employeeId||"";document.getElementById("technicianPhone").value=t.phone||"";document.getElementById("techModalTitle").textContent=id?"Edit Technician":"Add Technician";openModal("technicianModal")}
+function saveTechnician(){const name=document.getElementById("technicianName").value.trim();if(!name){alert("Enter technician name.");return}const id=document.getElementById("editTechnicianId").value,t={id:id||uid("TECH"),name,employeeId:document.getElementById("technicianEmployeeId").value.trim(),phone:document.getElementById("technicianPhone").value.trim()},i=technicians.findIndex(x=>x.id===id);if(i>=0)technicians[i]=t;else technicians.push(t);persist();closeModal("technicianModal");refreshAll()}
+function deleteTechnician(id){if(!confirm("Delete this technician?"))return;technicians=technicians.filter(t=>t.id!==id);sites.forEach(s=>{if(s.technicianId===id)s.technicianId=""});maintenance.forEach(m=>{if(m.technicianId===id)m.technicianId=""});persist();refreshAll()}
+function renderTechnicians(){const el=document.getElementById("techniciansTable");if(!el)return;el.innerHTML=technicians.length?technicians.map(t=>{const assigned=sites.filter(s=>s.technicianId===t.id).length,ppm=maintenance.filter(m=>m.technicianId===t.id&&m.status==="Scheduled").length;return `<tr><td><strong>${esc(t.name)}</strong></td><td>${esc(t.employeeId||"—")}</td><td>${esc(t.phone||"—")}</td><td>${assigned}</td><td>${ppm}</td><td><div class="row-actions"><button class="btn-mini" onclick="openTechnicianModal('${t.id}')">Edit</button><button class="btn-mini" onclick="deleteTechnician('${t.id}')">Delete</button></div></td></tr>`}).join(""):`<tr><td colspan="6" class="empty">No technicians added.</td></tr>`}
+function renderNotifications(){const items=[];sites.forEach(s=>{const st=contractStatus(s);if(st!=="Active")items.push({title:s.name+" — AMC "+st,detail:"Contract end: "+dateText(s.contractEnd),status:st});const ds=dcdStatus(s);if(ds==="Expiring"||ds==="Expired")items.push({title:s.name+" — DCD "+ds,detail:"DCD contract end: "+dateText(s.dcdContractTo),status:ds})});maintenance.filter(m=>m.status==="Scheduled"&&m.date<today()).forEach(m=>items.push({title:siteName(m.siteId)+" — PPM overdue",detail:"Scheduled date: "+dateText(m.date),status:"Expired"}));document.getElementById("notificationsList").innerHTML=items.length?items.map(x=>`<div class="notice"><strong>${esc(x.title)}</strong> ${badge(x.status)}<p>${esc(x.detail)}</p></div>`).join(""):`<div class="card"><div class="empty">No current alerts.</div></div>`}
+function renderReports(){const value=sites.filter(s=>contractStatus(s)==="Active").reduce((n,s)=>n+Number(s.contractValue||0),0);document.getElementById("reportStats").innerHTML=[["Total Sites",sites.length],["Active AMC Value",money(value)+" AED"]].map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="font-size:22px">${x[1]}</div></div>`).join("");document.getElementById("reportSites").innerHTML=sites.length?sites.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.client||"—")}</td><td>${money(s.contractValue)}</td><td>${dateText(s.contractEnd)}</td><td>${badge(contractStatus(s))}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No sites registered.</td></tr>`}
+function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportData(){downloadFile("trikon-backup-"+today()+".json",JSON.stringify({exportedAt:new Date().toISOString(),sites,maintenance,technicians,notifications,invoices},null,2),"application/json")}
+function importData(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.sites)||!Array.isArray(d.maintenance)||!Array.isArray(d.technicians))throw Error("Invalid backup");if(!confirm("Importing will replace current local TRIKON data. Continue?"))return;sites=d.sites;maintenance=d.maintenance;technicians=d.technicians;notifications=d.notifications||[];invoices=Array.isArray(d.invoices)?d.invoices:[];persist();refreshAll();alert("Backup imported.")}catch(e){alert("Could not import this backup. Please select a valid TRIKON JSON backup.")}finally{event.target.value=""}};reader.readAsText(file)}
+function exportReportCSV(){const rows=[["Site","Client","AMC Start","AMC End","AMC Value AED","AMC Status","DCD Contract No","DCD From","DCD To","PPM Frequency"]];sites.forEach(s=>rows.push([s.name,s.client,s.contractStart,s.contractEnd,s.contractValue,contractStatus(s),s.dcdContractNo,s.dcdContractFrom,s.dcdContractTo,s.ppmFrequency]));const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadFile("trikon-report-"+today()+".csv",csv,"text/csv;charset=utf-8")}
+function clearAllData(){if(!confirm("This permanently deletes TRIKON data saved in this browser. Export a backup first. Continue?"))return;Object.values(KEYS).forEach(k=>localStorage.removeItem(k));sites=[];maintenance=[];technicians=[];notifications=[];invoices=[];refreshAll()}
+const PPM_CLEAR_MIGRATION="firecare_ppm_old_entries_cleared_v2";
+document.addEventListener("DOMContentLoaded",()=>{
+  // User requested removal of all previously saved calendar/PPM entries.
+  if(!localStorage.getItem(PPM_CLEAR_MIGRATION)){
+    localStorage.removeItem(KEYS.maintenance);
+    localStorage.setItem(PPM_CLEAR_MIGRATION,"yes");
   }
-}
-
-function persist() {
-  try {
-    localStorage.setItem(KEYS.sites, JSON.stringify(sites));
-    localStorage.setItem(KEYS.maintenance, JSON.stringify(maintenance));
-    localStorage.setItem(KEYS.technicians, JSON.stringify(technicians));
-    localStorage.setItem(KEYS.notifications, JSON.stringify(notifications));
-  } catch (e) {
-    alert("Could not save data in this browser. Please check browser storage settings.");
-  }
-}
-
-function uid(prefix) {
-  return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-}
-
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-}
-
-function money(value) {
-  return Number(value || 0).toLocaleString("en-AE", {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: 0
-  });
-}
-
-function today() {
-  const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth() + 1).padStart(2, "0") + "-" +
-    String(d.getDate()).padStart(2, "0");
-}
-
-function dateText(value) {
-  if (!value) return "—";
-  const p = String(value).split("-");
-  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : value;
-}
-
-function daysUntil(value) {
-  if (!value) return Infinity;
-  const a = new Date(value + "T00:00:00");
-  const b = new Date(today() + "T00:00:00");
-  return Math.ceil((a - b) / 86400000);
-}
-
-function contractStatus(site) {
-  if (!site.contractEnd) return "Not Registered";
-  const days = daysUntil(site.contractEnd);
-  if (days < 0) return "Expired";
-  if (days <= 30) return "Expiring";
-  return "Active";
-}
-
-function dcdStatus(site) {
-  if (!site.dcdContractNo || !site.dcdContractTo) return "Not Registered";
-  const days = daysUntil(site.dcdContractTo);
-  if (days < 0) return "Expired";
-  if (days <= 30) return "Expiring";
-  return "Active";
-}
-
-function badge(status) {
-  const cls =
-    (status === "Active" || status === "Completed") ? "good" :
-    (status === "Expiring" || status === "Scheduled") ? "warning" :
-    (status === "Expired" || status === "Cancelled") ? "bad" :
-    status === "Not Registered" ? "purple" : "info";
-
-  return `<span class="badge ${cls}">${esc(status)}</span>`;
-}
-
-function siteName(id) {
-  return sites.find(s => s.id === id)?.name || "Deleted / unknown site";
-}
-
-function techName(id) {
-  return technicians.find(t => t.id === id)?.name || "Unassigned";
-}
-
-function closeModal(id) {
-  document.getElementById(id)?.classList.add("hidden");
-}
-
-function openModal(id) {
-  document.getElementById(id)?.classList.remove("hidden");
-}
-
-function toggleSidebar() {
-  document.getElementById("sidebar").classList.toggle("open");
-}
-
-function login() {
-  currentUser.name = document.getElementById("loginName").value.trim() || "Staff User";
-  currentUser.role = document.getElementById("loginRole").value;
-
-  document.getElementById("currentUserLabel").textContent =
-    currentUser.name + " · " + currentUser.role;
-
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("app").style.display = "block";
-
-  refreshAll();
-}
-
-function logout() {
-  document.getElementById("app").style.display = "none";
-  document.getElementById("loginScreen").style.display = "flex";
-}
-
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(page => page.classList.add("hidden"));
-
-  document.getElementById("page-" + name)?.classList.remove("hidden");
-
-  document.querySelectorAll(".nav-item").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === name);
-  });
-
-  const titles = {
-    dashboard: "Dashboard",
-    sites: "Sites",
-    schedule: "Maintenance Schedule",
-    calendar: "PPM Calendar",
-    contracts: "AMC Contracts",
-    dcd: "DCD Contracts",
-    technicians: "Technicians",
-    notifications: "Notifications",
-    reports: "Reports",
-    settings: "Settings & Data"
-  };
-
-  document.getElementById("topTitle").textContent = titles[name] || name;
-  document.getElementById("sidebar").classList.remove("open");
-
-  if (name === "calendar") renderCalendar();
-}
-
-function fillSelect(id, items, selected, firstLabel) {
-  const element = document.getElementById(id);
-  if (!element) return;
-
-  element.innerHTML =
-    `<option value="">${esc(firstLabel || "Select")}</option>` +
-    items.map(item =>
-      `<option value="${esc(item.id)}">${esc(item.name)}</option>`
-    ).join("");
-
-  element.value = selected || "";
-}
-
-function refreshAll() {
-  sites = read(KEYS.sites);
-  maintenance = read(KEYS.maintenance);
-  technicians = read(KEYS.technicians);
-  notifications = read(KEYS.notifications);
-
-  fillSelect("siteTechnician", technicians, "", "Unassigned");
-  fillSelect("maintenanceTechnician", technicians, "", "Unassigned");
-  fillSelect("maintenanceSite", sites, "", "Select site");
-
-  renderDashboard();
-  renderSites();
-  renderSchedule();
-  renderCalendar();
-  renderContracts();
-  renderDCD();
-  renderTechnicians();
-  renderNotifications();
-  renderReports();
-}
-
-/* DASHBOARD */
-
-function renderDashboard() {
-  const activeSites = sites.filter(s => contractStatus(s) === "Active");
-  const expiring = sites.filter(s => contractStatus(s) === "Expiring").length;
-
-  const activeValue = activeSites.reduce(
-    (sum, site) => sum + Number(site.contractValue || 0), 0
-  );
-
-  const stats = [
-    ["Total Sites", sites.length, "Registered maintenance sites"],
-    ["Active AMC", activeSites.length, "Currently active contracts"],
-    ["Expiring Soon", expiring, "AMC contracts ending within 30 days"],
-    ["Total AMC Value", money(activeValue) + " AED", "Active AMC contracts only"]
-  ];
-
-  document.getElementById("dashboardStats").innerHTML = stats.map(item =>
-    `<div class="stat">
-      <div class="stat-label">${item[0]}</div>
-      <div class="stat-value" style="${item[0] === "Total AMC Value" ? "font-size:22px" : ""}">${item[1]}</div>
-      <div class="stat-note">${item[2]}</div>
-    </div>`
-  ).join("");
-
-  const recent = maintenance.slice()
-    .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
-    .slice(0, 7);
-
-  document.getElementById("recentMaintenanceTable").innerHTML =
-    recent.length ? recent.map(m =>
-      `<tr>
-        <td>${dateText(m.date)}</td>
-        <td>${esc(siteName(m.siteId))}</td>
-        <td>${esc(m.type || "PPM")}</td>
-        <td>${esc(techName(m.technicianId))}</td>
-        <td>${badge(m.status)}</td>
-      </tr>`
-    ).join("") :
-    `<tr><td colspan="5" class="empty">No maintenance records yet.</td></tr>`;
-
-  const expAMC = sites.filter(s =>
-    contractStatus(s) === "Expiring" || contractStatus(s) === "Expired"
-  );
-
-  const expDCD = sites.filter(s =>
-    ["Expiring", "Expired"].includes(dcdStatus(s))
-  );
-
-  const alerts = [
-    ...expAMC.map(s => ({
-      name: s.name,
-      type: "AMC",
-      status: contractStatus(s),
-      date: s.contractEnd
-    })),
-    ...expDCD.map(s => ({
-      name: s.name,
-      type: "DCD",
-      status: dcdStatus(s),
-      date: s.dcdContractTo
-    })),
-    ...maintenance
-      .filter(m => m.status === "Scheduled" && m.date < today())
-      .map(m => ({
-        name: siteName(m.siteId),
-        type: "PPM overdue",
-        status: "Expired",
-        date: m.date
-      }))
-  ].slice(0, 6);
-
-  document.getElementById("dashboardAlerts").innerHTML =
-    alerts.length ? alerts.map(a =>
-      `<div class="notice">
-        <strong>${esc(a.name)} — ${esc(a.type)}</strong>
-        ${badge(a.status)}
-        <p>Due / expiry: ${dateText(a.date)}</p>
-      </div>`
-    ).join("") :
-    `<div class="empty">No contract alerts.</div>`;
-
-  const expired = sites.filter(s => contractStatus(s) === "Expired").length;
-
-  document.getElementById("contractSummary").innerHTML = [
-    ["Active AMC", activeSites.length],
-    ["Expiring within 30 days", expiring],
-    ["Expired AMC", expired],
-    ["Active AMC Value", money(activeValue) + " AED"]
-  ].map(item =>
-    `<div class="report-line">
-      <span>${item[0]}</span>
-      <strong>${item[1]}</strong>
-    </div>`
-  ).join("");
-}
-
-/* SITES */
-
-function openSiteModal(id) {
-  document.getElementById("siteModalTitle").textContent = id ? "Edit Site" : "Add Site";
-
-  const site = sites.find(s => s.id === id) || {};
-  document.getElementById("editSiteId").value = site.id || "";
-
-  const fields = {
-    siteName: site.name,
-    siteCode: site.code,
-    clientName: site.client,
-    siteLocation: site.location,
-    contractStart: site.contractStart,
-    contractEnd: site.contractEnd,
-    contractValue: site.contractValue,
-    dcdContractNo: site.dcdContractNo,
-    dcdContractFrom: site.dcdContractFrom,
-    dcdContractTo: site.dcdContractTo,
-    ppmFrequency: site.ppmFrequency,
-    flsSystems: site.systems,
-    siteNotes: site.notes
-  };
-
-  Object.entries(fields).forEach(([key, value]) => {
-    const element = document.getElementById(key);
-    if (element) element.value = value ?? "";
-  });
-
-  fillSelect("siteTechnician", technicians, site.technicianId || "", "Unassigned");
-  openModal("siteModal");
-}
-
-function saveSite() {
-  const name = document.getElementById("siteName").value.trim();
-  const start = document.getElementById("contractStart").value;
-  const end = document.getElementById("contractEnd").value;
-
-  if (!name || !start || !end) {
-    alert("Enter Site Name, AMC Start and AMC End.");
-    return;
-  }
-
-  if (end < start) {
-    alert("AMC End cannot be before AMC Start.");
-    return;
-  }
-
-  const dcdFrom = document.getElementById("dcdContractFrom").value;
-  const dcdTo = document.getElementById("dcdContractTo").value;
-
-  if (dcdFrom && dcdTo && dcdTo < dcdFrom) {
-    alert("DCD Contract To cannot be before From.");
-    return;
-  }
-
-  const id = document.getElementById("editSiteId").value;
-
-  const site = {
-    id: id || uid("SITE"),
-    name,
-    code: document.getElementById("siteCode").value.trim() ||
-      "FLS-" + String(sites.length + 1).padStart(3, "0"),
-    client: document.getElementById("clientName").value.trim(),
-    location: document.getElementById("siteLocation").value.trim(),
-    contractStart: start,
-    contractEnd: end,
-    contractValue: Math.max(0, Number(document.getElementById("contractValue").value || 0)),
-    technicianId: document.getElementById("siteTechnician").value,
-    ppmFrequency: document.getElementById("ppmFrequency").value,
-    systems: document.getElementById("flsSystems").value.trim(),
-    notes: document.getElementById("siteNotes").value.trim(),
-    dcdContractNo: document.getElementById("dcdContractNo").value.trim(),
-    dcdContractFrom: dcdFrom,
-    dcdContractTo: dcdTo
-  };
-
-  const index = sites.findIndex(s => s.id === id);
-
-  if (index >= 0) sites[index] = site;
-  else sites.push(site);
-
-  persist();
-  closeModal("siteModal");
-  refreshAll();
-}
-
-function deleteSite(id) {
-  if (!confirm("Delete this site? Its PPM records will also be deleted.")) return;
-
-  sites = sites.filter(s => s.id !== id);
-  maintenance = maintenance.filter(m => m.siteId !== id);
-
-  persist();
-  refreshAll();
-}
-
-function renderSites() {
-  const query = (document.getElementById("siteSearch")?.value || "").toLowerCase();
-  const filter = document.getElementById("siteFilter")?.value || "";
-
-  const list = sites.filter(s =>
-    (!query || [s.name, s.code, s.client, s.location].join(" ").toLowerCase().includes(query)) &&
-    (!filter || contractStatus(s) === filter)
-  );
-
-  const element = document.getElementById("sitesTable");
-  if (!element) return;
-
-  element.innerHTML = list.length ? list.map(s =>
-    `<tr>
-      <td><strong>${esc(s.name)}</strong><div class="small">${esc(s.code)}</div></td>
-      <td>${esc(s.client || "—")}<div class="small">${esc(s.location || "")}</div></td>
-      <td>${dateText(s.contractStart)}<div class="small">to ${dateText(s.contractEnd)}</div></td>
-      <td>${money(s.contractValue)}</td>
-      <td>${esc(s.ppmFrequency || "—")}</td>
-      <td>${badge(contractStatus(s))}</td>
-      <td><div class="row-actions">
-        <button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button>
-        <button class="btn-mini" onclick="deleteSite('${s.id}')">Delete</button>
-      </div></td>
-    </tr>`
-  ).join("") :
-  `<tr><td colspan="7" class="empty">No sites added yet.</td></tr>`;
-}
-
-/* MAINTENANCE / PPM */
-
-function openMaintenanceModal(id, date) {
-  if (!sites.length) {
-    alert("Add a site first.");
-    return;
-  }
-
-  const m = maintenance.find(x => x.id === id) || {};
-
-  document.getElementById("editMaintenanceId").value = m.id || "";
-  document.getElementById("ppmModalTitle").textContent = id ? "Edit PPM" : "Schedule PPM";
-  document.getElementById("maintenanceDate").value = m.date || date || today();
-  document.getElementById("maintenanceType").value = m.type || "PPM 1";
-  document.getElementById("maintenanceSystem").value = m.system || "Fire Alarm System";
-  document.getElementById("maintenanceNotes").value = m.notes || "";
-  document.getElementById("maintenanceStatus").value = m.status || "Scheduled";
-
-  fillSelect("maintenanceSite", sites, m.siteId || "", "Select site");
-  fillSelect("maintenanceTechnician", technicians, m.technicianId || "", "Unassigned");
-
-  document.getElementById("deletePpmBtn").classList.toggle("hidden", !id);
-
-  openModal("maintenanceModal");
-}
-
-function saveMaintenance() {
-  const siteId = document.getElementById("maintenanceSite").value;
-  const date = document.getElementById("maintenanceDate").value;
-
-  if (!siteId || !date) {
-    alert("Select a site and PPM date.");
-    return;
-  }
-
-  const id = document.getElementById("editMaintenanceId").value;
-
-  const m = {
-    id: id || uid("PPM"),
-    siteId,
-    date,
-    type: document.getElementById("maintenanceType").value,
-    technicianId: document.getElementById("maintenanceTechnician").value,
-    system: document.getElementById("maintenanceSystem").value.trim(),
-    notes: document.getElementById("maintenanceNotes").value.trim(),
-    status: document.getElementById("maintenanceStatus").value
-  };
-
-  const index = maintenance.findIndex(x => x.id === id);
-
-  if (index >= 0) maintenance[index] = m;
-  else maintenance.push(m);
-
-  persist();
-  closeModal("maintenanceModal");
-  refreshAll();
-}
-
-function deleteMaintenance() {
-  const id = document.getElementById("editMaintenanceId").value;
-
-  if (!id || !confirm("Delete this PPM entry?")) return;
-
-  maintenance = maintenance.filter(m => m.id !== id);
-
-  persist();
-  closeModal("maintenanceModal");
-  refreshAll();
-}
-
-function renderSchedule() {
-  const query = (document.getElementById("ppmSearch")?.value || "").toLowerCase();
-  const filter = document.getElementById("ppmStatusFilter")?.value || "";
-  const monthFilter = document.getElementById("ppmMonthFilter");
-  const oldMonth = monthFilter?.value || "";
-
-  if (monthFilter) {
-    const months = [...new Set(
-      maintenance.map(m => m.date?.slice(0, 7)).filter(Boolean)
-    )].sort();
-
-    monthFilter.innerHTML =
-      '<option value="">All months</option>' +
-      months.map(m => `<option value="${m}">${m}</option>`).join("");
-
-    monthFilter.value = oldMonth;
-  }
-
-  const list = maintenance.filter(m =>
-    (!query || (siteName(m.siteId) + " " + (m.system || "")).toLowerCase().includes(query)) &&
-    (!filter || m.status === filter) &&
-    (!monthFilter?.value || m.date?.startsWith(monthFilter.value))
-  ).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-
-  const element = document.getElementById("scheduleTable");
-  if (!element) return;
-
-  element.innerHTML = list.length ? list.map(m =>
-    `<tr>
-      <td>${dateText(m.date)}</td>
-      <td>${esc(siteName(m.siteId))}</td>
-      <td>${esc(m.type || "—")}</td>
-      <td>${esc(m.system || "—")}</td>
-      <td>${esc(techName(m.technicianId))}</td>
-      <td>${badge(m.status)}</td>
-      <td><div class="row-actions">
-        <button class="btn-mini" onclick="openMaintenanceModal('${m.id}')">Edit</button>
-        ${m.status === "Scheduled" ? `<button class="btn-mini" onclick="completePpm('${m.id}')">Complete</button>` : ""}
-      </div></td>
-    </tr>`
-  ).join("") :
-  `<tr><td colspan="7" class="empty">No PPM entries match.</td></tr>`;
-}
-
-function completePpm(id) {
-  const m = maintenance.find(x => x.id === id);
-
-  if (m) {
-    m.status = "Completed";
-    persist();
-    refreshAll();
-  }
-}
-
-/* PPM CALENDAR */
-
-function renderCalendar() {
-  const title = document.getElementById("calendarTitle");
-  const grid = document.getElementById("calendarGrid");
-
-  if (!title || !grid) return;
-
-  const year = currentCalendarDate.getFullYear();
-  const month = currentCalendarDate.getMonth();
-
-  title.textContent = currentCalendarDate.toLocaleDateString("en-GB", {
-    month: "long",
-    year: "numeric"
-  });
-
-  const headings = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-    .map(day => `<div class="cal-head">${day}</div>`).join("");
-
-  const first = new Date(year, month, 1);
-  const offset = (first.getDay() + 6) % 7;
-  const start = new Date(year, month, 1 - offset);
-
-  let output = headings;
-
-  for (let i = 0; i < 42; i++) {
-    const d = new Date(start);
-    d.setDate(start.getDate() + i);
-
-    const key = d.getFullYear() + "-" +
-      String(d.getMonth() + 1).padStart(2, "0") + "-" +
-      String(d.getDate()).padStart(2, "0");
-
-    const events = maintenance.filter(m => m.date === key);
-
-    output += `
-      <div class="cal-day ${d.getMonth() !== month ? "outside" : ""}"
-           onclick="openMaintenanceModal('', '${key}')">
-        <div class="cal-number">${d.getDate()}</div>
-        ${events.slice(0, 3).map(m =>
-          `<div class="cal-event ${m.status === "Completed" ? "completed" : ""}"
-                onclick="event.stopPropagation();openMaintenanceModal('${m.id}')"
-                title="${esc(m.system)}">${esc(siteName(m.siteId))}</div>`
-        ).join("")}
-        ${events.length > 3 ? `<div class="small">+${events.length - 3} more</div>` : ""}
-      </div>`;
-  }
-
-  grid.innerHTML = output;
-}
-
-function changeMonth(amount) {
-  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + amount);
-  renderCalendar();
-}
-
-function goToday() {
-  currentCalendarDate = new Date();
-  renderCalendar();
-}
-
-/* AMC CONTRACTS */
-
-function renderContracts() {
-  const list = sites.slice().sort((a, b) =>
-    (a.contractEnd || "").localeCompare(b.contractEnd || "")
-  );
-
-  const active = list.filter(s => contractStatus(s) === "Active");
-
-  const value = active.reduce(
-    (sum, s) => sum + Number(s.contractValue || 0), 0
-  );
-
-  document.getElementById("amcStats").innerHTML = [
-    ["Active", active.length],
-    ["Expiring", list.filter(s => contractStatus(s) === "Expiring").length],
-    ["Expired", list.filter(s => contractStatus(s) === "Expired").length],
-    ["Total Active AMC Value", money(value) + " AED"]
-  ].map(item =>
-    `<div class="stat">
-      <div class="stat-label">${item[0]}</div>
-      <div class="stat-value" style="font-size:23px">${item[1]}</div>
-    </div>`
-  ).join("");
-
-  document.getElementById("contractsTable").innerHTML = list.length ?
-    list.map(s =>
-      `<tr>
-        <td>${esc(s.name)}</td>
-        <td>${esc(s.client || "—")}</td>
-        <td>${dateText(s.contractStart)}</td>
-        <td>${dateText(s.contractEnd)}</td>
-        <td>${money(s.contractValue)}</td>
-        <td>${badge(contractStatus(s))}</td>
-        <td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td>
-      </tr>`
-    ).join("") :
-    `<tr><td colspan="7" class="empty">No contracts registered.</td></tr>`;
-}
-
-/* DCD CONTRACTS */
-
-function renderDCD() {
-  const query = (document.getElementById("dcdSearch")?.value || "").toLowerCase();
-
-  const list = sites.filter(s =>
-    !query || [s.name, s.client, s.dcdContractNo].join(" ").toLowerCase().includes(query)
-  );
-
-  document.getElementById("dcdTable").innerHTML = list.length ?
-    list.map(s =>
-      `<tr>
-        <td>${esc(s.name)}</td>
-        <td>${esc(s.client || "—")}</td>
-        <td>${esc(s.dcdContractNo || "—")}</td>
-        <td>${dateText(s.dcdContractFrom)}</td>
-        <td>${dateText(s.dcdContractTo)}</td>
-        <td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td>
-      </tr>`
-    ).join("") :
-    `<tr><td colspan="6" class="empty">No DCD contract records match.</td></tr>`;
-}
-
-/* TECHNICIANS */
-
-function openTechnicianModal(id) {
-  const t = technicians.find(x => x.id === id) || {};
-
-  document.getElementById("editTechnicianId").value = t.id || "";
-  document.getElementById("technicianName").value = t.name || "";
-  document.getElementById("technicianEmployeeId").value = t.employeeId || "";
-  document.getElementById("technicianPhone").value = t.phone || "";
-  document.getElementById("techModalTitle").textContent = id ? "Edit Technician" : "Add Technician";
-
-  openModal("technicianModal");
-}
-
-function saveTechnician() {
-  const name = document.getElementById("technicianName").value.trim();
-
-  if (!name) {
-    alert("Enter technician name.");
-    return;
-  }
-
-  const id = document.getElementById("editTechnicianId").value;
-
-  const technician = {
-    id: id || uid("TECH"),
-    name,
-    employeeId: document.getElementById("technicianEmployeeId").value.trim(),
-    phone: document.getElementById("technicianPhone").value.trim()
-  };
-
-  const index = technicians.findIndex(t => t.id === id);
-
-  if (index >= 0) technicians[index] = technician;
-  else technicians.push(technician);
-
-  persist();
-  closeModal("technicianModal");
-  refreshAll();
-}
-
-function deleteTechnician(id) {
-  if (!confirm("Delete this technician?")) return;
-
-  technicians = technicians.filter(t => t.id !== id);
-
-  sites.forEach(s => {
-    if (s.technicianId === id) s.technicianId = "";
-  });
-
-  maintenance.forEach(m => {
-    if (m.technicianId === id) m.technicianId = "";
-  });
-
-  persist();
-  refreshAll();
-}
-
-function renderTechnicians() {
-  const element = document.getElementById("techniciansTable");
-  if (!element) return;
-
-  element.innerHTML = technicians.length ? technicians.map(t => {
-    const assigned = sites.filter(s => s.technicianId === t.id).length;
-    const ppm = maintenance.filter(m =>
-      m.technicianId === t.id && m.status === "Scheduled"
-    ).length;
-
-    return `<tr>
-      <td><strong>${esc(t.name)}</strong></td>
-      <td>${esc(t.employeeId || "—")}</td>
-      <td>${esc(t.phone || "—")}</td>
-      <td>${assigned}</td>
-      <td>${ppm}</td>
-      <td><div class="row-actions">
-        <button class="btn-mini" onclick="openTechnicianModal('${t.id}')">Edit</button>
-        <button class="btn-mini" onclick="deleteTechnician('${t.id}')">Delete</button>
-      </div></td>
-    </tr>`;
-  }).join("") :
-  `<tr><td colspan="6" class="empty">No technicians added.</td></tr>`;
-}
-
-/* NOTIFICATIONS */
-
-function renderNotifications() {
-  const items = [];
-
-  sites.forEach(s => {
-    const amc = contractStatus(s);
-
-    if (amc === "Expiring" || amc === "Expired") {
-      items.push({
-        title: s.name + " — AMC " + amc,
-        detail: "Contract end: " + dateText(s.contractEnd),
-        status: amc
-      });
-    }
-
-    const dcd = dcdStatus(s);
-
-    if (dcd === "Expiring" || dcd === "Expired") {
-      items.push({
-        title: s.name + " — DCD " + dcd,
-        detail: "DCD contract end: " + dateText(s.dcdContractTo),
-        status: dcd
-      });
-    }
-  });
-
-  maintenance
-    .filter(m => m.status === "Scheduled" && m.date < today())
-    .forEach(m => items.push({
-      title: siteName(m.siteId) + " — PPM overdue",
-      detail: "Scheduled date: " + dateText(m.date),
-      status: "Expired"
-    }));
-
-  document.getElementById("notificationsList").innerHTML = items.length ?
-    items.map(item =>
-      `<div class="notice">
-        <strong>${esc(item.title)}</strong> ${badge(item.status)}
-        <p>${esc(item.detail)}</p>
-      </div>`
-    ).join("") :
-    `<div class="card"><div class="empty">No current alerts.</div></div>`;
-}
-
-/* REPORTS */
-
-function renderReports() {
-  const value = sites
-    .filter(s => contractStatus(s) === "Active")
-    .reduce((sum, s) => sum + Number(s.contractValue || 0), 0);
-
-  document.getElementById("reportStats").innerHTML = [
-    ["Total Sites", sites.length],
-    ["Active AMC Value", money(value) + " AED"]
-  ].map(item =>
-    `<div class="stat">
-      <div class="stat-label">${item[0]}</div>
-      <div class="stat-value" style="font-size:22px">${item[1]}</div>
-    </div>`
-  ).join("");
-
-  document.getElementById("reportSites").innerHTML = sites.length ?
-    sites.map(s =>
-      `<tr>
-        <td>${esc(s.name)}</td>
-        <td>${esc(s.client || "—")}</td>
-        <td>${money(s.contractValue)}</td>
-        <td>${dateText(s.contractEnd)}</td>
-        <td>${badge(contractStatus(s))}</td>
-      </tr>`
-    ).join("") :
-    `<tr><td colspan="5" class="empty">No sites registered.</td></tr>`;
-}
-
-/* BACKUP AND RESTORE */
-
-function downloadFile(name, content, type) {
-  const blob = new Blob([content], { type });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = name;
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function exportData() {
-  downloadFile(
-    "firecare-backup-" + today() + ".json",
-    JSON.stringify({
-      exportedAt: new Date().toISOString(),
-      sites,
-      maintenance,
-      technicians,
-      notifications
-    }, null, 2),
-    "application/json"
-  );
-}
-
-function importData(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result);
-
-      if (
-        !Array.isArray(data.sites) ||
-        !Array.isArray(data.maintenance) ||
-        !Array.isArray(data.technicians)
-      ) {
-        throw new Error("Invalid backup");
-      }
-
-      if (!confirm("Importing will replace current local FireCare data. Continue?")) {
-        return;
-      }
-
-      sites = data.sites;
-      maintenance = data.maintenance;
-      technicians = data.technicians;
-      notifications = data.notifications || [];
-
-      persist();
-      refreshAll();
-
-      alert("Backup imported successfully.");
-    } catch (e) {
-      alert("Could not import this backup. Please select a valid FireCare JSON backup.");
-    } finally {
-      event.target.value = "";
-    }
-  };
-
-  reader.readAsText(file);
-}
-
-function exportReportCSV() {
-  const rows = [[
-    "Site",
-    "Client",
-    "AMC Start",
-    "AMC End",
-    "AMC Value AED",
-    "AMC Status",
-    "DCD Contract No",
-    "DCD From",
-    "DCD To",
-    "PPM Frequency"
-  ]];
-
-  sites.forEach(s => rows.push([
-    s.name,
-    s.client,
-    s.contractStart,
-    s.contractEnd,
-    s.contractValue,
-    contractStatus(s),
-    s.dcdContractNo,
-    s.dcdContractFrom,
-    s.dcdContractTo,
-    s.ppmFrequency
-  ]));
-
-  const csv = rows.map(row =>
-    row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")
-  ).join("\r\n");
-
-  downloadFile(
-    "firecare-report-" + today() + ".csv",
-    csv,
-    "text/csv;charset=utf-8"
-  );
-}
-
-function clearAllData() {
-  if (!confirm("This permanently deletes FireCare data saved in this browser. Export a backup first. Continue?")) {
-    return;
-  }
-
-  Object.values(KEYS).forEach(key => localStorage.removeItem(key));
-
-  sites = [];
-  maintenance = [];
-  technicians = [];
-  notifications = [];
-
-  refreshAll();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  sites = read(KEYS.sites);
-  maintenance = read(KEYS.maintenance);
-  technicians = read(KEYS.technicians);
-  notifications = read(KEYS.notifications);
-
-  refreshAll();
+  sites=read(KEYS.sites);maintenance=read(KEYS.maintenance);technicians=read(KEYS.technicians);notifications=read(KEYS.notifications);invoices=read(KEYS.invoices);refreshAll()
 });
 </script>
 </body>
