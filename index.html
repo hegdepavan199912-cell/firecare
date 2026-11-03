@@ -87,20 +87,18 @@ tbody tr:hover{background:#fbfdff}
     <div class="logo">TRI<span>KON</span></div>
     <div class="muted">FLS AMC Maintenance Management</div>
     <h2>Sign in</h2>
-    <p class="muted">Choose your role to continue.</p>
+    <p class="muted">Sign in with your company account. Your records will sync through Firebase.</p>
     <div class="form-group">
-      <label>Login as</label>
-      <select id="loginRole" class="form-control">
-        <option value="Staff">Staff</option>
-        <option value="Technician">Technician</option>
-      </select>
+      <label>Email address</label>
+      <input id="loginEmail" type="email" class="form-control" placeholder="name@company.com" autocomplete="username">
     </div>
     <div class="form-group">
-      <label>Your name</label>
-      <input id="loginName" class="form-control" placeholder="Enter your name" value="Staff User">
+      <label>Password</label>
+      <input id="loginPassword" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
     </div>
-    <button class="btn btn-primary login-btn" onclick="login()">Open TRIKON</button>
-    <p class="small" style="margin-top:14px">This version stores data in this browser. It does not provide shared cloud sync or secure account authentication.</p>
+    <p id="loginError" class="small" style="display:none;color:#b91c1c;margin:0 0 12px"></p>
+    <button id="loginButton" class="btn btn-primary login-btn" onclick="login()">Sign in to TRIKON</button>
+    <p class="small" style="margin-top:14px">Secure sign-in and cloud data synchronization powered by Firebase.</p>
   </div>
 </section>
 <div id="app">
@@ -111,14 +109,14 @@ tbody tr:hover{background:#fbfdff}
     <button class="nav-item" data-page="sites" onclick="showPage('sites',this)">🏢 Sites</button>
     <button class="nav-item" data-page="schedule" onclick="showPage('schedule',this)">🗓️ Maintenance Schedule</button>
     <button class="nav-item" data-page="calendar" onclick="showPage('calendar',this)">▦ PPM Calendar</button>
-    <button class="nav-item" data-page="contracts" onclick="showPage('contracts',this)">📄 AMC Contracts</button>
-    <button class="nav-item" data-page="finance" onclick="showPage('finance',this)">💰 Financial Management</button>
-    <button class="nav-item" data-page="dcd" onclick="showPage('dcd',this)">🛡️ DCD Contracts</button>
-    <button class="nav-item" data-page="technicians" onclick="showPage('technicians',this)">👷 Technicians</button>
+    <button class="nav-item admin-only" data-page="contracts" onclick="showPage('contracts',this)">📄 AMC Contracts</button>
+    <button class="nav-item admin-only" data-page="finance" onclick="showPage('finance',this)">💰 Financial Management</button>
+    <button class="nav-item admin-only" data-page="dcd" onclick="showPage('dcd',this)">🛡️ DCD Contracts</button>
+    <button class="nav-item admin-only" data-page="technicians" onclick="showPage('technicians',this)">👷 Technicians</button>
     <button class="nav-item" data-page="notifications" onclick="showPage('notifications',this)">🔔 Notifications</button>
-    <button class="nav-item" data-page="reports" onclick="showPage('reports',this)">📊 Reports</button>
+    <button class="nav-item admin-only" data-page="reports" onclick="showPage('reports',this)">📊 Reports</button>
     <div class="nav-heading">Administration</div>
-    <button class="nav-item" data-page="settings" onclick="showPage('settings',this)">⚙️ Settings & Data</button>
+    <button class="nav-item admin-only" data-page="settings" onclick="showPage('settings',this)">⚙️ Settings & Data</button>
   </aside>
   <main class="main">
     <header class="topbar">
@@ -127,17 +125,17 @@ tbody tr:hover{background:#fbfdff}
         <strong id="topTitle">Dashboard</strong>
       </div>
       <div class="top-actions">
-        <span class="user-label" id="currentUserLabel">Staff User</span>
+        <span class="user-label" id="cloudStatus" style="font-size:11px;color:#64748b">Connecting…</span><span class="user-label" id="currentUserLabel">Signed out</span>
         <button class="btn btn-secondary" onclick="logout()">Sign out</button>
       </div>
     </header>
     <section class="page" id="page-dashboard">
-      <div class="page-header"><div><div class="page-title">Dashboard</div><div class="page-sub">FLS AMC and preventive maintenance overview</div></div><div class="actions"><button class="btn btn-primary" onclick="openSiteModal()">+ Add Site</button><button class="btn btn-secondary" onclick="openMaintenanceModal()">+ Schedule PPM</button></div></div>
+      <div class="page-header"><div><div class="page-title">Dashboard</div><div class="page-sub">FLS AMC and preventive maintenance overview</div></div><div class="actions"><button class="btn btn-primary admin-only" onclick="openSiteModal()">+ Add Site</button><button class="btn btn-secondary" onclick="openMaintenanceModal()">+ Schedule PPM</button></div></div>
       <div class="stats" id="dashboardStats"></div>
       <div class="grid2">
         <div class="card"><div class="card-head"><h3>Contract Alerts</h3><button class="btn btn-secondary" onclick="showPage('notifications')">View</button></div><div class="card-body" id="dashboardAlerts"></div></div>
       </div>
-      <div class="card" id="financialSummaryCard">
+      <div class="card admin-only" id="financialSummaryCard">
         <div class="card-head"><div><h3>Financial Summary</h3><div class="small">AMC contract value and invoice tracking</div></div><button class="btn btn-secondary" onclick="showPage('contracts')">View AMC Contracts</button></div>
         <div class="card-body"><div class="stats" id="financialStats" style="margin-bottom:16px"></div>
           <div class="table-wrap"><table><thead><tr><th>Site Name</th><th>Total Value (AED)</th><th>To Invoice (AED)</th><th>Invoiced</th><th>Total Invoiced (AED)</th><th>Action</th></tr></thead><tbody id="financialTable"></tbody></table></div>
@@ -147,7 +145,7 @@ tbody tr:hover{background:#fbfdff}
       <div class="card"><div class="card-head"><h3>AMC Contract Summary</h3><button class="btn btn-secondary" onclick="showPage('contracts')">View Contracts</button></div><div class="card-body" id="contractSummary"></div></div>
     </section>
     <section class="page hidden" id="page-sites">
-      <div class="page-header"><div><div class="page-title">Maintenance Sites</div><div class="page-sub">Manage site details, AMC dates and DCD contract information</div></div><button class="btn btn-primary" onclick="openSiteModal()">+ Add Site</button></div>
+      <div class="page-header"><div><div class="page-title">Maintenance Sites</div><div class="page-sub">Manage site details, AMC dates and DCD contract information</div></div><button class="btn btn-primary admin-only" onclick="openSiteModal()">+ Add Site</button></div>
       <div class="filters"><input id="siteSearch" class="form-control search" placeholder="Search site, code, client or location" oninput="renderSites()"><select id="siteFilter" class="form-control" onchange="renderSites()"><option value="">All AMC statuses</option><option>Active</option><option>Expiring</option><option>Expired</option></select></div>
       <div class="card"><div class="table-wrap"><table><thead><tr><th>Site</th><th>Client / Location</th><th>AMC Period</th><th>Value (AED)</th><th>PPM Frequency</th><th>AMC Status</th><th>Actions</th></tr></thead><tbody id="sitesTable"></tbody></table></div></div>
     </section>
@@ -283,12 +281,84 @@ tbody tr:hover{background:#fbfdff}
   <div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal('technicianModal')">Cancel</button><button class="btn btn-primary" onclick="saveTechnician()">Save Technician</button></div>
 </div>
 </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
 "use strict";
 const KEYS={sites:"firecare_sites",maintenance:"firecare_maintenance",technicians:"firecare_technicians",notifications:"firecare_notifications",invoices:"firecare_invoices"};
-let sites=[],maintenance=[],technicians=[],notifications=[],invoices=[],currentUser={name:"Staff User",role:"Staff"},currentCalendarDate=new Date();
+const FIREBASE_CONFIG={apiKey:"AIzaSyAJBtPxxFF6y_7ZXRZ86fOEXnFHPByYOss",authDomain:"trikon-1f8f6.firebaseapp.com",projectId:"trikon-1f8f6",storageBucket:"trikon-1f8f6.firebasestorage.app",messagingSenderId:"52627016845",appId:"1:52627016845:web:e71e4a626c969b257e26c4",measurementId:"G-YG214LLQ6Y"};
+const CLOUD_COLLECTIONS=["sites","maintenance","technicians","notifications","invoices"];
+const MIGRATION_KEY="trikon_firebase_local_migration_v1";
+let sites=[],maintenance=[],technicians=[],notifications=[],invoices=[],currentUser={name:"",role:"signedOut",uid:null},currentCalendarDate=new Date();
+let firebaseApp=null,auth=null,db=null,cloudReady=false,cloudListeners=[],cloudSyncQueue=Promise.resolve(),authTransition=false;
+try{firebaseApp=firebase.apps.length?firebase.app():firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore()}catch(firebaseInitError){console.error("Firebase initialization failed",firebaseInitError)}
 function read(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function persist(){try{localStorage.setItem(KEYS.sites,JSON.stringify(sites));localStorage.setItem(KEYS.maintenance,JSON.stringify(maintenance));localStorage.setItem(KEYS.technicians,JSON.stringify(technicians));localStorage.setItem(KEYS.notifications,JSON.stringify(notifications));localStorage.setItem(KEYS.invoices,JSON.stringify(invoices))}catch(e){alert("Could not save data in this browser. Please check browser storage settings.")}}
+function writeLocal(){try{localStorage.setItem(KEYS.sites,JSON.stringify(sites));localStorage.setItem(KEYS.maintenance,JSON.stringify(maintenance));localStorage.setItem(KEYS.technicians,JSON.stringify(technicians));localStorage.setItem(KEYS.notifications,JSON.stringify(notifications));localStorage.setItem(KEYS.invoices,JSON.stringify(invoices))}catch(e){console.error(e);setCloudStatus("Local storage error",true)}}
+function setCloudStatus(message,error=false){const el=document.getElementById("cloudStatus");if(el){el.textContent=message;el.style.color=error?"#b91c1c":"#64748b"}}
+function persist(){writeLocal();if(cloudReady&&auth&&auth.currentUser){cloudSyncQueue=cloudSyncQueue.then(()=>syncCloudData()).catch(e=>{console.error("Cloud sync failed",e);setCloudStatus("Sync error — "+(e.code||"check connection"),true)})}}
+function localCollections(){return {sites,maintenance,technicians,notifications,invoices}}
+function assignCollection(name,items){if(name==="sites")sites=items;else if(name==="maintenance")maintenance=items;else if(name==="technicians")technicians=items;else if(name==="notifications")notifications=items;else if(name==="invoices")invoices=items}
+function docKey(record){return encodeURIComponent(String(record.id||uid("REC")))}
+async function replaceCloudCollection(name,records){
+ const col=db.collection(name),snapshot=await col.get(),desired=new Set(records.map(r=>docKey(r))),ops=[];
+ snapshot.docs.forEach(d=>{if(!desired.has(d.id))ops.push({kind:"delete",ref:d.ref})});
+ records.forEach(r=>ops.push({kind:"set",ref:col.doc(docKey(r)),data:{...r,id:String(r.id),_updatedAt:firebase.firestore.FieldValue.serverTimestamp()}}));
+ for(let i=0;i<ops.length;i+=400){const batch=db.batch();ops.slice(i,i+400).forEach(op=>op.kind==="delete"?batch.delete(op.ref):batch.set(op.ref,op.data));await batch.commit()}
+}
+async function loadAndMigrateCloud(){
+ const migrationDone=localStorage.getItem(MIGRATION_KEY)==="yes";
+ for(const name of CLOUD_COLLECTIONS){
+   const snap=await db.collection(name).get();
+   let cloudItems=snap.docs.map(d=>{const x=d.data();delete x._updatedAt;return {...x,id:x.id||decodeURIComponent(d.id)}});
+   const localItems=read(KEYS[name]);
+   if(currentUser.role==="admin"&&!migrationDone){
+     const merged=new Map();localItems.forEach(x=>merged.set(String(x.id),x));cloudItems.forEach(x=>merged.set(String(x.id),x));
+     const combined=[...merged.values()];
+     if(combined.length!==cloudItems.length||localItems.length)await replaceCloudCollection(name,combined);
+     cloudItems=combined;
+   }
+   assignCollection(name,cloudItems);
+   localStorage.setItem(KEYS[name],JSON.stringify(cloudItems));
+ }
+ if(currentUser.role==="admin"&&!migrationDone)localStorage.setItem(MIGRATION_KEY,"yes");
+ writeLocal();
+}
+async function syncCloudData(){
+ if(!cloudReady||!auth.currentUser)return;
+ const data=localCollections(),names=currentUser.role==="admin"?CLOUD_COLLECTIONS:["maintenance"];
+ for(const name of names)await replaceCloudCollection(name,data[name]);
+ setCloudStatus("Cloud synced",false);
+}
+function stopCloudListeners(){cloudListeners.forEach(unsub=>{try{unsub()}catch(e){}});cloudListeners=[];cloudReady=false}
+function startCloudListeners(){
+ stopCloudListeners();
+ CLOUD_COLLECTIONS.forEach(name=>{
+   const unsub=db.collection(name).onSnapshot(snapshot=>{
+     const items=snapshot.docs.map(d=>{const x=d.data();delete x._updatedAt;return {...x,id:x.id||decodeURIComponent(d.id)}});
+     assignCollection(name,items);localStorage.setItem(KEYS[name],JSON.stringify(items));refreshAll();setCloudStatus("Cloud synced",false);
+   },error=>{console.error("Firestore listener error",name,error);setCloudStatus("Sync permission error",true)});
+   cloudListeners.push(unsub);
+ });
+ cloudReady=true;
+}
+function showLoginError(message){const el=document.getElementById("loginError");if(el){el.textContent=message;el.style.display="block"}}
+function showSignedInApp(){document.getElementById("loginScreen").style.display="none";document.getElementById("app").style.display="block";document.getElementById("currentUserLabel").textContent=currentUser.name+" · "+(currentUser.role==="admin"?"Administrator":"Technician");document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",currentUser.role!=="admin"));refreshAll()}
+async function handleAuthState(user){
+ if(authTransition)return;
+ if(!user){stopCloudListeners();currentUser={name:"",role:"signedOut",uid:null};document.getElementById("app").style.display="none";document.getElementById("loginScreen").style.display="flex";document.getElementById("currentUserLabel").textContent="Signed out";setCloudStatus("Not connected");return}
+ authTransition=true;setCloudStatus("Loading cloud records…");
+ try{
+   const profileSnap=await db.collection("users").doc(user.uid).get();
+   if(!profileSnap.exists)throw new Error("Your Firebase user profile is missing. Ask the administrator to create users/"+user.uid+" with role admin or technician.");
+   const profile=profileSnap.data(),role=String(profile.role||"").toLowerCase();
+   if(!["admin","technician"].includes(role))throw new Error("Your user profile role must be admin or technician.");
+   currentUser={name:profile.name||user.email||"TRIKON User",role,uid:user.uid,email:user.email||""};
+   await loadAndMigrateCloud();showSignedInApp();startCloudListeners();
+ }catch(e){console.error(e);showLoginError(e.message||"Could not load your Firebase account.");setCloudStatus("Login setup required",true);await auth.signOut().catch(()=>{});}
+ finally{authTransition=false}
+}
+
 function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(v){return Number(v||0).toLocaleString("en-AE",{maximumFractionDigits:2,minimumFractionDigits:0})}
@@ -303,8 +373,17 @@ function techName(id){return technicians.find(t=>t.id===id)?.name||"Unassigned"}
 function closeModal(id){document.getElementById(id)?.classList.add("hidden")}
 function openModal(id){document.getElementById(id)?.classList.remove("hidden")}
 function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
-function login(){currentUser.name=document.getElementById("loginName").value.trim()||"Staff User";currentUser.role=document.getElementById("loginRole").value;document.getElementById("currentUserLabel").textContent=currentUser.name+" · "+currentUser.role;document.getElementById("loginScreen").style.display="none";document.getElementById("app").style.display="block";refreshAll()}
-function logout(){document.getElementById("app").style.display="none";document.getElementById("loginScreen").style.display="flex"}
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
+ document.getElementById("loginError").style.display="none";
+ if(!email||!password){showLoginError("Enter your email address and password.");return}
+ if(!auth){showLoginError("Firebase could not initialize. Check your internet connection and Firebase configuration.");return}
+ const btn=document.getElementById("loginButton");btn.disabled=true;btn.textContent="Signing in…";
+ try{await auth.signInWithEmailAndPassword(email,password)}catch(e){showLoginError(e.code==="auth/invalid-credential"?"Email or password is incorrect.":(e.message||"Sign-in failed."))}
+ finally{btn.disabled=false;btn.textContent="Sign in to TRIKON"}
+}
+async function logout(){stopCloudListeners();if(auth)await auth.signOut();}
+
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById("page-"+name)?.classList.remove("hidden");document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===name));const titles={dashboard:"Dashboard",sites:"Sites",schedule:"Maintenance Schedule",calendar:"PPM Calendar",contracts:"AMC Contracts",finance:"Financial Management",dcd:"DCD Contracts",technicians:"Technicians",notifications:"Notifications",reports:"Reports",settings:"Settings & Data"};document.getElementById("topTitle").textContent=titles[name]||name;document.getElementById("sidebar").classList.remove("open");if(name==="calendar")renderCalendar();if(name==="finance")renderFinancialSummary()}
 function fillSelect(id,items,selected,firstLabel){const el=document.getElementById(id);if(!el)return;el.innerHTML=`<option value="">${esc(firstLabel||"Select")}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");el.value=selected||""}
 function refreshAll(){sites=read(KEYS.sites);maintenance=read(KEYS.maintenance);technicians=read(KEYS.technicians);notifications=read(KEYS.notifications);invoices=read(KEYS.invoices);fillSelect("siteTechnician",technicians,"","Unassigned");fillSelect("maintenanceTechnician",technicians,"","Unassigned");fillSelect("maintenanceSite",sites,"","Select site");renderDashboard();renderFinancialSummary();renderSites();renderSchedule();renderCalendar();renderContracts();renderDCD();renderTechnicians();renderNotifications();renderReports()}
@@ -338,12 +417,12 @@ function renderFinancialSummary(){
 }
 function openInvoiceModal(siteId){const site=sites.find(s=>s.id===siteId);if(!site)return;document.getElementById("invoiceSiteId").value=siteId;document.getElementById("editInvoiceId").value="";document.getElementById("invoiceModalTitle").textContent="Add Invoice — "+site.name;document.getElementById("invoiceSiteLabel").textContent=site.name+" | Contract Value: AED "+money(site.contractValue);document.getElementById("invoiceNumber").value="";document.getElementById("invoiceDate").value=today();document.getElementById("invoiceAmount").value="";renderSiteInvoiceHistory(siteId);openModal("invoiceModal")}
 function renderSiteInvoiceHistory(siteId){const list=siteInvoices(siteId).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));const el=document.getElementById("siteInvoiceHistory");el.innerHTML=list.length?list.map(i=>`<tr><td>${esc(i.number)}</td><td>${dateText(i.date)}</td><td>${money(i.amount)}</td><td><button class="btn-mini" onclick="deleteInvoice('${i.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="4" class="empty">No invoices recorded for this site.</td></tr>`}
-function saveInvoice(){const siteId=document.getElementById("invoiceSiteId").value,number=document.getElementById("invoiceNumber").value.trim(),date=document.getElementById("invoiceDate").value,amount=Number(document.getElementById("invoiceAmount").value);if(!siteId||!number||!date||!Number.isFinite(amount)||amount<=0){alert("Enter invoice number, date and a valid amount.");return}const duplicate=invoices.some(i=>i.siteId===siteId&&i.number.toLowerCase()===number.toLowerCase()&&i.id!==document.getElementById("editInvoiceId").value);if(duplicate){alert("This invoice number is already recorded for this site.");return}invoices.push({id:uid("INV"),siteId,number,date,amount});persist();document.getElementById("invoiceNumber").value="";document.getElementById("invoiceDate").value=today();document.getElementById("invoiceAmount").value="";renderSiteInvoiceHistory(siteId);refreshAll()}
-function deleteInvoice(id){if(!confirm("Delete this invoice record? Financial totals will be recalculated."))return;const siteId=invoices.find(i=>i.id===id)?.siteId;invoices=invoices.filter(i=>i.id!==id);persist();if(siteId)renderSiteInvoiceHistory(siteId);refreshAll()}
+function saveInvoice(){if(currentUser.role!=="admin"){alert("Only an administrator can perform this action.");return}const siteId=document.getElementById("invoiceSiteId").value,number=document.getElementById("invoiceNumber").value.trim(),date=document.getElementById("invoiceDate").value,amount=Number(document.getElementById("invoiceAmount").value);if(!siteId||!number||!date||!Number.isFinite(amount)||amount<=0){alert("Enter invoice number, date and a valid amount.");return}const duplicate=invoices.some(i=>i.siteId===siteId&&i.number.toLowerCase()===number.toLowerCase()&&i.id!==document.getElementById("editInvoiceId").value);if(duplicate){alert("This invoice number is already recorded for this site.");return}invoices.push({id:uid("INV"),siteId,number,date,amount});persist();document.getElementById("invoiceNumber").value="";document.getElementById("invoiceDate").value=today();document.getElementById("invoiceAmount").value="";renderSiteInvoiceHistory(siteId);refreshAll()}
+function deleteInvoice(id){if(currentUser.role!=="admin"){alert("Only an administrator can perform this action.");return}if(!confirm("Delete this invoice record? Financial totals will be recalculated."))return;const siteId=invoices.find(i=>i.id===id)?.siteId;invoices=invoices.filter(i=>i.id!==id);persist();if(siteId)renderSiteInvoiceHistory(siteId);refreshAll()}
 function openSiteModal(id){document.getElementById("siteModalTitle").textContent=id?"Edit Site":"Add Site";const s=sites.find(x=>x.id===id)||{};document.getElementById("editSiteId").value=s.id||"";const fields={siteName:s.name,siteCode:s.code,clientName:s.client,siteLocation:s.location,contractStart:s.contractStart,contractEnd:s.contractEnd,contractValue:s.contractValue,dcdContractNo:s.dcdContractNo,dcdContractFrom:s.dcdContractFrom,dcdContractTo:s.dcdContractTo,ppmFrequency:s.ppmFrequency,flsSystems:s.systems,siteNotes:s.notes};Object.entries(fields).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v??""});fillSelect("siteTechnician",technicians,s.technicianId||"","Unassigned");openModal("siteModal")}
-function saveSite(){const name=document.getElementById("siteName").value.trim(),start=document.getElementById("contractStart").value,end=document.getElementById("contractEnd").value;if(!name||!start||!end){alert("Enter Site Name, AMC Start and AMC End.");return}if(end<start){alert("AMC End cannot be before AMC Start.");return}const df=document.getElementById("dcdContractFrom").value,dt=document.getElementById("dcdContractTo").value;if(df&&dt&&dt<df){alert("DCD Contract To cannot be before From.");return}const id=document.getElementById("editSiteId").value;const s={id:id||uid("SITE"),name,code:document.getElementById("siteCode").value.trim()||"FLS-"+String(sites.length+1).padStart(3,"0"),client:document.getElementById("clientName").value.trim(),location:document.getElementById("siteLocation").value.trim(),contractStart:start,contractEnd:end,contractValue:Math.max(0,Number(document.getElementById("contractValue").value||0)),technicianId:document.getElementById("siteTechnician").value,ppmFrequency:document.getElementById("ppmFrequency").value,systems:document.getElementById("flsSystems").value.trim(),notes:document.getElementById("siteNotes").value.trim(),dcdContractNo:document.getElementById("dcdContractNo").value.trim(),dcdContractFrom:df,dcdContractTo:dt};const i=sites.findIndex(x=>x.id===id);if(i>=0)sites[i]=s;else sites.push(s);persist();closeModal("siteModal");refreshAll()}
-function deleteSite(id){if(!confirm("Delete this site? Its PPM records will also be deleted."))return;sites=sites.filter(s=>s.id!==id);maintenance=maintenance.filter(m=>m.siteId!==id);invoices=invoices.filter(i=>i.siteId!==id);persist();refreshAll()}
-function renderSites(){const q=(document.getElementById("siteSearch")?.value||"").toLowerCase(),f=document.getElementById("siteFilter")?.value||"";const list=sites.filter(s=>(!q||[s.name,s.code,s.client,s.location].join(" ").toLowerCase().includes(q))&&(!f||contractStatus(s)===f));const el=document.getElementById("sitesTable");if(!el)return;el.innerHTML=list.length?list.map(s=>`<tr><td><strong>${esc(s.name)}</strong><div class="small">${esc(s.code)}</div></td><td>${esc(s.client||"—")}<div class="small">${esc(s.location||"")}</div></td><td>${dateText(s.contractStart)}<div class="small">to ${dateText(s.contractEnd)}</div></td><td>${money(s.contractValue)}</td><td>${esc(s.ppmFrequency||"—")}</td><td>${badge(contractStatus(s))}</td><td><div class="row-actions"><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button><button class="btn-mini" onclick="deleteSite('${s.id}')">Delete</button></div></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No sites added yet.</td></tr>`}
+function saveSite(){if(currentUser.role!=="admin"){alert("Only an administrator can perform this action.");return}const name=document.getElementById("siteName").value.trim(),start=document.getElementById("contractStart").value,end=document.getElementById("contractEnd").value;if(!name||!start||!end){alert("Enter Site Name, AMC Start and AMC End.");return}if(end<start){alert("AMC End cannot be before AMC Start.");return}const df=document.getElementById("dcdContractFrom").value,dt=document.getElementById("dcdContractTo").value;if(df&&dt&&dt<df){alert("DCD Contract To cannot be before From.");return}const id=document.getElementById("editSiteId").value;const s={id:id||uid("SITE"),name,code:document.getElementById("siteCode").value.trim()||"FLS-"+String(sites.length+1).padStart(3,"0"),client:document.getElementById("clientName").value.trim(),location:document.getElementById("siteLocation").value.trim(),contractStart:start,contractEnd:end,contractValue:Math.max(0,Number(document.getElementById("contractValue").value||0)),technicianId:document.getElementById("siteTechnician").value,ppmFrequency:document.getElementById("ppmFrequency").value,systems:document.getElementById("flsSystems").value.trim(),notes:document.getElementById("siteNotes").value.trim(),dcdContractNo:document.getElementById("dcdContractNo").value.trim(),dcdContractFrom:df,dcdContractTo:dt};const i=sites.findIndex(x=>x.id===id);if(i>=0)sites[i]=s;else sites.push(s);persist();closeModal("siteModal");refreshAll()}
+function deleteSite(id){if(currentUser.role!=="admin"){alert("Only an administrator can perform this action.");return}if(!confirm("Delete this site? Its PPM records will also be deleted."))return;sites=sites.filter(s=>s.id!==id);maintenance=maintenance.filter(m=>m.siteId!==id);invoices=invoices.filter(i=>i.siteId!==id);persist();refreshAll()}
+function renderSites(){const q=(document.getElementById("siteSearch")?.value||"").toLowerCase(),f=document.getElementById("siteFilter")?.value||"";const list=sites.filter(s=>(!q||[s.name,s.code,s.client,s.location].join(" ").toLowerCase().includes(q))&&(!f||contractStatus(s)===f));const el=document.getElementById("sitesTable");if(!el)return;el.innerHTML=list.length?list.map(s=>`<tr><td><strong>${esc(s.name)}</strong><div class="small">${esc(s.code)}</div></td><td>${esc(s.client||"—")}<div class="small">${esc(s.location||"")}</div></td><td>${dateText(s.contractStart)}<div class="small">to ${dateText(s.contractEnd)}</div></td><td>${money(s.contractValue)}</td><td>${esc(s.ppmFrequency||"—")}</td><td>${badge(contractStatus(s))}</td><td>${currentUser.role==="admin"?`<div class="row-actions"><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button><button class="btn-mini" onclick="deleteSite('${s.id}')">Delete</button></div>`:"View only"}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">No sites added yet.</td></tr>`}
 function openMaintenanceModal(id,date){
  if(!sites.length){alert("Add a site first.");return}
  const m=maintenance.find(x=>x.id===id)||{};
@@ -428,8 +507,8 @@ function goToday(){currentCalendarDate=new Date();renderCalendar()}
 function renderContracts(){const list=sites.slice().sort((a,b)=>(a.contractEnd||"").localeCompare(b.contractEnd||"")),active=list.filter(s=>contractStatus(s)==="Active"),value=active.reduce((n,s)=>n+Number(s.contractValue||0),0);document.getElementById("amcStats").innerHTML=[["Active",active.length],["Expiring",list.filter(s=>contractStatus(s)==="Expiring").length],["Expired",list.filter(s=>contractStatus(s)==="Expired").length],["Total Active AMC Value",money(value)+" AED"]].map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="font-size:23px">${x[1]}</div></div>`).join("");document.getElementById("contractsTable").innerHTML=list.length?list.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.client||"—")}</td><td>${dateText(s.contractStart)}</td><td>${dateText(s.contractEnd)}</td><td>${money(s.contractValue)}</td><td>${badge(contractStatus(s))}</td><td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">No contracts registered.</td></tr>`}
 function renderDCD(){const q=(document.getElementById("dcdSearch")?.value||"").toLowerCase(),list=sites.filter(s=>!q||[s.name,s.client,s.dcdContractNo].join(" ").toLowerCase().includes(q));document.getElementById("dcdTable").innerHTML=list.length?list.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.client||"—")}</td><td>${esc(s.dcdContractNo||"—")}</td><td>${dateText(s.dcdContractFrom)}</td><td>${dateText(s.dcdContractTo)}</td><td><button class="btn-mini" onclick="openSiteModal('${s.id}')">Edit</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No DCD contract records match.</td></tr>`}
 function openTechnicianModal(id){const t=technicians.find(x=>x.id===id)||{};document.getElementById("editTechnicianId").value=t.id||"";document.getElementById("technicianName").value=t.name||"";document.getElementById("technicianEmployeeId").value=t.employeeId||"";document.getElementById("technicianPhone").value=t.phone||"";document.getElementById("techModalTitle").textContent=id?"Edit Technician":"Add Technician";openModal("technicianModal")}
-function saveTechnician(){const name=document.getElementById("technicianName").value.trim();if(!name){alert("Enter technician name.");return}const id=document.getElementById("editTechnicianId").value,t={id:id||uid("TECH"),name,employeeId:document.getElementById("technicianEmployeeId").value.trim(),phone:document.getElementById("technicianPhone").value.trim()},i=technicians.findIndex(x=>x.id===id);if(i>=0)technicians[i]=t;else technicians.push(t);persist();closeModal("technicianModal");refreshAll()}
-function deleteTechnician(id){if(!confirm("Delete this technician?"))return;technicians=technicians.filter(t=>t.id!==id);sites.forEach(s=>{if(s.technicianId===id)s.technicianId=""});maintenance.forEach(m=>{if(m.technicianId===id)m.technicianId=""});persist();refreshAll()}
+function saveTechnician(){if(currentUser.role!=="admin"){alert("Only an administrator can perform this action.");return}const name=document.getElementById("technicianName").value.trim();if(!name){alert("Enter technician name.");return}const id=document.getElementById("editTechnicianId").value,t={id:id||uid("TECH"),name,employeeId:document.getElementById("technicianEmployeeId").value.trim(),phone:document.getElementById("technicianPhone").value.trim()},i=technicians.findIndex(x=>x.id===id);if(i>=0)technicians[i]=t;else technicians.push(t);persist();closeModal("technicianModal");refreshAll()}
+function deleteTechnician(id){if(currentUser.role!=="admin"){alert("Only an administrator can perform this action.");return}if(!confirm("Delete this technician?"))return;technicians=technicians.filter(t=>t.id!==id);sites.forEach(s=>{if(s.technicianId===id)s.technicianId=""});maintenance.forEach(m=>{if(m.technicianId===id)m.technicianId=""});persist();refreshAll()}
 function renderTechnicians(){const el=document.getElementById("techniciansTable");if(!el)return;el.innerHTML=technicians.length?technicians.map(t=>{const assigned=sites.filter(s=>s.technicianId===t.id).length,ppm=maintenance.filter(m=>m.technicianId===t.id&&m.status==="Scheduled").length;return `<tr><td><strong>${esc(t.name)}</strong></td><td>${esc(t.employeeId||"—")}</td><td>${esc(t.phone||"—")}</td><td>${assigned}</td><td>${ppm}</td><td><div class="row-actions"><button class="btn-mini" onclick="openTechnicianModal('${t.id}')">Edit</button><button class="btn-mini" onclick="deleteTechnician('${t.id}')">Delete</button></div></td></tr>`}).join(""):`<tr><td colspan="6" class="empty">No technicians added.</td></tr>`}
 function renderNotifications(){const items=[];sites.forEach(s=>{const st=contractStatus(s);if(st!=="Active")items.push({title:s.name+" — AMC "+st,detail:"Contract end: "+dateText(s.contractEnd),status:st});const ds=dcdStatus(s);if(ds==="Expiring"||ds==="Expired")items.push({title:s.name+" — DCD "+ds,detail:"DCD contract end: "+dateText(s.dcdContractTo),status:ds})});maintenance.filter(m=>m.status==="Scheduled"&&m.date<today()).forEach(m=>items.push({title:siteName(m.siteId)+" — PPM overdue",detail:"Scheduled date: "+dateText(m.date),status:"Expired"}));document.getElementById("notificationsList").innerHTML=items.length?items.map(x=>`<div class="notice"><strong>${esc(x.title)}</strong> ${badge(x.status)}<p>${esc(x.detail)}</p></div>`).join(""):`<div class="card"><div class="empty">No current alerts.</div></div>`}
 function renderReports(){const value=sites.filter(s=>contractStatus(s)==="Active").reduce((n,s)=>n+Number(s.contractValue||0),0);document.getElementById("reportStats").innerHTML=[["Total Sites",sites.length],["Active AMC Value",money(value)+" AED"]].map(x=>`<div class="stat"><div class="stat-label">${x[0]}</div><div class="stat-value" style="font-size:22px">${x[1]}</div></div>`).join("");document.getElementById("reportSites").innerHTML=sites.length?sites.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.client||"—")}</td><td>${money(s.contractValue)}</td><td>${dateText(s.contractEnd)}</td><td>${badge(contractStatus(s))}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No sites registered.</td></tr>`}
@@ -438,14 +517,10 @@ function exportData(){downloadFile("trikon-backup-"+today()+".json",JSON.stringi
 function importData(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.sites)||!Array.isArray(d.maintenance)||!Array.isArray(d.technicians))throw Error("Invalid backup");if(!confirm("Importing will replace current local TRIKON data. Continue?"))return;sites=d.sites;maintenance=d.maintenance;technicians=d.technicians;notifications=d.notifications||[];invoices=Array.isArray(d.invoices)?d.invoices:[];persist();refreshAll();alert("Backup imported.")}catch(e){alert("Could not import this backup. Please select a valid TRIKON JSON backup.")}finally{event.target.value=""}};reader.readAsText(file)}
 function exportReportCSV(){const rows=[["Site","Client","AMC Start","AMC End","AMC Value AED","AMC Status","DCD Contract No","DCD From","DCD To","PPM Frequency"]];sites.forEach(s=>rows.push([s.name,s.client,s.contractStart,s.contractEnd,s.contractValue,contractStatus(s),s.dcdContractNo,s.dcdContractFrom,s.dcdContractTo,s.ppmFrequency]));const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");downloadFile("trikon-report-"+today()+".csv",csv,"text/csv;charset=utf-8")}
 function clearAllData(){if(!confirm("This permanently deletes TRIKON data saved in this browser. Export a backup first. Continue?"))return;Object.values(KEYS).forEach(k=>localStorage.removeItem(k));sites=[];maintenance=[];technicians=[];notifications=[];invoices=[];refreshAll()}
-const PPM_CLEAR_MIGRATION="firecare_ppm_old_entries_cleared_v2";
 document.addEventListener("DOMContentLoaded",()=>{
-  // User requested removal of all previously saved calendar/PPM entries.
-  if(!localStorage.getItem(PPM_CLEAR_MIGRATION)){
-    localStorage.removeItem(KEYS.maintenance);
-    localStorage.setItem(PPM_CLEAR_MIGRATION,"yes");
-  }
-  sites=read(KEYS.sites);maintenance=read(KEYS.maintenance);technicians=read(KEYS.technicians);notifications=read(KEYS.notifications);invoices=read(KEYS.invoices);refreshAll()
+  // Keep all existing local records intact; the first administrator sign-in migrates them to Firestore.
+  sites=read(KEYS.sites);maintenance=read(KEYS.maintenance);technicians=read(KEYS.technicians);notifications=read(KEYS.notifications);invoices=read(KEYS.invoices);refreshAll();
+  if(auth)auth.onAuthStateChanged(handleAuthState);else setCloudStatus("Firebase unavailable",true);
 });
 </script>
 </body>
